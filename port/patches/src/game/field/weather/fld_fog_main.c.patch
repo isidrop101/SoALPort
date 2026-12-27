@@ -1,0 +1,10 @@
+index a02046d98d1d1b3cd8730310ce3c603e988c88d0
+--- a/src/game/field/weather/fld_fog_main.c
++++ b/src/game/field/weather/fld_fog_main.c
+@@ -94,5 +94,5 @@
+ typedef struct SightSrc {
+     /* 0x00 */ u8 unk00[0xC];
+-    /* 0x0C */ FldArgs* list;
++    /* 0x0C */ NJPTR(FldArgs) list;
+ } SightSrc;
+ 

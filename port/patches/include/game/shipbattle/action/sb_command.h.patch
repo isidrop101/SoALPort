@@ -1,0 +1,12 @@
+index cc1b30b361d3d7d455e1abb8cfc044c0dfa909c7
+--- a/include/game/shipbattle/action/sb_command.h
++++ b/include/game/shipbattle/action/sb_command.h
+@@ -158,6 +158,6 @@
+     /* 0x018 */ s32 rewardExp;  /* gShipTable[id].exp  of the ship just sunk */
+     /* 0x01C */ s32 rewardGold; /* gShipTable[id].gold of the ship just sunk */
+-    /* 0x020 */ SbShipStats* playerShip; /* the block is walked by offsets too; read them with SBCMD_SHIP() */
+-    /* 0x024 */ SbShipStats* enemyShip;
++    /* 0x020 */ NJPTR(SbShipStats) playerShip; /* the block is walked by offsets too; read them with SBCMD_SHIP() */
++    /* 0x024 */ NJPTR(SbShipStats) enemyShip;
+     /* 0x028 */ s8 rowCount; /* the rows of a round = the size of the crew */
+     /* 0x029 */ u8 playerWards;

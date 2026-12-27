@@ -1,0 +1,86 @@
+index 6b17b82759d63c768aee7b5d19a15b8b63803792
+--- a/src/game/battle/stage/btl_stage_model.c
++++ b/src/game/battle/stage/btl_stage_model.c
+@@ -535,5 +535,5 @@
+     *(BtlResInst*)((u8*)STAGE->insts + ofs) = p->inst;
+     if (type != PIECE_NONE) {
+-        memAllocClear(&p->arg, sizeof(BtlPieceDraw), 0);
++        NJALLOCCLR(p->arg, sizeof(BtlPieceDraw), 0);
+         STAGE->lastDraw = p->arg;
+         njCnkDataSetTexBilinear(p->inst.root);
+@@ -544,5 +544,5 @@
+         if (btlMdlHasVtxColor(p->inst.root->child->child) == 1) {
+             d = p->arg;
+-            memAllocClear(&d->vtxAlpha, sizeof(BtlAlphaNode), 0);
++            NJALLOCCLR(d->vtxAlpha, sizeof(BtlAlphaNode), 0);
+             btlVtxAlphaBuild(d->vtxAlpha, p->inst.root);
+             ((BtlPieceDraw*)p->arg)->flags |= PIECE_DRAW_VTX_ALPHA;
+@@ -564,5 +564,5 @@
+         memAllocClear(&t->piece, sizeof(BtlPiece), 0);
+         p = t->piece;
+-        memAllocClear(&p->arg, sizeof(StageTravel), 0);
++        NJALLOCCLR(p->arg, sizeof(StageTravel), 0);
+         w = p->arg;
+         w->line.fadeFrames = r->line.fadeFrames;
+@@ -591,5 +591,5 @@
+         memAllocClear(&t->piece, sizeof(BtlPiece), 0);
+         p = t->piece;
+-        memAllocClear(&p->arg, sizeof(StageAmbient), 0);
++        NJALLOCCLR(p->arg, sizeof(StageAmbient), 0);
+         w = p->arg;
+         w->to[0] = r->to.x;
+@@ -614,5 +614,5 @@
+         memAllocClear(&t->piece, sizeof(BtlPiece), 0);
+         p = t->piece;
+-        memAllocClear(&p->arg, sizeof(StageSpin), 0);
++        NJALLOCCLR(p->arg, sizeof(StageSpin), 0);
+         w = p->arg;
+         w->back = r->back;
+@@ -681,5 +681,5 @@
+                 PIECE_TASK_NEW(t, q, STAGE_TASK_WAVE);
+                 q->inst.root = btlPartTreeNth(PIECE_ROOT(((StageWaveDef*)p)->piece), ((StageWaveDef*)p)->node);
+-                memAllocClear(&q->arg, sizeof(StageWave), 0);
++                NJALLOCCLR(q->arg, sizeof(StageWave), 0);
+                 ((StageWave*)q->arg)->wave = ((StageWaveDef*)p)->wave;
+                 ((StageWave*)q->arg)->unit = -1;
+@@ -691,5 +691,5 @@
+                 PIECE_TASK_NEW(t, w, STAGE_TASK_UV_SCROLL);
+                 w->inst.root = btlPartTreeNth(PIECE_ROOT(((StageUvScrollDef*)p)->piece), ((StageUvScrollDef*)p)->node);
+-                memAllocClear(&w->arg, sizeof(StageUvScroll), 0);
++                NJALLOCCLR(w->arg, sizeof(StageUvScroll), 0);
+                 ((StageUvScroll*)w->arg)->step[0] = ((StageUvScrollDef*)p)->step[0];
+                 ((StageUvScroll*)w->arg)->step[1] = ((StageUvScrollDef*)p)->step[1];
+@@ -703,5 +703,5 @@
+             if (((StageTrembleDef*)d)->piece < STAGE->count) {
+                 PIECE_TASK_NEW(t, w, STAGE_TASK_TREMBLE);
+-                memAllocClear(&w->arg, sizeof(StageTremble), 0);
++                NJALLOCCLR(w->arg, sizeof(StageTremble), 0);
+                 ((StageTremble*)w->arg)->step = ((StageTrembleDef*)d)->step;
+                 ((StageTremble*)w->arg)->on = ((StageTrembleDef*)d)->on;
+@@ -713,5 +713,5 @@
+             if (((StageBobDef*)d)->piece < STAGE->count) {
+                 PIECE_TASK_NEW(t, w, STAGE_TASK_BOB);
+-                memAllocClear(&w->arg, sizeof(StageBob), 0);
++                NJALLOCCLR(w->arg, sizeof(StageBob), 0);
+                 ((StageBob*)w->arg)->height = ((StageBobDef*)d)->height;
+                 ((StageBob*)w->arg)->step = ((StageBobDef*)d)->step;
+@@ -725,5 +725,5 @@
+                 PIECE_TASK_NEW(t, w, STAGE_TASK_CELL_ANIM);
+                 w->inst.root = btlPartTreeNth(PIECE_ROOT(((StageCellAnimDef*)d)->piece), ((StageCellAnimDef*)d)->node);
+-                memAllocClear(&w->arg, sizeof(StageCellAnim), 0);
++                NJALLOCCLR(w->arg, sizeof(StageCellAnim), 0);
+                 ((StageCellAnim*)w->arg)->cellW = ((StageCellAnimDef*)d)->cellW;
+                 ((StageCellAnim*)w->arg)->cellH = ((StageCellAnimDef*)d)->cellH;
+@@ -737,5 +737,5 @@
+             if (((StageBillboardDef*)d)->piece < STAGE->count) {
+                 PIECE_TASK_NEW(t, w, STAGE_TASK_BILLBOARD);
+-                memAllocClear(&w->arg, sizeof(StageBillboard), 0);
++                NJALLOCCLR(w->arg, sizeof(StageBillboard), 0);
+                 ((StageBillboard*)w->arg)->quarter = ((StageBillboardDef*)d)->quarter;
+                 ((StageBillboard*)w->arg)->piece = STAGE->pieces[((StageBillboardDef*)d)->piece];
+@@ -866,4 +866,5 @@
+         fldEncParties.buf[1] = NULL;
+     }
++    BTL_LOAD_STAGE(*mdl, *stage);
+ }
+ 

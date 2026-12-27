@@ -1,0 +1,38 @@
+index b30bdfa989eb8321653532bf930f02696cd9a95d
+--- a/src/game/script/scpteve.c
++++ b/src/game/script/scpteve.c
+@@ -237,5 +237,5 @@
+             sysWarnf(scptSenninPrintFailMsgs);
+         }
+-        scptFameListMsg = memAlloc(0xC);
++        scptFameListMsg = memAlloc(sizeof(ScptTextMsg));
+         scptFameListMsg->state = 0;
+         scptFameListMsg->arg = b;
+@@ -316,5 +316,5 @@
+         text = scptSenninCaption(100);
+         gScpt.textOpen = 1;
+-        msg = memCallocField(1, 0xC);
++        msg = memCallocField(1, sizeof(ScptTextMsg));
+         if (msg == NULL) {
+             sysWarnf(scptSenninPrintFailMsgs);
+@@ -451,5 +451,5 @@
+         data = scptSenninCaption(v);
+         gScpt.textOpen = 1;
+-        msg = memCallocField(1, 0xC);
++        msg = memCallocField(1, sizeof(ScptTextMsg));
+         if (msg == NULL) {
+             sysWarnf(scptSenninPrintFailMsgs);
+@@ -1339,5 +1339,5 @@
+ 
+ typedef struct TextPutColZ {
+-    /* 0x0 */ u8 a, r, g, b; /* SysTextAttr.color, a native 0xAARRGGBB */
++    /* 0x0 */ ARGB_FIELDS(a, r, g, b); /* SysTextAttr.color, a native 0xAARRGGBB */
+     /* 0x4 */ u8 pad4[0x8];
+     /* 0xC */ f32 z;
+@@ -1805,5 +1805,5 @@
+ 
+ typedef struct TextPutCol {
+-    /* 0x0 */ u8 a, r, g, b; /* SysTextAttr.color, a native 0xAARRGGBB */
++    /* 0x0 */ ARGB_FIELDS(a, r, g, b); /* SysTextAttr.color, a native 0xAARRGGBB */
+ } TextPutCol;
+ 

@@ -1,0 +1,10 @@
+index 8cc66b9fd539f6881c4189c3ff1006aeaca1bfc1
+--- a/src/game/field/fld_state.c
++++ b/src/game/field/fld_state.c
+@@ -950,5 +950,5 @@
+     FldTask* t;
+ 
+-    if (*(u32*)rec->name == 'comm') {
++    if (BE32(*(u32*)rec->name) == 'comm') {
+         return NULL;
+     }

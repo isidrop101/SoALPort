@@ -1,0 +1,48 @@
+index 16345b4eaf0fed9e463a6a7162f5defbecbb33ec
+--- a/src/ninja/cnk/njCnkVtxD8.c
++++ b/src/ninja/cnk/njCnkVtxD8.c
+@@ -6,4 +6,5 @@
+  * singles. */
+ 
++#ifdef __MWERKS__
+ asm void njCnkVtxD8(s32 n, void* dst, u32* chunk) {
+     nofralloc
+@@ -75,2 +76,38 @@
+     blr
+ }
++#else
++/* PC: C equivalents of the paired-single bodies above. */
++static inline void vtxXf(const f32* m, const f32* v, f32* o) {
++    o[0] = m[0] * v[0] + m[1] * v[1] + m[2] * v[2] + m[3];
++    o[1] = m[4] * v[0] + m[5] * v[1] + m[6] * v[2] + m[7];
++    o[2] = m[8] * v[0] + m[9] * v[1] + m[10] * v[2] + m[11];
++}
++
++static inline void vtxXfN(const f32* m, const f32* v, f32* o) {
++    o[0] = m[0] * v[0] + m[1] * v[1] + m[2] * v[2];
++    o[1] = m[4] * v[0] + m[5] * v[1] + m[6] * v[2];
++    o[2] = m[8] * v[0] + m[9] * v[1] + m[10] * v[2];
++}
++
++void njCnkVtxD8(s32 n, void* dst, u32* chunk) {
++    const f32* m = (const f32*)gXformCur;
++    u32* d = (u32*)dst;
++    u32* s = chunk;
++
++    for (; n > 0; n--, d += 4, s += 4) {
++        vtxXf(m, (const f32*)s, (f32*)d);
++        d[3] = s[3];
++    }
++}
++
++void njCnkVtxUF(s32 n, void* dst, u32* chunk) {
++    const f32* m = (const f32*)gXformCur;
++    u32* d = (u32*)dst;
++    u32* s = chunk;
++
++    for (; n > 0; n--, d += 4, s += 4) {
++        vtxXf(m, (const f32*)s, (f32*)d);
++        d[3] = s[3];
++    }
++}
++#endif

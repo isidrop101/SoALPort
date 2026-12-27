@@ -1,0 +1,10 @@
+index 78bf35eb3365684c659e5eb906f6b062a3838ca2
+--- a/src/game/field/player/fld_ship_main.c
++++ b/src/game/field/player/fld_ship_main.c
+@@ -1715,5 +1715,5 @@
+     e->mode = 0;
+     fldGndProbeMask[2] = -1;
+-    e->touch = memAlloc(0x18);
++    e->touch = memAlloc(6 * sizeof(void*));
+     e->fog = 1;
+     e->depthNear = (-1.0e+03f);

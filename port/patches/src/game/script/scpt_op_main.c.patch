@@ -1,0 +1,121 @@
+index ba2c016f1f6432dd2ab15581ba18860231cc992c
+--- a/src/game/script/scpt_op_main.c
++++ b/src/game/script/scpt_op_main.c
+@@ -571,8 +571,8 @@
+         gScpt.fadeFrame = 0;
+         gScpt.fadeLen = len;
+-        gScpt.fadeArgb[0] = 0;
+-        gScpt.fadeArgb[1] = r;
+-        gScpt.fadeArgb[2] = g;
+-        gScpt.fadeArgb[3] = b;
++        gScpt.fadeArgb[ARGB_B(0)] = 0;
++        gScpt.fadeArgb[ARGB_B(1)] = r;
++        gScpt.fadeArgb[ARGB_B(2)] = g;
++        gScpt.fadeArgb[ARGB_B(3)] = b;
+     }
+     if (flags & SCPT_STEP) {
+@@ -584,8 +584,8 @@
+         gScpt.fadeAlpha = level;
+         if (level > 255.0f) {
+-            gScpt.fadeArgb[0] = 0xFF;
+-            return 0;
+-        }
+-        gScpt.fadeArgb[0] = (s32)level;
++            gScpt.fadeArgb[ARGB_B(0)] = 0xFF;
++            return 0;
++        }
++        gScpt.fadeArgb[ARGB_B(0)] = (s32)level;
+         if (gScpt.fadeLen == gScpt.fadeFrame) {
+             return 0;
+@@ -622,8 +622,8 @@
+         gScpt.fadeFrame = len;
+         gScpt.fadeLen = len;
+-        gScpt.fadeArgb[0] = 0xFF;
+-        gScpt.fadeArgb[1] = r;
+-        gScpt.fadeArgb[2] = g;
+-        gScpt.fadeArgb[3] = b;
++        gScpt.fadeArgb[ARGB_B(0)] = 0xFF;
++        gScpt.fadeArgb[ARGB_B(1)] = r;
++        gScpt.fadeArgb[ARGB_B(2)] = g;
++        gScpt.fadeArgb[ARGB_B(3)] = b;
+     }
+     if (flags & SCPT_STEP) {
+@@ -635,9 +635,9 @@
+         gScpt.fadeAlpha = level;
+         if (level < 0.0f) {
+-            gScpt.fadeArgb[0] = 0;
++            gScpt.fadeArgb[ARGB_B(0)] = 0;
+             gScpt.fadeOn = 0;
+             return 0;
+         }
+-        gScpt.fadeArgb[0] = (s32)level;
++        gScpt.fadeArgb[ARGB_B(0)] = (s32)level;
+         if (gScpt.fadeFrame == 0) {
+             gScpt.fadeOn = 0;
+@@ -679,8 +679,8 @@
+         gScpt.fadeAlpha = level;
+         if (level > 255.0f) {
+-            gScpt.fadeArgb[0] = 0xFF;
+-            return 0;
+-        }
+-        gScpt.fadeArgb[0] = (s32)level;
++            gScpt.fadeArgb[ARGB_B(0)] = 0xFF;
++            return 0;
++        }
++        gScpt.fadeArgb[ARGB_B(0)] = (s32)level;
+         if (gScpt.fadeLen == gScpt.fadeFrame) {
+             return 0;
+@@ -721,9 +721,9 @@
+         gScpt.fadeAlpha = level;
+         if (level < 0.0f) {
+-            gScpt.fadeArgb[0] = 0;
++            gScpt.fadeArgb[ARGB_B(0)] = 0;
+             gScpt.fadeOn = 0;
+             return 0;
+         }
+-        gScpt.fadeArgb[0] = (s32)level;
++        gScpt.fadeArgb[ARGB_B(0)] = (s32)level;
+         if (gScpt.fadeFrame == 0) {
+             gScpt.fadeOn = 0;
+@@ -2388,5 +2388,5 @@
+         scptCamSplineFree();
+         cur += 4;
+-        p = memCallocField(1, 0x20);
++        p = memCallocField(1, sizeof(void*) == 4 ? 0x20 : sizeof(CamSpline));
+         VM_SPLINE_SET(p);
+         if (p == NULL) {
+@@ -2562,5 +2562,5 @@
+         scptCamSplineFree();
+         cur += 4;
+-        p = memCallocField(1, 0x20);
++        p = memCallocField(1, sizeof(void*) == 4 ? 0x20 : sizeof(CamSpline));
+         if (p == NULL) {
+             sysWarnf("scptMVCA: malloc failed");
+@@ -4975,5 +4975,5 @@
+         }
+         gScpt.textOpen = 1;
+-        msg = memCallocField(1, 0x10);
++        msg = memCallocField(1, sizeof(ScptTextMsg));
+         if (msg == NULL) {
+             sysWarnf("scptSELECT1: malloc failed");
+@@ -5024,5 +5024,5 @@
+         task->pc = cur;
+         gScpt.textOpen = 1;
+-        msg = memCallocField(1, 0x10);
++        msg = memCallocField(1, sizeof(ScptTextMsg));
+         if (msg == NULL) {
+             sysWarnf("scptSELECT1: malloc failed");
+@@ -5082,5 +5082,5 @@
+         }
+         gScpt.textOpen = 1;
+-        msg = memCallocField(1, 0xC);
++        msg = memCallocField(1, sizeof(ScptTextMsg));
+         if (msg == NULL) {
+             sysWarnf("scptPRINT MES: malloc failed 1");
+@@ -5126,5 +5126,5 @@
+         task->pc = cur + 4;
+         gScpt.textOpen = 1;
+-        msg = memCallocField(1, 0xC);
++        msg = memCallocField(1, sizeof(ScptTextMsg));
+         if (msg == NULL) {
+             sysWarnf("scptPRINT: malloc failed 1");

@@ -1,0 +1,10 @@
+index 609c0cefbf606735b1cdb62e1902eaeb15095d91
+--- a/include/game/field/weather/fld_sky_main.h
++++ b/include/game/field/weather/fld_sky_main.h
+@@ -15,5 +15,5 @@
+ typedef struct SkyModel {
+     /* 0x00 */ u8 pad00[0xC];
+-    /* 0x0C */ u8** vtx; /* NJS_OBJECT model slot: points at the vlist slot */
++    /* 0x0C */ NJPTR(NJPTR(u8)) vtx; /* NJS_OBJECT model slot: points at the vlist slot */
+ } SkyModel;
+ 

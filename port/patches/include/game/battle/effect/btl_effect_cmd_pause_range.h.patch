@@ -1,0 +1,13 @@
+index fa3dcb45067368ddac80e7f72ecd5fa02235c8a3
+--- a/include/game/battle/effect/btl_effect_cmd_pause_range.h
++++ b/include/game/battle/effect/btl_effect_cmd_pause_range.h
+@@ -22,7 +22,7 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ u8 pad08[0x8];
+-    /* 0x10 */ PauseRangeParam* cmd;
++    /* 0x10 */ NJPTR(PauseRangeParam) cmd;
+     /* 0x14 */ s16 id[8];
+     /* 0x24 */ s16 at[8];

@@ -1,0 +1,1378 @@
+# port/data/types.tsv -- C types of DOL data labels for port/tools/data2c.py. TYPES ONLY, never values.
+# source: hand (a human; kept on --write, wins) | src-decl (a declaration in src/ or include/, clang AST;
+#   several rows = conflicting declarations, best first) | asm-directive / sym-hint (informational:
+#   re-derived at emit time from dtk's asm).  desc grammar: s8 u8 char s16 u16 s32 u32 s64 u64 f32 f64
+#   ptr | [N]T array | {name:T,...} struct | U{name:T,...} union.  An empty desc = the declaration
+#   could not be converted (note says why).  To type a table by hand: add a row with source `hand`.
+address	label	section	size	ctype	desc	source	note
+0x80306080	btlRingLayoutBuf	.bss	0x1C	f32[7]	[7]f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x80306080	btlRingLayoutBuf	.bss	0x1C	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8030609C	btlRingOpenLayoutBuf	.bss	0x1C	f32[7]	[7]f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x803060B8	btlSpEase	.bss	0x18	BtlSpEase	{state:s32,spMax:f32,sp:f32,spShown:f32,out:f32,pad14:[4]u8}	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x803060D0	btlQuadVtx	.bss	0x60	BtlQuadVtx[4]	[4]{x:f32,y:f32,z:f32,u:f32,v:f32,col:u32}	src-decl	extern in 1 file(s): src/game/battle/ui/btl_quad.c
+0x80306130	btlPlate	.bss	0x30	BtlEffSlot *[12]	[12]ptr	src-decl	extern in 1 file(s): src/game/battle/ui/btl_plate.c
+0x80306160	btlDemoPadState	.bss	0x30	G03Demo	{pad00:[4]u8,wait:s16,pad06:[6]u8,track:[1]{pos:s16,pad02:[2]u8,seq:ptr}}	src-decl	extern in 1 file(s): src/game/battle/btl_demo_pad.c
+0x80306190	btlAltBlendState	.bss	0x28	BtlAltBlend	{on:s32,count:s32,mode:[2]s32,size:[2]{w:s32,h:s32},tw:s32,th:s32}	src-decl	extern in 1 file(s): include/game/battle/model/btl_anim_blend.h
+0x803061B8	btlCharaShadowCount	.bss	0x10	u8[12]	[12]u8	src-decl	extern in 1 file(s): src/game/battle/effect/btl_effect_cmd_camera.c
+0x803061C8	btlTurnOrderTbl	.bss	0x90	TurnEntry[12]	[12]{slot:s8,key:s32,pad8:[4]u8}	src-decl	extern in 1 file(s): src/game/battle/btl_turn.c
+0x80306258	btlEncounterEnemyId	.bss	0x18	s16[12]	[12]s16	src-decl	extern in 1 file(s): src/game/battle/stage/btl_stage_piece.c
+0x80306270	btlSchedStall	.bss	0x18	s16[12]	[12]s16	src-decl	extern in 1 file(s): include/game/battle/btl_combatant.h
+0x80306288	btlTargetRanking	.bss	0x90	BtlTgtRank[12]	[12]{slot:s8,pri:s32,dist:s32}	src-decl	extern in 1 file(s): include/game/battle/ai/btl_target.h
+0x80306318	btlTargetCandidates	.bss	0x20	s32[8]	[8]s32	src-decl	extern in 1 file(s): src/game/battle/ai/btl_enemy_ai.c
+0x80306338	btlTgtRankScratch	.bss	0x90	BtlTgtRank[12]	[12]{slot:s8,pri:s32,dist:s32}	src-decl	extern in 1 file(s): src/game/battle/action/btl_react.c
+0x803063C8	btlPartIds	.bss	0x30	s16 *[12]	[12]ptr	src-decl	extern in 1 file(s): include/game/battle/model/btl_part_list.h
+0x803063F8	btlPartList	.bss	0x30	PartNode *[12]	[12]ptr	src-decl	extern in 1 file(s): src/game/battle/model/btl_part_list.c
+0x80306428	manshipFlags	.bss	0x70	u8[112]	[112]u8	src-decl	extern in 1 file(s): include/game/field/fld_manship.h
+0x80306498	manshipLive	.bss	0x100	FldEnt *[64]	[64]ptr	src-decl	extern in 1 file(s): include/game/field/fld_manship.h
+0x80306598	fldCamWork	.bss	0x330	FldCamWork		src-decl	unknown type 'struct GndProbe2::(anonymous union)::(anonymous at include/game/collision/ground.h:80:24)'; extern in 1 file(s): include/game/field/fld_camera.h
+0x803069C0	fldMovWorkBuf	.bss	0x28	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x803069E8	fldCloudRenderState	.bss	0x28	FldCloudTimer	{pad:[8]u8,flags:s32}	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x80306A10	fldCloudSaveBuf	.bss	0x20	NjCamera	{pos:{x:f32,y:f32,z:f32},at:{x:f32,y:f32,z:f32},roll:s16,fov:s16,mode:u32}	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x80306AB8	effRotAxesYxz	.bss	0xC	EffProbe	{a:{x:f32,y:f32,z:f32},b:{x:f32,y:f32,z:f32}}	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x80306AB8	effRotAxesYxz	.bss	0xC	char[]	[]char	src-decl	extern in 1 file(s): build/GEAP8P/include/vars_field_ext.inc
+0x80306AC4	lbl_80306AC4	.bss	0xC	char[]	[]char	src-decl	extern in 1 file(s): build/GEAP8P/include/vars_field_ext.inc
+0x80306AD0	effRotAxesXyz	.bss	0xC	EffProbe	{a:{x:f32,y:f32,z:f32},b:{x:f32,y:f32,z:f32}}	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x80306AD0	effRotAxesXyz	.bss	0xC	char[]	[]char	src-decl	extern in 1 file(s): build/GEAP8P/include/vars_field_ext.inc
+0x80306ADC	lbl_80306ADC	.bss	0xC	char[]	[]char	src-decl	extern in 1 file(s): build/GEAP8P/include/vars_field_ext.inc
+0x80306AE8	effAttachCache	.bss	0x30	EffAtCache	{task:ptr,ent:ptr,id:u32,node:u32,pos:{x:f32,y:f32,z:f32},rot:{x:s32,y:s32,z:s32},frame:f32,motion:ptr}	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x80306B18	effNodeRotMtx	.bss	0x40	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x80306B58	effNodePosMtx	.bss	0x40	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x80306B98	effManCopyTaskTbl	.bss	0x100	FldTask *[64]	[64]ptr	src-decl	extern in 1 file(s): src/game/effect/eff_manager.c
+0x80306D68	fldEncScratch	.bss	0x2000	u8[8192]	[8192]u8	src-decl	extern in 1 file(s): src/game/field/fld_encounter.c
+0x80309188	scptHookTbl	.bss	0x10	ScptHookTbl	{list:ptr,add:ptr,max:s16,count:s16,addCount:s16,total:s16}	src-decl	extern in 1 file(s): src/game/script/scpt_hook.c
+0x80309198	fldShipGndPushDir	.bss	0x10	Vec	{x:f32,y:f32,z:f32}	src-decl	extern in 1 file(s): src/game/field/player/fld_ship_main.c
+0x803092A8	fldPlaceNamePlate	.bss	0x18	HousePlate	{mode:s8,pad01:[7]u8,dir:s8,pad09:[3]u8,x:f32,y:f32}	src-decl	extern in 1 file(s): src/game/field/map/fld_map_place_name.c
+0x803092C0	fldKmapList	.bss	0x28	FldEnt *[10]	[10]ptr	src-decl	extern in 1 file(s): src/game/field/map/fld_map_area.c
+0x803092E8	fldKmapMarkPos	.bss	0x10	Vec	{x:f32,y:f32,z:f32}	src-decl	extern in 1 file(s): src/game/field/map/fld_map_area.c
+0x803092F8	sonarState	.bss	0x78	SonarState	{open:s16,cell:s16,row:s16,col:s16,pos:f32,pad0C:[8]u8,remain:u16,count:u16,pingCell:[10]u16,mark:[8][9]u8,crane:s16,pad76:[2]u8}	src-decl	extern in 1 file(s): src/game/field/map/fld_map_sonar.c
+0x80309370	fldWarpName	.bss	0x20	char[]	[]char	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x80309390	fldMoon2Quad	.bss	0x88	FldQuadPrim	{bank:ptr,pts:[4]{x:f32,y:f32,z:f32},cols:[4]s32,st:[8]s16,p:ptr,c:ptr,t:ptr,n:s32,pos:{x:f32,y:f32,z:f32},unk70:s32,angXY:s32,angZ:s32,sx:f32,sy:f32,sz:f32}	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_moon2.c
+0x80309418	fldPlSectorOrigin	.bss	0xC	Vec	{x:f32,y:f32,z:f32}	src-decl	extern in 1 file(s): src/game/field/player/fld_player_actions.c
+0x80309424	fldPlSectorProbePt	.bss	0xC	Vec	{x:f32,y:f32,z:f32}	src-decl	extern in 1 file(s): src/game/field/player/fld_player_actions.c
+0x80309430	fldPlProbeSoft	.bss	0xC	s32[3]	[3]s32	src-decl	extern in 1 file(s): src/game/field/player/fld_player_actions.c
+0x8030943C	fldPlProbeHit	.bss	0xC	s32[3]	[3]s32	src-decl	extern in 1 file(s): src/game/field/player/fld_player_actions.c
+0x80309448	fldPlWalkMsg	.bss	0x30	ScptWaypoint	{x:f32,y:f32,z:f32,rx:f32,ry:f32,rz:f32,pace:f32,motion:s32,shape:s32,speed:f32,ground:s32,loop:s32}	src-decl	extern in 1 file(s): src/game/field/player/fld_player_actions.c
+0x80309478	fldPlSmoothXZRing	.bss	0x20	FldXZ[4]	[4]{x:f32,z:f32}	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x80309498	fldPlayerBodyTmpl	.bss	0x60	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/field/player/fld_player_camera.c
+0x803094F8	fldRainDropBuf	.bss	0x40	FldQuadVtx[4]	[4]{x:f32,y:f32,z:f32,col:u32}	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_rain.c
+0x80309538	lensFxTmpVtx	.bss	0x40	FxVtx3[4]	[4]{x:f32,y:f32,z:f32,col:s32}	src-decl	extern in 1 file(s): src/game/shipbattle/effect/sb_fx_lens.c
+0x80309578	lensFxSwapTmp	.bss	0x68	u8[104]	[104]u8	src-decl	extern in 1 file(s): src/game/shipbattle/effect/sb_fx_lens.c
+0x803095E0	sbBgmSampPath	.bss	0x20	char[32]	[32]char	src-decl	extern in 1 file(s): src/game/shipbattle/sb_main.c
+0x80309600	sbEnemyShipKindIds	.bss	0x20	s32[8]	[8]s32	src-decl	extern in 1 file(s): src/game/shipbattle/sb_main.c
+0x80309620	sbCmdCursorSprites	.bss	0x20	SprList *[2][4]	[2][4]ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_cmd_window.c
+0x80309640	sbEnemyWork	.bss	0x430	SbShipStats[4]	[4]{name:[17]char,id:s8,pad12:[2]u8,hpMax:s32,hp:s32,defense:s16,defenseUp:s16,magicDefense:s16,magicDefenseUp:s16,quick:s16,quickUp:s16,resist:[6]s16,resistUp:[6]s16,dodge:s16,dodgeUp:s16,magicPower:s16,magicPowerUp:s16,critPct:s16,critPctUp:s16,unk4C:s16,unk4E:s16,atkDefUpTurns:s16,quickUpTurns:s16,statsDownTurns:s16,silenceTurns:s16,crewAboard:u32,crewUsed:u32,weapon:[5]{name:[17]char,pad11:[1]u8,id:s16,category:s8,element:s8,attack:s16,attackUp:s16,hit:s16,hitUp:s16,limit:s8,spCost:s8,spCostUp:s8}}	src-decl	extern in 1 file(s): include/game/shipbattle/sb_work.h
+0x80309A70	sbPlayerWork	.bss	0x348	SbPlayerWork	{inv:{post:[4]s8,rating:s16,spMax:s16,sp:s16,unkA:s16,spPerTurn:s16,items:[80]{id:s16,count:s8,pad3:u8},shipItems:[30]{id:s16,count:s8,pad3:u8}},crew:[4]{name:[11]char,id:s8,level:s8,mpMax:s8,mp:s8,known:[8]s8,pad17:[1]u8,will:s16,willUp:s16},ship:{name:[17]char,id:s8,pad12:[2]u8,hpMax:s32,hp:s32,defense:s16,defenseUp:s16,magicDefense:s16,magicDefenseUp:s16,quick:s16,quickUp:s16,resist:[6]s16,resistUp:[6]s16,dodge:s16,dodgeUp:s16,magicPower:s16,magicPowerUp:s16,critPct:s16,critPctUp:s16,unk4C:s16,unk4E:s16,atkDefUpTurns:s16,quickUpTurns:s16,statsDownTurns:s16,silenceTurns:s16,crewAboard:u32,crewUsed:u32,weapon:[5]{name:[17]char,pad11:[1]u8,id:s16,category:s8,element:s8,attack:s16,attackUp:s16,hit:s16,hitUp:s16,limit:s8,spCost:s8,spCostUp:s8}}}	src-decl	extern in 1 file(s): include/game/shipbattle/sb_work.h
+0x80309DB8	sbPlayerAction	.bss	0x20	SbAction	{phase:s8,state:s8,row:s8,type:s8,weapon:s8,tab:s8,page:s8,slot:s8,col:s8,end:s8,help:s8,held:s8,fx:nptr,ids:[6]s8,sp:s16,spent:[4]s16}	src-decl	extern in 1 file(s): include/game/shipbattle/sb_player_command.h
+0x80309DD8	sbEffMldState	.bss	0x50	SbeStream	{id:s32,loaded:s32,busy:s32,path:[64]char,data:ptr}	src-decl	extern in 1 file(s): src/game/shipbattle/sb_sound.c
+0x80309E28	sbSeDupPrev	.bss	0x190	s8[400]	[400]s8	src-decl	extern in 1 file(s): src/game/shipbattle/sb_sound.c
+0x80309FB8	sbSeDupCur	.bss	0x190	s8[400]	[400]s8	src-decl	extern in 1 file(s): src/game/shipbattle/sb_sound.c
+0x8030A148	sbCamHistory	.bss	0x4C	SbCamPose	{look:{x:f32,y:f32,z:f32},ang:{x:s32,y:s32,z:s32},fov:f32,pos:{x:f32,y:f32,z:f32},posOld:{x:f32,y:f32,z:f32},lookOld:{x:f32,y:f32,z:f32},angOld:{x:s32,y:s32,z:s32}}	src-decl	extern in 1 file(s): src/game/shipbattle/sb_cam_main.c
+0x8030A194	sbSlotTbl	.bss	0x184	SbPlaceSlot[32]	[32]{pad0:[8]u8,buf:ptr}	src-decl	extern in 1 file(s): include/game/shipbattle/part/sb_part_list.h
+0x8030A318	sbErrMsgBuf	.bss	0x100	char[]	[]char	src-decl	extern in 1 file(s): src/game/shipbattle/sb_ship_model.c
+0x8030A418	sbStsTask	.bss	0x20	SbStsTask *[8]	[8]ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_status.h
+0x8030A438	sbStsSlot	.bss	0x20	IconPlate *[8]	[8]ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_status.h
+0x8030A458	sbStsTextRow	.bss	0x60	SbStsRow[4]	[4][24]char	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_status.h
+0x8030A4B8	sbStsSides	.bss	0x120	SbCmdShip[2]	[2]{count:s16,sp:s16,unk04:s32,heal:s32,damage:s32,cmd:[8]{kind:s8,side:s8,slot:s8,actor:s8,sub:s8,weapon:s8,element:s8,result:s8,id:s16,opcode:s16,damage:s32}}	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_round.c
+0x8030A5D8	sndEmitVoice	.bss	0x18	SndEmitVoice[3]	[3]{task:ptr,state:s32}	src-decl	extern in 1 file(s): src/game/sound/snd_emitter.c
+0x8030A5F0	menuHakkenSel	.bss	0x18	HakCursor	{page:s32,pos:s32,dir:s32,list:s32,idx:s32,found:s32}	src-decl	extern in 1 file(s): src/game/menu/screen/menu_discovery_detail.c
+0x8030A608	menuMain	.bss	0x360	MenuMain	{party:ptr,ship:ptr,shipParam:ptr,partySize:s8,pad00D:[3]u8,screen:[157]ptr,pad284:[112]u8,state:[22]s32,light0:f32,light1:f32,light2:f32,light3:f32}	src-decl	extern in 1 file(s): include/game/menu/menu_screen.h
+0x8030A968	menuIconDescs	.bss	0x108	MenuIconDesc[]	[]{listKind:s8,category:s8,pad02:[2]u8,itemId:s32,name:nptr,slotMask:s32,stat:[7]s32}	src-decl	extern in 1 file(s): include/game/menu/menu_screen.h
+0x8030AA70	menuGetStatVals	.bss	0x2C	s32[]	[]s32	src-decl	extern in 1 file(s): src/game/menu/window/menu_win_get.c
+0x8030AA9C	menuGetShipBuf	.bss	0x20C	u8[]	[]u8	src-decl	extern in 1 file(s): include/game/menu/window/menu_windows.h
+0x8030ACA8	menuRumbleCtx	.bss	0x10	StatusCtx	{pad00:[8]u8,last:s32}	src-decl	extern in 1 file(s): src/game/menu/menu_option_values.c
+0x8030ACB8	menuParty	.bss	0xA50	MenuCursor[22]	[22]{flags:s32,pos:s32,posOld:s32,posMask:s32,posMask2:s32,pos2:s32,pos2Old:s32,pos2Mask:s32,pos2Mask2:s32,pos3:s32,pos3Old:s32,pos3Mask:s32,pos3Mask2:s32,pos4:s32,pos4Old:s32,pos4Mask:s32,pos4Mask2:s32,page:s32,pageOld:s32,pageMask:s32,pageMask2:s32,pad54:[24]u8,step:s32,stepState:s32,blink:f32}	src-decl	extern in 1 file(s): include/game/menu/menu_cursor.h
+0x8030B708	gMenuSeHandles	.bss	0x70	u32[28]	[28]u32	src-decl	extern in 1 file(s): include/game/menu/menu_main.h
+0x8030B8EC	pad_06_8030B8EC_bss	.bss	0x4		[4]u8	asm-directive	
+0x8030B8F0	sQuad	.bss	0x60	SprVtx[4]	[4]{x:f32,y:f32,z:f32,u:f32,v:f32,color:u32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_ui_draw.c
+0x8030B950	uiBankTable	.bss	0x28	void *[]	[]ptr	src-decl	extern in 1 file(s): include/game/gfx/ui_part.h
+0x8030B978	btlRewardBlock	.bss	0x130	BtlResult	{exp:s32,magicExp:s32,gold:s32,item:[3]{id:s16,count:s8,pad3:u8},flags:s16,pad1A:[2]u8,tables:ptr,member:[4]{chara:s8,alive:u8,element:u8,level:u8,exp:s32,nextExp:s32,magicLevel:[6]u8,pad12:[2]u8,magicNext:[6]s32,stat:[5]s16,maxHp:s16,spiritPerTurn:s16,spiritMax:s16,mpMax:s16,magicBits:[5]u8,pad43:u8}}	src-decl	extern in 1 file(s): include/game/battle/btl_result.h
+0x8030BAA8	sysHookTable	.bss	0xC0	HookSlot[8]	[8]{f:[6]ptr}	src-decl	extern in 1 file(s): src/game/sys/sys_hook.c
+0x8030BCD0	gfxClipStack	.bss	0x100	Vec2f[]	[]{x:f32,y:f32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_render_state.c
+0x8030BDD0	renderStateApplied	.bss	0x28	RenderState	{control3D:u32,attrAnd:u32,attrOr:u32,material:{a:f32,r:f32,g:f32,b:f32},blendSrc:s32,blendDst:s32,fog:s32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_render_state.c
+0x8030BDF8	renderStateStack	.bss	0x500	RenderState[]	[]{control3D:u32,attrAnd:u32,attrOr:u32,material:{a:f32,r:f32,g:f32,b:f32},blendSrc:s32,blendDst:s32,fog:s32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_render_state.c
+0x8030C2F8	fadeQuad	.bss	0x40	GfxVtx2D[]	[]{x:f32,y:f32,z:f32,color:u32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_screen_fade.c
+0x8030C338	gfxLayerHeads	.bss	0x28	ZNode *[10]	[10]ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8030C360	gfxDeferredRect	.bss	0x10	Vec4	{x:f32,y:f32,z:f32,w:f32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_deferred.c
+0x8030C370	gfxDeferredLists	.bss	0x100	void *[64]	[64]ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_deferred.c
+0x8030C470	sysClearZQuad	.bss	0x40	GfxVtx2D[4]	[4]{x:f32,y:f32,z:f32,color:u32}	src-decl	extern in 1 file(s): include/game/gfx/gfx_prim_2d.h
+0x8030C4B0	gfxQuadVtxBuf	.bss	0x60	SprVtx[]	[]{x:f32,y:f32,z:f32,u:f32,v:f32,color:u32}	src-decl	extern in 1 file(s): include/game/gfx/gfx_sprite_draw.h
+0x8030C510	sbAiPickTable	.bss	0x28	SbAiPickTbl	{last:[4]{kind:s8,row:s8,sub:s8,id:s8,end:s8},now:[4]{kind:s8,row:s8,sub:s8,id:s8,end:s8}}	src-decl	extern in 1 file(s): include/game/shipbattle/sb_player_command.h
+0x8030C538	sbNameTagSlots	.bss	0x40	SbNameTag[8]	[8]{tex:nptr,no:u32}	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8030C578	sbShipRoster	.bss	0xA0	SbShipSlot[8]	[8]{task:ptr,mask:u16,unk06:s16,hp:s32,hpMax:s32,kind:s32}	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8030C618	sbSceneTbl	.bss	0x180	SbSceneTbl[32]	[32]{count:s32,total:s32,ents:ptr}	src-decl	extern in 1 file(s): include/game/shipbattle/scene/sb_scene.h
+0x8030C798	btlCellScratch	.bss	0x50	s32[20]	[20]s32	src-decl	extern in 1 file(s): src/game/battle/btl_preload.c
+0x8030C7E8	btlResetUnusedVec	.bss	0xC	f32[3]	[3]f32	src-decl	extern in 1 file(s): src/game/battle/btl_preload.c
+0x8030C7F4	btlSlot	.bss	0x180	BtlSlot[12]	[12]{cmd:s32,target:s8,mode:u8,param:s16,hitRoll:s8,status:char,willCounter:s8,counterTarget:s8,reactMode:u8,cost:s8,itemBroke:s8,pad0F:[1]u8,lastCmd:s32,lastTarget:s8,unk15:s8,lastMoveId:s16,lastMagicTarget:s8,unk19:s8,lastItemId:s16,lastItemTarget:s8,pad1D:[3]u8}	src-decl	extern in 1 file(s): include/game/battle/btl_combatant.h
+0x8030C974	btlTurnOrder	.bss	0xC	s8[12]	[12]s8	src-decl	extern in 1 file(s): src/game/battle/btl_turn.c
+0x8030C980	btlGridQueue	.bss	0x400	s8[512][2]	[512][2]s8	src-decl	extern in 1 file(s): src/game/battle/action/btl_grid.c
+0x8030CD80	btlCombatant	.bss	0x30	BtlCombatant *[12]	[12]ptr	src-decl	extern in 1 file(s): include/game/battle/btl_combatant.h
+0x8030CDB0	btlSched	.bss	0xC0	BtlSched[12]	[12]{state:s32,partner:s8,pad05:u8,param:s16,hit:s8,animDone:s8,willCounter:s8,counterTarget:s8,reactMode:u8,target:s8,pad0E:[2]u8}	src-decl	extern in 1 file(s): include/game/battle/btl_combatant.h
+0x8030CE70	btlEncounter	.bss	0xD8	BtlEncounter	{eventNo:s16,party:s16,stage:s16,pad06:[18]u8,pos:[12]{unk0:u8,row:s8,col:s8,pad3:u8,x:f32,z:f32,rot:s32}}	src-decl	extern in 1 file(s): include/game/battle/btl_encounter.h
+0x8030CF48	fldEncParties	.bss	0x504	EncParties	{count:s16,name:[32][32]char,pad402:[2]u8,buf:[32]ptr,read:[32]ptr}	src-decl	extern in 1 file(s): include/game/battle/stage/btl_enc_parties.h
+0x8030D44C	btlSlotEnemyId	.bss	0x18	s16[12]	[12]s16	src-decl	extern in 1 file(s): include/game/battle/btl_unit.h
+0x8030D464	btlUnit	.bss	0x30	BtlUnit *[12]	[12]ptr	src-decl	extern in 1 file(s): include/game/battle/btl_unit.h
+0x8030D494	gMotMatList	.bss	0x10	MotMatEntry	{next:ptr,mtx:ptr,node:ptr,mode:u8}	src-decl	extern in 1 file(s): src/game/battle/model/btl_motion_texture.c
+0x8030D4A4	btlActorTbl	.bss	0x38	BtlActor *[14]	[14]ptr	src-decl	extern in 1 file(s): include/game/battle/btl_actor.h
+0x8030D4DC	btlStageInfo	.bss	0x2C	BtlStageInfo	{id:u16,pad02:[6]u8,flags:u32,pad0C:[4]u8,wallStep:f32,innerStep:f32,fogColor:u32,fogRate:f32,cur:u32,grid:ptr,models:ptr}	src-decl	extern in 1 file(s): include/game/battle/stage/btl_stage_slot.h
+0x8030D508	btlLightSlots	.bss	0x40	BtlLightSlot[]	[]{light:u32,task:u32,held:u32,used:u8,pad0D:[3]u8}	src-decl	extern in 1 file(s): include/game/battle/stage/btl_jouchu.h
+0x8030D548	btlCamLive	.bss	0x244	BtlCamLive	{pad000:[64]u8,primary:nptr,secondary:nptr,flags:u32,eye:{x:f32,y:f32,z:f32},at:{x:f32,y:f32,z:f32},rot:{x:s32,y:s32,z:s32},eyeOfs:{x:f32,y:f32,z:f32},shake:{x:f32,y:f32,z:f32},shot:{pad000:[32]u8,eye:{x:f32,y:f32,z:f32},rot:{x:s32,y:s32,z:s32},at:{x:f32,y:f32,z:f32},pad044:[36]u8,flags:u32,flags6C:u32,frame:s16,pad072:[2]u8,owner:nptr,pad078:[4]u8,ids:[8]s8,pad084:[4]u8,range:f32,a:{x:f32,y:f32,z:f32},b:{x:f32,y:f32,z:f32},eyeVel:{x:f32,y:f32,z:f32},atVel:{x:f32,y:f32,z:f32},pad0BC:[24]u8,pitch:f32,yaw:f32,yawStep:f32,lift:f32,baseYaw:f32,top:{x:f32,y:f32,z:f32},eyeStart:{x:f32,y:f32,z:f32},atGoal:{x:f32,y:f32,z:f32},count:s16,state:s16,savedMode:s16,mode:s16,eyeCurve:[4]{x:f32,y:f32,z:f32},atCurve:[4]{x:f32,y:f32,z:f32},idA:s8,idB:s8,pad176:[2]u8,def:nptr},qKind:[10]s8,pad20E:[2]u8,qFlags:[10]u32,qUnit:[10]s8}	src-decl	extern in 1 file(s): include/game/battle/btl_camera.h
+0x8030D78C	btlState	.bss	0x1D0	BtlState	{unusedMark:s32,pad004:[4]u8,loading:ptr,recsA:ptr,recsB:ptr,grid:[9][9]s8,pad065:[3]u8,listTask:ptr,flags:u32,voiceBank:s16,crewUnit:s8,pad073:[1]u8,bankSize:[2]u32,bank:[2]ptr,bankName:[2][32]char,pending:ptr,pendingB:ptr,voice:[2]{stream:nptr,unit:s8,kind:s8,action:s16,sub:s16,padA:[6]u8},timeScale:f32,eventId:s16,pad0F2:[2]u8,hitUnits:u32,std0:ptr,std1:ptr,mlk:ptr,recs:[13]ptr,recsKey:[12]s32,vibMode:s32,vibOn:u8,vibKind:u8,vibLevel:s8,vibSpeed:u8,vibCount:u8,pad171:[15]u8,markA:ptr,markB:ptr,overlayColor:u32,pad18C:[4]u8,w190:u32,padHistory:[10]s32,padHistoryIdle:u32,padHistoryPos:u32,nTasks:s32,skipFrame:s16,skipAt:s16,skipFlags:u32}	src-decl	extern in 1 file(s): include/game/battle/btl_state.h
+0x8030D95C	fldShipWarpAng	.bss	0xC	Vec3i	{x:s32,y:s32,z:s32}	src-decl	extern in 1 file(s): src/game/field/fld_path_slot.c
+0x8030D968	fldShipWarpPos	.bss	0xC	Vec	{x:f32,y:f32,z:f32}	src-decl	extern in 1 file(s): include/game/field/player/fld_ship_main.h
+0x8030D974	gMenuBlinkTimer	.bss	0x24	u16[18]	[18]u16	src-decl	extern in 1 file(s): src/game/gfx/gfx_ui_draw.c
+0x8030D998	fldMovSaveBuf	.bss	0x20	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8030D9B8	fldBodyFootprintPts	.bss	0x24	Vec[3]	[3]{x:f32,y:f32,z:f32}	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8030D9DC	fldBodyXformTmp	.bss	0x24	Vec[3]	[3]{x:f32,y:f32,z:f32}	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8030DA00	fldPlaceReq	.bss	0x20	FldPlaceReq	{kind:s32,motion:s32,x:f32,y:f32,z:f32,angX:f32,angY:f32,angZ:f32}	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8030DA20	fldRenderState	.bss	0x28	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8030DA48	fldGndProbeMask	.bss	0xC	u32[3]	[3]u32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8030DA54	fldAreaPathUnused	.bss	0x100	s8[]	[]s8	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8030DB54	fldAreaMldPath	.bss	0x100	char[]	[]char	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8030DC54	fldAreaSctPath	.bss	0x100	char[]	[]char	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8030DD54	padRepeatTbl	.bss	0x90	PadSlot[4]	[4]{held:u32,prev:u32,trg:u32,rep:u32,hold:u32,delay:u32,repeats:u32,sx:s16,sy:s16,camFlags:u32}	src-decl	extern in 1 file(s): include/game/sys/sys_pad.h
+0x8030DDE4	fldPlayerSavedAng	.bss	0x18	s32[6]	[6]s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8030DDFC	fldPlayerSavedPos	.bss	0x18	f32[6]	[6]f32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8030DE14	fldShipSave	.bss	0xCC0	FldShipSave	{area:s32,letter:s8,pad005:[51]u8,pos:{x:f32,y:f32,z:f32},ang:{x:s32,y:s32,z:s32},gndNo:s16,pad052:[2]u8,shipPos:{x:f32,y:f32,z:f32},shipAng:{x:s32,y:s32,z:s32},shipGndNo:s16,pad06E:[50]u8,manship:[3104]u8}	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8030EAD4	sysUnusedTable	.bss	0x80	u32[32]	[32]u32	src-decl	extern in 1 file(s): src/game/sys/sys_unused_table.c
+0x8030EB54	gPartyStatBlock	.bss	0x320	PartyStats	{chara:[6]{regen:s16,unusedStat:u8,pad03:u8,hpMax:s16,spiritPerTurn:s16,spiritMax:s16,hpPerRound:s16,spiritPerRound:s16,counter:s16,pad10:[4]u8,flags:u32,expToNext:s32,resist:[6]s16,statusResist:[16]s16,statBase:[5]s16,stat:[6]s16,pad5E:[2]u8,magicExpToNext:[6]s32},spiritMax:s16,spirit:s16,count:s8,firstStrikeRate:s8,enemyFirstStrikeRate:s8,escapeRate:s8,enemyEscapeRate:s8,encounterRate:s8,vyseTitle:s8,pad2DB:u8,ship:{hpMax:s32,defense:s16,magicDefense:s16,quick:s16,resist:[6]s16,spiritMax:s16,spiritPerTurn:s16,dodge:s16,unused1C:s16,pad1E:[2]u8,value:s32,weapon:[5]{attack:s16,hit:s16,limit:s8,spiritCost:s8}}}	src-decl	extern in 1 file(s): include/game/party/party_work.h
+0x8030EE74	gCharaWork	.bss	0x16A0	PartyWork	{chara:[6]{name:[11]u8,level:s8,kos:u8,mp:s8,mpMax:s8,element:u8,weapon:s16,armor:s16,accessory:s16,moveBerries:s16,hp:s16,hpMax:s16,spiritPerTurn:s16,spiritMax:s16,counterChance:s16,kills:s16,exp:s32,mpGrow:f32,skill:[8]s8,magicLevel:[6]s8,stat:[5]s16,magicExp:[6]s32},unk228:[256]u8,cur:{party:[4]s8,unk004:s8,unusedCount:u8,cupilForm:u8,cupilFed:s8,cupilLevel:s8,cupilName:[17]char,unk01A:s16,battles:s16,escapes:s16,rating:s16,pad022:[2]u8,gold:s32,enemiesDefeated:s32,weapons:[80]{id:s16,count:s8,pad3:u8},armor:[80]{id:s16,count:s8,pad3:u8},accessories:[80]{id:s16,count:s8,pad3:u8},items:[80]{id:s16,count:s8,pad3:u8},keyItems:[80]{id:s16,count:s8,pad3:u8},shipItems:[30]{id:s16,count:s8,pad3:u8},shipWeapons:[40]{id:s16,count:s8,pad3:u8},shipParts:[40]{id:s16,count:s8,pad3:u8}},cupilMsg:u8,baitNear:s8,unkB4E:u8,cupilResult:u8,flags:s8,unkB51:[247]u8,saved:{party:[4]s8,unk004:s8,unusedCount:u8,cupilForm:u8,cupilFed:s8,cupilLevel:s8,cupilName:[17]char,unk01A:s16,battles:s16,escapes:s16,rating:s16,pad022:[2]u8,gold:s32,enemiesDefeated:s32,weapons:[80]{id:s16,count:s8,pad3:u8},armor:[80]{id:s16,count:s8,pad3:u8},accessories:[80]{id:s16,count:s8,pad3:u8},items:[80]{id:s16,count:s8,pad3:u8},keyItems:[80]{id:s16,count:s8,pad3:u8},shipItems:[30]{id:s16,count:s8,pad3:u8},shipWeapons:[40]{id:s16,count:s8,pad3:u8},shipParts:[40]{id:s16,count:s8,pad3:u8}},unk146C:[252]u8,ship:{id:s8,level:s8,name:[17]char,pad13:u8,hp:s32,weapon:[5]s16,accessory:[3]s16},unk1590:[272]u8}	src-decl	extern in 1 file(s): include/game/party/party_work.h
+0x80310514	gScptQuakeState	.bss	0xC	ScptQuake	{mode:s32,amp:f32,period:s32}	src-decl	extern in 1 file(s): src/game/script/scpt_op_move.c
+0x80310520	gScpt	.bss	0x1920	ScptVM		src-decl	unknown type 'struct ScptVM::(anonymous union)::(anonymous at include/game/script/scpt_vm.h:150:9)'; extern in 1 file(s): include/game/script/scpt_vm.h
+0x80311E40	screenOverlayQueue	.bss	0x30	OverlayRec[]	[]{level:f32,color:u32,prio:f32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_screen_fade.c
+0x80311E70	hitContact	.bss	0x24	HitInfo	{pad00:[12]u8,typeA:s32,primA:ptr,userA:s32,typeB:s32,primB:ptr,userB:s32}	src-decl	extern in 1 file(s): include/game/collision/hit.h
+0x80311E94	modelDrawPos	.bss	0xC	Vec	{x:f32,y:f32,z:f32}	src-decl	extern in 1 file(s): include/game/model/mdl_object.h
+0x80311EA0	modelDrawColor	.bss	0x10	Vec4	{x:f32,y:f32,z:f32,w:f32}	src-decl	extern in 1 file(s): include/game/gfx/gfx_prim_quad.h
+0x80311EB0	sysLights	.bss	0x1E0	Light[12]	[12]{setDirectly:s32,on:s32,x:f32,y:f32,z:f32,intenOrNear:f32,ambientOrFar:f32,r:f32,g:f32,b:f32}	src-decl	extern in 1 file(s): include/game/gfx/gfx_light.h
+0x80312090	fldCamLock	.bss	0xC	s32[3]	[3]s32	src-decl	extern in 2 file(s): include/game/field/fld_camera.h
+0x8031209C	sysMtxStack	.bss	0x2000	u8[128][64]	[128][64]u8	src-decl	extern in 1 file(s): src/game/gfx/gfx_matrix_stack.c
+0x8031409C	gameEventBlock	.bss	0x120	GameEvents	U{s:[288]s8,u:[288]u8,{pad00:[6]u8,chapter:s8,pad07:[9]u8,camPreset:s8,menuMode:s8,pad12:[24]u8,sonarLeft:s8,weather:s8,saveSec:s8,pad2D:[3]u8,mapChart:s8,pad31:u8,saveIcons:s8,discoveries:s8,pad34:[26]u8,fishCaught:[4]s8,pad52:[5]u8,language:s8,pad58:[12]u8,bounty:[8]s8,bountiesPaid:s8,skyBattles:s8,pad6E:[2]u8},{pad000:[192]u8,leaderIdle:s8,pad0C1:[63]u8,clockRunning:s8,turnState:s8,inputDone:s8,pad103:[2]u8,playerHp:s8,enemyHp:s8,round:s8,turn:s8,act:s8,sCannon:u8,focusShip:s8,sCannonNo:u8,escaped:s8,hit:u8,playerMagic:u8,enemyMagic:u8,firstDamage:u8,secondDamage:u8,cmdNameNo:u8,pad114:[12]u8}}	src-decl	extern in 1 file(s): include/game/sys/game_events.h
+0x803141BC	gGameFlags	.bss	0xD58	u32[]	[]u32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x80314F14	resScratchOwner	.bss	0x18	ResEnt	{data:nptr,flags:u32,U{id:s32,rec:nptr}}	src-decl	extern in 1 file(s): include/game/model/mdl_tex_record.h
+0x80314F2C	camProjWindow	.bss	0x30	NjScreen	{unk00:f32,unk04:f32,halfW:f32,halfH:f32,unk10:f32,unk14:f32,dist:f32,unk1C:f32,unk20:f32,unk24:f32,screenW:f32,screenH:f32}	src-decl	extern in 1 file(s): include/game/gfx/gfx_camera.h
+0x80314F5C	camParm	.bss	0x40	ViewParm	{priority:s16,mode:s16,moveStep:f32,turnStep:f32,dist:f32,ang:[3]s32,off:{x:f32,y:f32,z:f32},roll:s32,fov:f32,unused30:s32,unused34:s32,unused38:f32,next:nptr}	src-decl	extern in 1 file(s): src/game/gfx/gfx_camera.c
+0x80314F9C	camParmDefault	.bss	0x40	ViewParm	{priority:s16,mode:s16,moveStep:f32,turnStep:f32,dist:f32,ang:[3]s32,off:{x:f32,y:f32,z:f32},roll:s32,fov:f32,unused30:s32,unused34:s32,unused38:f32,next:nptr}	src-decl	extern in 1 file(s): include/game/gfx/view_ctl.h
+0x80314FDC	camReq	.bss	0x14	CamRequest	{priority:s32,mode:s32,target:ptr,targetAng:ptr,frame:f32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_camera.c
+0x80314FF0	fldCamView	.bss	0x58	ViewCtl	{mode:u32,priority:u32,target:ptr,targetAng:ptr,pos:{x:f32,y:f32,z:f32},ang:{x:s32,y:s32,z:s32},pad28:[12]u8,roll:s32,frame:f32,ampA:f32,phaseA:s32,ampB:f32,phaseB:s32,fovFrames:s32,fov:f32,fovGoal:f32}	src-decl	extern in 1 file(s): include/game/gfx/view_ctl.h
+0x80315048	camReqDefaultAng	.bss	0xC	s32[3]	[3]s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_camera.c
+0x80315054	camReqDefaultPos	.bss	0xC	Vec	{x:f32,y:f32,z:f32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_camera.c
+0x80315060	fldCamPosDir	.bss	0x20	NjCamera	{pos:{x:f32,y:f32,z:f32},at:{x:f32,y:f32,z:f32},roll:s16,fov:s16,mode:u32}	src-decl	extern in 1 file(s): include/game/gfx/gfx_view_camera.h
+0x80315080	padActionMask	.bss	0x14	struct (unnamed at src/game/field/fld_quick_menu.c:82:8)	{confirm:u32,cancel:u32,pad8:[12]u8}	src-decl	extern in 1 file(s): src/game/field/fld_quick_menu.c
+0x80315080	padActionMask	.bss	0x14	s32[]	[]s32	src-decl	extern in 1 file(s): include/game/gfx/gfx_sprite_rec.h
+0x80315094	padHoldFrames	.bss	0x30	s8[4][12]	[4][12]s8	src-decl	extern in 1 file(s): include/game/sys/sys_pad.h
+0x803150C4	padRecActiveCopy	.bss	0x1C	PadRec	{held:u32,up:u32,trg:u32,release:u32,trigR:u16,trigL:u16,stickX:s16,stickY:s16,subX:s16,subY:s16}	src-decl	extern in 1 file(s): src/game/sys/sys_pad.c
+0x803150E0	padRecPtrs	.bss	0x18	PadRec *[]	[]ptr	src-decl	extern in 1 file(s): include/game/sys/sys_pad.h
+0x803150F8	taskSys	.bss	0x48	TaskSys	{prev:ptr,cur:ptr,root:{hdr:{fn:ptr,next:ptr,parent:ptr,up:ptr,size:s32,runOrder:s32,flags:u8,state:u8,pad1A:[1]u8,depth:u8,pad1C:[4]u8,drawOrder:f32},slot:[7]ptr}}	src-decl	extern in 1 file(s): src/game/sys/sys_task.c
+0x80315140	sotHead	.bss	0x10	SotHead	{count:u16,unk2:u16,unk4:u32,unk8:[8]u8}	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x80315150	fldAreaCur	.bss	0x14	FldArea	{id:s32,number:s32,letter:s8,pad09:[3]u8,obj0:ptr,obj1:ptr}	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x80315164	gGameState	.bss	0x2C	GameState	U{step:[11]s32,{pad00:[12]u8,title:s32,pad10:[8]u8,field:s32,pad1C:[8]u8,ending:s32,pad28:[4]u8}}	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x80315190	sprTexAnimStatic	.bss	0x130	SpriteFrameData[]	[]{w:s16,h:s16,ox:s16,oy:s16,u0:s16,v0:s16,u1:s16,v1:s16,tex:s16,pad12:s16}	src-decl	extern in 1 file(s): src/game/gfx/gfx_sprite_list.c
+0x803153AC	padRecRawCopy	.bss	0x74	PadRec	{held:u32,up:u32,trg:u32,release:u32,trigR:u16,trigL:u16,stickX:s16,stickY:s16,subX:s16,subY:s16}	src-decl	extern in 1 file(s): src/game/sys/sys_pad.c
+0x80315420	sprListVtxBuf	.bss	0x60	SprVtx[]	[]{x:f32,y:f32,z:f32,u:f32,v:f32,color:u32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_sprite_rec.c
+0x80315480	titleMenuItemScale	.bss	0x10	f32[3]	[3]f32	src-decl	extern in 1 file(s): src/game/title/title_menu.c
+0x80315490	sysLightStack	.bss	0xF00	LightBank[8]	[8]{lights:[12]{setDirectly:s32,on:s32,x:f32,y:f32,z:f32,intenOrNear:f32,ambientOrFar:f32,r:f32,g:f32,b:f32}}	src-decl	extern in 1 file(s): include/game/gfx/gfx_light.h
+0x80316390	mldTasks	.bss	0x40	MldTask *[16]	[16]ptr	src-decl	extern in 1 file(s): src/game/model/mld_load.c
+0x803163D0	sysBgColors	.bss	0x10	u32[4]	[4]u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x803163E0	sysPanicBuf	.bss	0x800	char[]	[]char	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x80316BE0	gpRenderModeAdj	.bss	0x40	GXRenderModeObj	{viTVmode:s32,fbWidth:u16,efbHeight:u16,xfbHeight:u16,viXOrigin:u16,viYOrigin:u16,viWidth:u16,viHeight:u16,xFBmode:u32,field_rendering:u8,aa:u8,sample_pattern:[12][2]u8,vfilter:[7]u8}	src-decl	extern in 1 file(s): src/game/gfx/gp_check.c
+0x80316C20	sysFontFileInfo	.bss	0x3C	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x80316C5C	sysTextColorStack	.bss	0x20	u32[8]	[8]u32	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x80316C7C	sysTextAttr	.bss	0x28	SysTextAttr	{color:u32,param:{x:f32,y:f32,z:f32,scaleX:f32,scaleY:f32,clipL:f32,clipR:f32,clipT:f32,clipB:f32}}	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x80316CA4	sysTextQuad	.bss	0x40	SysTextVtx[4]	[4]{x:f32,y:f32,s:f32,t:f32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x80316CE4	sysTextTexObj	.bss	0x24	GXTexObj	{dummy:[8]u32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x80316D08	gNjMotionWork	.bss	0x20	NJS_MOTION_WORK	{mdata:ptr,p:ptr,nb:ptr,frame:f32,nbFrame:u32,unk14:s32,mtx:ptr,unk1C:s32}	src-decl	extern in 1 file(s): include/game/model/nj_motion.h
+0x80316D28	sysTexLodParams	.bss	0x10	TexLodParams	{biasClamp:s32,edgeLod:s32,maxAniso:s32}	src-decl	extern in 1 file(s): src/game/gfx/gfx_tex_lod_bias.c
+0x803171AC	pad_06_803171AC_bss	.bss	0x4		[4]u8	asm-directive	
+0x803171B0	gPartyTablesBuf	.bss	0xB78	PartyTables	{expThr:[6][99]s32,magicThr:[6][6][6]s16,unlock:[62]{owner:s8,level:s8}}	src-decl	extern in 1 file(s): include/game/party/party_work.h
+0x80317D28	scptHakkenCaptionRect	.bss	0x10	FldTxtPos	{x:f32,px:s16,py:s16,b:f32,a:f32}	src-decl	extern in 1 file(s): src/game/script/scpteve.c
+0x80317D38	scptMsgBuf	.bss	0x90	char[]	[]char	src-decl	extern in 1 file(s): src/game/script/scpteve.c
+0x80317DC8	scptPrintBuf	.bss	0x188	char[]	[]char	src-decl	extern in 1 file(s): src/game/script/scpt_send.c
+0x80317F50	gap_06_80317F50_bss	.bss	0x10		[16]u8	asm-directive	
+0x80318B50	gGndSetTable	.bss	0x80	GndSet[8]	[8]{nodes:ptr,mdls:ptr,id:u16,numNodes:s16,numMdls:s16,unk0E:s16}	src-decl	extern in 1 file(s): include/game/collision/ground.h
+0x80318BD0	sysDrawList	.bss	0x1000	Node *[]	[]ptr	src-decl	extern in 1 file(s): src/game/sys/sys_task.c
+0x80319BD0	resScratchSurfDesc	.bss	0x48	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/model/mdl_tex_record.c
+0x80319C18	playTimeAlarm	.bss	0x28	OSAlarm	{handler:ptr,tag:u32,fire:s64,prev:ptr,next:ptr,period:s64,start:s64}	src-decl	extern in 1 file(s): include/game/sys/sys_play_time.h
+0x80319C40	titleRenderState	.bss	0x28	RenderState	{control3D:u32,attrAnd:u32,attrOr:u32,material:{a:f32,r:f32,g:f32,b:f32},blendSrc:s32,blendDst:s32,fog:s32}	src-decl	extern in 1 file(s): src/game/title/title.c
+0x80319C68	arqDir	.bss	0x204	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/io/arq_dir.c
+0x80319E6C	arqReq	.bss	0x24	ARQRequest[]	[]{next:ptr,owner:u32,type:u32,priority:u32,source:u32,dest:u32,length:u32,callback:ptr}	src-decl	extern in 1 file(s): src/game/io/arq_dir.c
+0x80319E90	memcardMsg	.bss	0x20	MemcardMsg	{state:s32,forced:s32,result:s32,poll:s32,slot:s32,cursor:s32,subActive:s32,sub:s32}	src-decl	extern in 1 file(s): src/game/title/memcard_message.c
+0x80319F4C	pad_06_80319F4C_bss	.bss	0x4		[4]u8	asm-directive	
+0x80319F50	njCnkStormLightObjs	.bss	0x80	GXLightObj[2]	[2]{dummy:[16]u32}	src-decl	extern in 1 file(s): src/game/model/nj_storm.c
+0x80319FD0	njCnkStormVtxState	.bss	0xC	NjCnkCtx	{nbVertex:u32,vdata:ptr,dst:ptr}	src-decl	extern in 1 file(s): src/game/model/nj_storm.c
+0x80319FDC	sysResetBssEnd	.bss	0x4	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x80319FE0	animCur	.bss	0x20	AnimState_D	{base:ptr,keys:ptr,counts:ptr,time:f32,nbFrame:u32,unk14:s32,mtx:ptr,pad1C:[36]u8}	src-decl	extern in 1 file(s): src/game/model/mdl_anim_sample.c
+0x8031A000	resRdFileInfo	.bss	0x40	DVDFileInfo	{cb:{next:ptr,prev:ptr,command:u32,state:s32,offset:u32,length:u32,addr:ptr,currTransferSize:u32,transferredSize:u32,id:ptr,callback:ptr,userData:ptr},startAddr:u32,length:u32,callback:ptr}	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8031A040	resRdCacheRaw	.bss	0x820	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8031C5F8	DODisplayCache	.bss	0x10	DSCache	{keepAll:u8,list:{offset:u32,head:ptr,tail:ptr}}	src-decl	extern in 1 file(s): include/dolphin/charPipeline.h
+0x8031E0B8	gTRKCPUState	.bss	0x430		[1072]u8	asm-directive	
+0x8031E590	lc_base	.bss	0x8		[8]u8	asm-directive	
+0x80320EC8	seqNote	.bss	0x1400	NOTE[256]	[256]{next:ptr,prev:ptr,id:u32,endTime:s32,section:u8,timeIndex:u8,reserved:[2]u8}	src-decl	extern in 1 file(s): include/musyx/seq.h
+0x803222C8	seqInstance	.bss	0xC340	SEQ_INSTANCE[8]	[8]{next:ptr,prev:ptr,state:u8,index:u8,groupID:u16,publicId:u32,normtab:ptr,normTrans:[128]u8,drumtab:ptr,drumTrans:[128]u8,arrbase:ptr,trackMute:[2]u32,track:[64]{base:ptr,addr:ptr},trackVolGroup:[64]u8,pattern:[64]{lTime:u32,baseTime:u32,addr:ptr,patternInfo:ptr,pitchBend:{nextAddr:ptr,value:u16,nextDelta:s16,nextTime:u32},modulation:{nextAddr:ptr,value:u16,nextDelta:s16,nextTime:u32},midi:u8},noteUsed:[2]ptr,noteKeyOff:ptr,prgState:[16]{macId:u16,priority:u8,maxVoices:u8},defVGroup:u8,syncCrossInfo:{seqId1:u32,time1:u16,seqId2:u32,time2:u16,arr2:ptr,gid2:u16,sid2:u16,vol2:u8,studio2:u8,trackMute2:[2]u32,speed2:u16,flags:u8},syncSeqIdPtr:ptr,syncActive:u8,defStudio:u8,keyOffCheck:u8,event:[64]{next:ptr,prev:ptr,time:u32,info:U{trackAddr:ptr,pattern:{addr:ptr,base:ptr}},type:u8,trackId:u8},trackSectionTab:ptr,section:[16]{mTrack:{base:ptr,addr:ptr},bpm:u32,tickDelta:[2]{low:u32,high:s32},globalEventRoot:ptr,time:[2]{low:u32,high:s32},timeIndex:u8,speed:u16,loopCnt:u16,loopDisable:u8}}	src-decl	extern in 1 file(s): include/musyx/seq.h
+0x8032E608	seqMIDIPriority	.bss	0x100	u16[8][16]	[8][16]u16	src-decl	extern in 2 file(s): include/musyx/seq.h
+0x8032FCF0	streamInfo	.bss	0x1900	STREAM_INFO[64]	[64]{nextStreamHandle:u32,stid:u32,flags:u32,state:u8,type:u8,hwStreamHandle:u8,lastPSFromBuffer:u8,updateFunction:ptr,buffer:ptr,size:u32,bytes:u32,last:u32,adpcmInfo:{numCoef:u16,initialPS:u8,loopPS:u8,loopY0:s16,loopY1:s16,coefTab:[8][2]s16},voice:u32,user:ptr,frq:u32,prio:u8,vol:u8,pan:u8,span:u8,auxa:u8,auxb:u8,orgPan:u8,orgSPan:u8,studio:u8,pad61:[3]u8}	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x803315F0	dataKeymapTab	.bss	0x800	DATA_TAB[256]	[256]{data:ptr,id:u16,refCount:u16}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x80331DF0	dataLayerTab	.bss	0xC00	LAYER_TAB[256]	[256]{data:ptr,id:u16,num:u16,refCount:u16,reserved:u16}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x803329F0	dataCurveTab	.bss	0x4000	DATA_TAB[2048]	[2048]{data:ptr,id:u16,refCount:u16}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x803369F0	dataSmpSDirs	.bss	0x600	SDIR_TAB[128]	[128]{data:ptr,base:ptr,numSmp:u16,res:u16}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x80336FF0	dataFXGroups	.bss	0x400	FX_GROUP[128]	[128]{gid:u16,fxNum:u16,fxTab:ptr}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x803373F0	dataMacMainTab	.bss	0x800	MAC_MAINTAB[512]	[512]{num:u16,subTabIndex:u16}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x80337BF0	dataMacSubTabmem	.bss	0x4000	MAC_SUBTAB[2048]	[2048]{data:ptr,id:u16,refCount:u16}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8033BBF0	dataGetSampleKey	.bss	0x20	SDIR_DATA	{id:u16,ref_cnt:u16,offset:u32,addr:ptr,header:{info:u32,length:u32,loopOffset:u32,loopLength:u32},extraData:u32}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8033BC10	dataGetLayerKey	.bss	0xC	LAYER_TAB	{data:ptr,id:u16,num:u16,refCount:u16,reserved:u16}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8033BC1C	dataGetFXKey	.bss	0xC	FX_TAB	{id:u16,macro:u16,maxVoices:u8,priority:u8,volume:u8,panning:u8,key:u8,vGroup:u8}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8033BC28	mcmdStartSampleNewsmp	.bss	0x20	SAMPLE_INFO	{info:u32,addr:ptr,extraData:ptr,offset:u32,length:u32,loop:u32,loopLength:u32,compType:u8}	src-decl	extern in 1 file(s): src/musyx/runtime/synthmacros.c
+0x8033CB48	sndKeyOwnerGlobal	.bss	0x40	u8[64]	[64]u8	src-decl	extern in 1 file(s): src/musyx/runtime/synthvoice.c
+0x8033CB88	sndKeyOwnerPort	.bss	0x80	u8[8][16]	[8][16]u8	src-decl	extern in 1 file(s): src/musyx/runtime/synthvoice.c
+0x8033CC08	vs	.bss	0x950	SndAlloc	{count:u8,pad001:[3]u8,wrap:u32,slot:[64]{state:u8,unk01:u8,fmt:u8,voice:u8,pos:u32,avail:s32,lastPos:u32,smpID:u16,serial:u16,off1:u32,len1:u32,off2:u32,len2:u32},map:[64]u8,serial:u16,pad94A:u16,hook:ptr}	src-decl	extern in 1 file(s): include/musyx/synth_voice.h
+0x8033D558	sndLoadStack	.bss	0x600	SndLoadEntry[128]	[128]{dir:ptr,sdir:ptr,base:ptr}	src-decl	extern in 1 file(s): include/musyx/synth_voice.h
+0x8033DB58	dspStudio	.bss	0x5E0	DSPstudioinfo[8]	[8]{spb:ptr,hostDPopSum:{l:s32,r:s32,s:s32,lA:s32,rA:s32,sA:s32,lB:s32,rB:s32,sB:s32},main:[2]ptr,auxA:[3]ptr,auxB:[3]ptr,voiceRoot:ptr,alienVoiceRoot:ptr,state:u8,isMaster:u8,numInputs:u8,type:s32,in:[7]{studio:u8,vol:u16,volA:u16,volB:u16,desc:ptr},auxAHandler:ptr,auxBHandler:ptr,auxAUser:ptr,auxBUser:ptr}	src-decl	extern in 1 file(s): include/musyx/dsp.h
+0x8033E138	sndSortBuf	.bss	0x100	DSPvoice *[64]	[64]ptr	src-decl	extern in 1 file(s): src/musyx/runtime/hw_dspctrl.c
+0x8033E238	startGroup	.bss	0x400	START_GROUP[64]	[64]{id:u32,list:ptr,running:ptr,numRunning:u16}	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8033E638	runList	.bss	0x300	RUN_LIST[64]	[64]{next:ptr,vol:f32,em:ptr}	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8033E938	startListNum	.bss	0x700	START_LIST[64]	[64]{next:ptr,vol:f32,xPan:f32,yPan:f32,zPan:f32,pitch:f32,em:ptr}	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x80345838	aramQueueLo	.bss	0x284	SndArqQueue	{slot:[16]{next:ptr,owner:u32,type:u32,priority:u32,source:u32,dest:u32,length:u32,callback:ptr,done:ptr,arg:ptr},head:u8,count:u8,pad282:[2]u8}	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x80345ABC	aramQueueHi	.bss	0x284	SndArqQueue	{slot:[16]{next:ptr,owner:u32,type:u32,priority:u32,source:u32,dest:u32,length:u32,callback:ptr,done:ptr,arg:ptr},head:u8,count:u8,pad282:[2]u8}	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x80345D40	sndAramBlocks	.bss	0x400	SndAramBlock[64]	[64]{next:ptr,addr:u32,used:u32,size:u32}	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x80346140	sndDspTask	.bss	0x60	SndDspTask	{state:u32,priority:u32,flags:u32,iram_mmem_addr:ptr,iram_length:u32,iram_addr:u32,dram_mmem_addr:ptr,dram_length:u32,dram_addr:u32,dsp_init_vector:u16,dsp_resume_vector:u16,init_cb:ptr,res_cb:ptr,done_cb:ptr,req_cb:ptr,next:ptr,prev:ptr,pad40:[32]u8}	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x803461A0	dram_image	.bss	0x2000	u16[]	[]u16	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x803481A0	njCnkEasyMultiLightObj	.bss	0x200	GXLightObj[8]	[8]{dummy:[16]u32}	src-decl	extern in 1 file(s): include/ninja/cnk_walk.h
+0x803483A0	njCnkEasyMultiLightBuf	.bss	0x340	s32[]	[]s32	src-decl	extern in 5 file(s): include/ninja/cnk_walk.h
+0x803486E0	njObjSavedMtx	.bss	0x30	f32[3][4]	[3][4]f32	src-decl	extern in 1 file(s): src/ninja/cnk/njCnkDrawObject.c
+0x80348710	njCnkSimpleMultiLightObj	.bss	0x200	GXLightObj[8]	[8]{dummy:[16]u32}	src-decl	extern in 1 file(s): include/ninja/cnk_walk.h
+0x80348910	njCnkSimpleMultiLightBuf	.bss	0x340	s32[]	[]s32	src-decl	extern in 5 file(s): include/ninja/cnk_walk.h
+0x80348C50	njPrintFontTexObj	.bss	0x40	u8[64]	[64]u8	src-decl	extern in 1 file(s): src/ninja/prim/njPrint.c
+0x80348C90	gSceneStreams	.bss	0x90	SceneStream[2]	[2]{base:ptr,span:s32,span2:s32,items:ptr,args:ptr,time:f32,nbFrame:s32,idx:s32,type:s32,keyVec3:ptr,keyAngle3:ptr,keyAngle:ptr,keyS16x3:ptr,stepPos:ptr,stepAng:ptr,stepScl:ptr,stepQuat:ptr,stepAng16:ptr}	src-decl	extern in 1 file(s): include/ninja/scene.h
+0x80348D20	lbl_80348D20	.bss	0x10	char[]	[]char	src-decl	extern in 1 file(s): build/GEAP8P/include/njDrawHooks_ext.inc
+0x80348D30	gNjDLContexts	.bss	0x38	SceneDlCtx[]	[]{cur:ptr,time:f32,w08:s32,count:s32,entry:ptr,key:s32,idx:s32}	src-decl	extern in 1 file(s): include/ninja/scene.h
+0x80348D68	gGfxState	.bss	0x50	GfxState	{zCompare:u16,zFunc:u16,zUpdate:u16,lodBiasClamp:u16,lodEdge:u16,maxAniso:u16,unk0C:f32,unk10:f32,lodBias:f32,texFilter:u16,minFilter:u16,magFilter:u16,wrapS:u16,wrapT:u16,blendType:u16,blendSrc:u16,blendDst:u16,blendOp:u16,alphaTestOff:u16,pad2C:[8]u8,scissorX0:f32,scissorY0:f32,scissorX1:f32,scissorY1:f32,list:nptr,curId:s32,curKey:s32}	src-decl	extern in 1 file(s): include/ninja/gfx_state.h
+0x80348DB8	resLastErr	.bss	0x20	ResErr	{index:s32,id:s32,code:s32,unk0C:s32,unk10:s32,pad14:[12]u8}	src-decl	extern in 1 file(s): include/ninja/texture.h
+0x80348DD8	njConstantMaterial	.bss	0x10	f32[4]	[4]f32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x80348DE8	njClipZRange	.bss	0x28	f32[10]	[10]f32	src-decl	extern in 2 file(s): src/ninja/cnk/njClipZ.c
+0x80348E10	sysFrustum	.bss	0x28	f32[10]	[10]f32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x80348E38	sysViewport	.bss	0x30	struct (unnamed at src/game/shipbattle/effect/sb_fx_shot01.c:50:8)	{pad00:[12]u8,fov:f32,pad10:[8]u8,sy:f32,pad1C:[4]u8,sx:f32}	src-decl	extern in 1 file(s): src/game/shipbattle/effect/sb_fx_shot01.c
+0x80348E38	sysViewport	.bss	0x30	f32[12]	[12]f32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x80348E68	njCnkCacheList	.bss	0x1F8	s16 *[126]	[126]ptr	src-decl	extern in 1 file(s): include/ninja/cnk_walk.h
+0x80349060	resTexRegionCache	.bss	0x120	ResTexRegion[8]	[8]{region:{w0:u32,w4:u32,w8:u32,is32bMipmap:u8,isCached:u8,padE:[2]u8},pad10:[16]u8,owner:ptr}	src-decl	extern in 1 file(s): src/ninja/texture/resMgrInvalidateTexRegion.c
+0x80349180	gfxTlutRegion	.bss	0x800	GXTlutRegion[]	[]{w0:u32,w4:u32,w8:u32,size:u32}	src-decl	extern in 2 file(s): src/ninja/gfx/gfxInit.c
+0x80349AF0	gfxTlutObj	.bss	0x20	ResDesc	{fmt:u32,unk04:s32,tlutFmt:s32,width:s32,height:s32,size:s32,flags:u32,buf:ptr}	src-decl	extern in 1 file(s): src/ninja/texture/sysTlut.c
+0x80349B10	njCnkSimpleSpecLightObj	.bss	0x40	GXLightObj	{dummy:[16]u32}	src-decl	extern in 1 file(s): include/ninja/cnk_light.h
+0x80349B50	njCnkSimpleLightObj	.bss	0x40	GXLightObj	{dummy:[16]u32}	src-decl	extern in 1 file(s): include/ninja/cnk_light.h
+0x80349B90	njCnkEasySpecLightObj	.bss	0x40	GXLightObj	{dummy:[16]u32}	src-decl	extern in 1 file(s): include/ninja/cnk_walk.h
+0x80349BD0	njCnkEasyLightObj	.bss	0x40	GXLightObj	{dummy:[16]u32}	src-decl	extern in 1 file(s): include/ninja/cnk_walk.h
+0x80349C10	njCnkEasyMultiLightCtx	.bss	0x38	NjLightData	{dir:{x:f32,y:f32,z:f32},inten:f32,ambient:f32,alpha:f32,red:f32,green:f32,blue:f32,pad24:s32,nVerts:s32,chunk:ptr,verts:ptr}	src-decl	extern in 1 file(s): include/ninja/cnk_walk.h
+0x80349C48	njCnkSimpleMultiLightCtx	.bss	0x38	NjLightData	{dir:{x:f32,y:f32,z:f32},inten:f32,ambient:f32,alpha:f32,red:f32,green:f32,blue:f32,pad24:s32,nVerts:s32,chunk:ptr,verts:ptr}	src-decl	extern in 1 file(s): include/ninja/cnk_walk.h
+0x80349C80	gNjShapeCursor	.bss	0x48	NjMotCursor[2]	[2]{pos:s32,span:s32,stride:s32,keys:s32,counts:s32,frame:f32,nbFrame:s32,channel:s32,type:s32}	src-decl	extern in 1 file(s): include/ninja/dlist.h
+0x80349CC8	fbfxCopyTexObj	.bss	0x20	GXTexObj	{dummy:[8]u32}	src-decl	extern in 1 file(s): src/ninja/fbfx/fbfx.c
+0x80349CE8	fbfxAccumTexObj	.bss	0x20	GXTexObj	{dummy:[8]u32}	src-decl	extern in 1 file(s): src/ninja/fbfx/fbfx.c
+0x8034A180	btlGameOverCursor	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/btl_main.c
+0x8034A180	btlGameOverCursor	.sbss	0x4	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034A184	btlGameOverPulseStep	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/btl_main.c
+0x8034A188	btlGameOverPulse	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/btl_main.c
+0x8034A18C	btlGameOverPause	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/btl_main.c
+0x8034A190	btlGameOverState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/btl_main.h
+0x8034A194	btlBootLatch	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/btl_main.c
+0x8034A198	btlTaskList	.sbss	0x8	Task *	ptr	src-decl	extern in 1 file(s): src/game/battle/btl_main.c
+0x8034A1A0	btlIconMld	.sbss	0x4	struct MldObj *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_icon.h
+0x8034A1A4	btlIconTask	.sbss	0x4	struct BtlIconTask *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_icon.h
+0x8034A1A8	btlItemSavedGxFlags	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/battle/model/btl_weapon.c
+0x8034A1B0	btlCamFreeResetYaw	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/btl_camera.c
+0x8034A1B4	btlCamFreeResetHeld	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/btl_camera.c
+0x8034A1B8	btlCharSavedGxFlags	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/battle/model/btl_chara_draw.c
+0x8034A1BC	btlCharBlendLoSel	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/game/battle/model/btl_chara_draw.c
+0x8034A1BD	btlCharBlendHiSel	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/game/battle/model/btl_chara_draw.c
+0x8034A1BE	gap_08_8034A1BE_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034A1C0	btlCmdListSprCount	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1C4	btlSelector6Blink	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1C8	btlSelector6BlinkDir	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1C9	gap_08_8034A1C9_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034A1CC	btlPartyPanelParam	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1D0	btlPartyPanelCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1D4	btlCmdListIconScale	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1D8	btlCmdListMaskBits	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1DC	btlCmdListTabBase	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1E0	btlCmdListCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1E4	btlCmdListLoopIdx	.sbss	0x4	int	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1E8	btlCmdListTextPtr	.sbss	0x4	char *	ptr	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1EC	btlCmdListUnused	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1F0	btlCmdListHelpOn	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1F4	btlCmdListBlink	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1F8	btlCmdListBlinkDir	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1F9	btlCmdListMoveDir	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1FA	btlCmdListHelpY	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1FC	btlCmdListHelpX	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A1FE	btlCmdListTabHiY	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A200	btlCmdListTabHiX	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A202	btlCmdListTabY	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A204	btlCmdListTabX	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A206	btlCmdListNumY	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A208	btlCmdListNumX	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A20A	btlCmdListNameY	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A20C	btlCmdListNameX	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A20E	btlCmdListCursorY	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A210	btlCmdListCursorX	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A212	btlRingLastPage	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A214	btlRingSelFadeIn	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A218	btlRingSelFadeOut	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A21C	btlRingSpinHalfAngle	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A220	btlRingNextFadeIn	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A224	btlRingCenterFade	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A228	btlRingArrowBlink	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A22C	btlRingSpinAngle	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A230	btlRingSelPulseTick	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A234	btlRingArrowBlinkDir	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A238	btlRingReskinCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A23C	btlRingSpinFrames	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A240	btlRingSpinDir	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A244	btlRingTiltAngle	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A248	btlRingTaskCur	.sbss	0x4	BtlPanelTask *	ptr	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A24C	btlRingSpinFromCursor	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A250	btlRingOpenTick	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A254	btlRingOpenT	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A258	btlSpGaugeScale	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A25C	btlSpGaugeRotDeg	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A260	btlSpGaugeVisible	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A264	btlSpGaugeScaleDir	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A268	btlSpGaugePartyCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A26C	btlSpGaugeRotStep	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A270	btlSpGaugeLastCmd	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A274	btlSpGaugeLastMode	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A278	btlSpGaugeModeTick	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A27C	btlSpEaseCur	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A280	btlSpEaseStep	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A284	btlSpEaseTarget	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A288	btlSpEaseDelta	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A28C	btlSpEaseActive	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A290	btlSpEaseDelay	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A294	btlSpEaseArmed	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A298	btlRingOpenDone	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A29C	btlRingOpenState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A2A0	btlSelector6TaskPtr	.sbss	0x4	BtlPanelTask *	ptr	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A2A4	btlPartyPanelTaskPtr	.sbss	0x4	BtlPanelTask *	ptr	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A2A8	btlCmdListTaskPtr	.sbss	0x4	BtlPanelTask *	ptr	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A2AC	btlRingMenuTaskPtr	.sbss	0x4	BtlPanelTask *	ptr	src-decl	extern in 1 file(s): src/game/battle/ui/btl_panel.c
+0x8034A2B0	btlPlateIconTex	.sbss	0x8	void *	ptr	src-decl	extern in 1 file(s): src/game/battle/ui/btl_plate.c
+0x8034A2B8	btlPreloadGrace	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/battle/btl_preload.c
+0x8034A2C0	btlEffSavedDrawFlags	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/battle/effect/btl_effect_draw.c
+0x8034A2C8	btlEffSavedBlend	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/battle/effect/btl_effect_particle.c
+0x8034A2D0	btlSavedGxFlags	.sbss	0x8	u32	u32	src-decl	extern in 1 file(s): src/game/battle/effect/btl_effect_cmd_chara.c
+0x8034A2D8	btlCupil	.sbss	0x8	Cupil *	ptr	src-decl	extern in 1 file(s): include/game/battle/effect/btl_cupil.h
+0x8034A2E0	btlVictoryTimeout	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/btl_turn.c
+0x8034A2E2	gap_08_8034A2E2_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034A2E4	btlRoundEndCountdown	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/btl_turn.c
+0x8034A2E8	btlPoisonKillMask	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/battle/btl_turn.c
+0x8034A2F0	gMotMatWork	.sbss	0x8	void *	ptr	src-decl	extern in 1 file(s): src/game/battle/model/btl_motion_texture.c
+0x8034A2F8	btlCmdMenuElement	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_cmd_menu.c
+0x8034A2FC	btlCmdMenuKeyItemMask	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ui/btl_cmd_menu.c
+0x8034A300	btlMenuAllyList	.sbss	0x1	s8[4]	[4]s8	src-decl	extern in 1 file(s): src/game/battle/ui/btl_menu.c
+0x8034A301	gap_08_8034A301_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034A304	btlMenuEnemyList	.sbss	0x8	s8[8]	[8]s8	src-decl	extern in 1 file(s): src/game/battle/ui/btl_menu.c
+0x8034A30C	btlMenuContext	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): include/game/battle/ui/btl_cmd_menu.h
+0x8034A30D	btlCmdMenuSubState	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): src/game/battle/ui/btl_cmd_menu.c
+0x8034A30E	gap_08_8034A30E_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034A310	btlMenuWindowOpen	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/ui/btl_menu.h
+0x8034A314	btlCmdMenuEnabled	.sbss	0x4	s8 *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_cmd_menu.h
+0x8034A318	btlEnemyMeleeTgtStatus	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/battle/ai/btl_enemy_ai.c
+0x8034A320	btlReactStruckSchedState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/action/btl_react.c
+0x8034A324	btlReactStruckWait	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/action/btl_react.c
+0x8034A328	manshipNewFlag	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_manship.h
+0x8034A32C	manshipSlotCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_manship.h
+0x8034A330	fldFishParentTask	.sbss	0x4	FldTask *	ptr	src-decl	extern in 1 file(s): include/game/field/fld_ambient.h
+0x8034A334	fldSkyRgb	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/field/weather/fld_sky_main.h
+0x8034A338	fldCamFreeLookMode	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_cam_main.c
+0x8034A33C	fldCamEnable	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): include/game/field/fld_camera.h
+0x8034A33E	gap_08_8034A33E_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034A340	fldCamPadYawHeld	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_cam_main.c
+0x8034A344	fldCamFreeLookDelta	.sbss	0xC	f32[2]	[2]f32	src-decl	extern in 1 file(s): src/game/field/fld_cam_main.c
+0x8034A350	fldMovLoadStep	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8034A354	fldBgmAltSet	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8034A358	fldBgmSamp0Size	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8034A35C	fldBgmSamp1Size	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8034A360	fldBgmSamp0Buf	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8034A364	fldBgmSamp1Buf	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8034A368	fldBgmNo	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8034A36C	fldMovResetWord	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8034A370	fldMovResetScale	.sbss	0x8	f32	f32	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8034A378	fldCloudPartRotXYZ	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A37A	fldCloudObjRotXYZ	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A37C	fldCloudWindParam	.sbss	0x4	FldCloudWind *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A380	fldCloudScriptNo	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A384	fldCloudScriptWait	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A388	fldCloudScriptPc	.sbss	0x4	FldCloudCmd *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A38C	fldCloudSpriteSys	.sbss	0x4	FldCloudPart *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A390	fldCloudPartCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A394	fldCloudPartNext	.sbss	0x4	FldCloudPart *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A398	fldCloudSpriteParts	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A39C	fldCloudSprite	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A3A0	fldCloudStripLen	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A3A4	fldCloudFade	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A3A8	fldCloudDLCur	.sbss	0x4	FldCloudCell *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A3AC	fldCloudDL	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A3B0	fldCloudPtPartNext	.sbss	0x4	FldCloudPart *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A3B4	fldCloudVtx	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A3B8	fldCloudGrid	.sbss	0x8	FldCloudSys *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_cloud_wipe.c
+0x8034A3C0	fldColorskyStep	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_color.c
+0x8034A3C4	fldColorskyBase	.sbss	0x4	u32 *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_color.c
+0x8034A3C8	fldColorskyTbl	.sbss	0x4	u32 (*)[3]	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_color.c
+0x8034A3CC	fldColorskyArea	.sbss	0x4	SkyPair *	ptr	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_color.c
+0x8034A3D0	fldSkyEncountValid	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_encounter.h
+0x8034A3D4	fldSkyEncountId	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_encounter.h
+0x8034A3D8	fldSkyRegion	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_ambient.h
+0x8034A3DC	fldAmbResetWord	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/field/fld_ambient.c
+0x8034A3DE	gap_08_8034A3DE_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034A3E0	fldEfcAmbFn	.sbss	0x4	void (*)(void)	ptr	src-decl	extern in 1 file(s): src/game/field/fld_ambient.c
+0x8034A3E4	fldHakkenSkyFlags	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_ambient.h
+0x8034A3E8	fldEfcFrameCount	.sbss	0x8	u16	u16	src-decl	extern in 1 file(s): include/game/field/fld_ambient.h
+0x8034A3F0	effAttachFollowCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x8034A3F4	effNodeFlags	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x8034A3F8	effNodeSeq	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x8034A3FC	effNodeNoMotion	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x8034A400	effNodeHit	.sbss	0x4	EffObj *	ptr	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x8034A404	effAttachKind	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x8034A408	effAttachParentValid	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/effect/eff_core.c
+0x8034A418	fldEncountLastId	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/game/field/fld_encounter.c
+0x8034A41C	fldEncountDanger	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/field/fld_encounter.c
+0x8034A420	fldEncEnp	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_encounter.c
+0x8034A424	fldEncEct	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_encounter.c
+0x8034A428	fldEncountStepCount	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_encounter.c
+0x8034A430	fldHakkenPlr1	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_discovery.c
+0x8034A434	fldHakkenPlr0	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_discovery.c
+0x8034A438	fldHakkenFile	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_discovery.c
+0x8034A43C	fldLnTestPlr	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_discovery.c
+0x8034A440	fldLnTestFile	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_discovery.c
+0x8034A444	fldLnTestGrp	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_discovery.c
+0x8034A448	fldVerShow	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_version.c
+0x8034A44C	fldBgLoadCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_main.c
+0x8034A450	fldBgLoadQueue	.sbss	0x8	s32[2]	[2]s32	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_main.c
+0x8034A458	fldBgLoadDone	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_main.c
+0x8034A45C	fldTilePreloaded	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_main.c
+0x8034A460	fldTileRecCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_main.c
+0x8034A464	fldTileFogRange	.sbss	0xC	f32[2]	[2]f32	src-decl	extern in 1 file(s): src/game/field/weather/fld_sky_main.c
+0x8034A470	fldPathSlots	.sbss	0x8	FieldSlots *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_path_slot.c
+0x8034A478	fldFishCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_ambient.h
+0x8034A47C	fldFishBusy	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_fish.c
+0x8034A480	scptHookIdx	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/script/scpt_hook.c
+0x8034A488	fldShipGroundY	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/field/player/fld_ship_main.h
+0x8034A48C	fldShipVelPushed	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/player/fld_ship_main.c
+0x8034A490	fldShipGndTimer	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/field/player/fld_ship_main.c
+0x8034A494	fldCamDirCur	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_camera.h
+0x8034A498	fldQmenuDirect	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_quick_menu.c
+0x8034A4A0	fldSilverShildTimer	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_worldmap.c
+0x8034A4A8	fldPlaceNameRange	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/field/map/fld_map_place_name.c
+0x8034A4AC	fldPlaceNameShown	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/map/fld_map_area.h
+0x8034A4B0	fldKmapCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/map/fld_map_area.c
+0x8034A4B4	fldKmapMarkColor	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/field/map/fld_map_area.c
+0x8034A4B8	fldKmapMarkOn	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/map/fld_map_area.c
+0x8034A4BC	fldKmapTask	.sbss	0x4	FldTask *	ptr	src-decl	extern in 1 file(s): src/game/field/map/fld_map_area.c
+0x8034A4C0	fldKmapCurId	.sbss	0x8	u16	u16	src-decl	extern in 1 file(s): src/game/field/map/fld_map_area.c
+0x8034A4C8	rsBgmHandle	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_battle_result.c
+0x8034A4CC	gResultWork	.sbss	0x4	RsWork *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_battle_result.c
+0x8034A4D0	rsState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_battle_result.c
+0x8034A4D4	rsDone	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_battle_result.h
+0x8034A4D8	fldAdvExitCount	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_advertise_exit.c
+0x8034A4E0	sonarSeHandleA	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/map/fld_map_sonar.c
+0x8034A4E4	sonarSeHandleB	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/map/fld_map_sonar.c
+0x8034A4E8	sonarActive	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/field/map/fld_map_sonar.c
+0x8034A4EA	gap_08_8034A4EA_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034A4EC	sonarMld	.sbss	0x4	SonarMld *	ptr	src-decl	extern in 1 file(s): src/game/field/map/fld_map_sonar.c
+0x8034A4F0	sonarDispPtr	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/map/fld_map_sonar.c
+0x8034A4F4	sonarWork	.sbss	0x4	SonarWork *	ptr	src-decl	extern in 1 file(s): src/game/field/map/fld_map_sonar.c
+0x8034A4F8	sonarTaskPtr	.sbss	0x8	SonarTask *	ptr	src-decl	extern in 1 file(s): src/game/field/map/fld_map_sonar.c
+0x8034A500	wmapAngle	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/field/map/fld_map_world.c
+0x8034A504	wmapActive	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/map/fld_map_world.h
+0x8034A508	wmapAreaBuf	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/map/fld_map_world.c
+0x8034A50C	wmapDialRes	.sbss	0x4	MldFile *	ptr	src-decl	extern in 1 file(s): src/game/field/map/fld_map_world.c
+0x8034A510	wmapMld	.sbss	0x4	MldFile *	ptr	src-decl	extern in 1 file(s): src/game/field/map/fld_map_world.c
+0x8034A514	wmapWork	.sbss	0x4	WMapWork *	ptr	src-decl	extern in 1 file(s): src/game/field/map/fld_map_world.c
+0x8034A518	wmapTask	.sbss	0x8	WMapTask *	ptr	src-decl	extern in 1 file(s): src/game/field/map/fld_map_world.c
+0x8034A520	fldManshipSeTimer	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_manship.c
+0x8034A524	fldManshipAimTimer	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_manship.c
+0x8034A528	fldManshipSteer	.sbss	0x4	void (*)(FldEnt *)	ptr	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_manship.c
+0x8034A52C	fldManshipEventOn	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_manship.c
+0x8034A530	fldFxCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8034A534	fldFxList	.sbss	0x4	FldFxRec *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8034A538	fldFxCount2	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8034A53C	fldFxList2	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8034A540	fldRumbleChan	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8034A544	fldEncountKindCur	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8034A548	fldWarpBusy	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034A54C	fldAreaTextTask	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8034A550	fldPlayerModelLoadId	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8034A554	fldAreaObjLoadId	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8034A558	fldObjIndex	.sbss	0x8	FldObjRec **	ptr	src-decl	extern in 1 file(s): include/game/field/object/fld_obj_registry.h
+0x8034A560	fldTextCtxCur	.sbss	0x4	FldTextCtx *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_text.c
+0x8034A564	fldTextStep	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/field/fld_text.c
+0x8034A566	gap_08_8034A566_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034A568	fldPlLadderStickHeld	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/player/fld_player_actions.c
+0x8034A56C	fldPlSectorAngle	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/field/player/fld_player_actions.c
+0x8034A570	fldPlSeB	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/game/field/player/fld_player_actions.c
+0x8034A571	fldPlSeA	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/game/field/player/fld_player_actions.c
+0x8034A574	fldPlRopeDownPos	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/field/player/fld_player_actions.c
+0x8034A578	fldPlRopeUpPos	.sbss	0x8	f32	f32	src-decl	extern in 1 file(s): src/game/field/player/fld_player_actions.c
+0x8034A580	fldCamLookHandle	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034A584	fldPlUpdateRet	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8034A588	fldPlayerModelId	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034A58C	fldPlayerSwitchOwn	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8034A590	fldPlayerSwitchGround	.sbss	0x4	HitObj *	ptr	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8034A594	fldPlayerSwitchArgs	.sbss	0x4	FldArgs *	ptr	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8034A598	fldPlayerSwitchArgsB	.sbss	0x4	FldArgs *	ptr	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8034A59C	fldPlVerbSkip	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8034A5A0	fldPlSmoothXZIdx	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8034A5A4	fldEventHitLast	.sbss	0x4	HitObj *	ptr	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8034A5A8	fldPlShadowMode	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8034A5B0	sbWipeTask	.sbss	0x4	WipeDrawTask *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/effect/sb_fx_wipe.h
+0x8034A5B4	sbWipeActive	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/effect/sb_fx_wipe.h
+0x8034A5B8	lensFxQuads	.sbss	0x4	FxQuad *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/effect/sb_fx_screen.h
+0x8034A5BC	lensFxQuadCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/effect/sb_fx_screen.h
+0x8034A5C0	saveScreenTask	.sbss	0x8	TaskNode *	ptr	src-decl	extern in 1 file(s): src/game/save/save_screen_task.c
+0x8034A5C8	sbEnemy02InitOnly	.sbss	0x8	void *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A5D0	sbBgmSampSize	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/sb_main.c
+0x8034A5D4	sbBgmSampBuf	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/sb_main.c
+0x8034A5D8	sbBgmFileHandle	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/sb_main.c
+0x8034A5DC	sbTurnUpkeepGuard	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/sb_main.c
+0x8034A5E0	sbPartFlagLast	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/sb_main.c
+0x8034A5E4	sbClockPrev	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/shipbattle/sb_main.c
+0x8034A5E8	sbUiActive	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/sb_main.c
+0x8034A5F0	sbHrsTex4	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_pack.h
+0x8034A5F4	sbHrsTex5	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_pack.h
+0x8034A5F8	sbHrsTex6	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_pack.h
+0x8034A5FC	sbHrsSpr0	.sbss	0x4	void *	ptr	src-decl	extern in 2 file(s): include/game/shipbattle/ui/sb_ui.h
+0x8034A600	sbHrsSpr1	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_pack.h
+0x8034A604	sbHrsSpr2	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui.h
+0x8034A608	sbHrsSpr3	.sbss	0x4	void *	ptr	src-decl	extern in 2 file(s): include/game/shipbattle/ui/sb_ui.h
+0x8034A60C	sbHrsBin	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_pack.h
+0x8034A610	sbSpTask	.sbss	0x8	SbSpTask *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_sp_gauge.c
+0x8034A618	sbFadeTask	.sbss	0x8	SbFadeTask *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_fade.c
+0x8034A620	sbHudTask	.sbss	0x8	SbHudTask *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_ring.h
+0x8034A628	sbListTask	.sbss	0x8	SbOverlayTask *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_list.c
+0x8034A630	sbHelpTask	.sbss	0x8	SbHelpTask *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_help.c
+0x8034A638	sbStsPanelTask	.sbss	0x8	SbSlotTask *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_panel.c
+0x8034A640	sbCmdTask	.sbss	0x8	SbCmdTask *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_cmd_window.c
+0x8034A648	sbGridTask	.sbss	0x8	SbGridTask *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_grid.c
+0x8034A650	sbGaugePanelTask	.sbss	0x8	SbGaugeWork *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_gauge_panel.c
+0x8034A658	sbScenePanelTask	.sbss	0x8	SbPanelTask *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_scene_panel.c
+0x8034A660	sbInputGameFlagReq	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): src/game/shipbattle/action/sb_act_input.c
+0x8034A661	sbInputGameFlagPend	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): src/game/shipbattle/action/sb_act_input.c
+0x8034A662	gap_08_8034A662_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034A664	sbInputPrevAreaB	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/action/sb_act_input.h
+0x8034A668	sbInputPrevAreaA	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/action/sb_act_input.h
+0x8034A66C	sbInputAreaB	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/action/sb_act_input.h
+0x8034A670	sbInputAreaA	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/action/sb_act_input.h
+0x8034A674	sbInputResultPtr	.sbss	0x4	s32 *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/action/sb_act_input.h
+0x8034A678	sbTurnStartOnly	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/action/sb_act_turn.c
+0x8034A680	sbCurScene	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/scene/sb_scene.h
+0x8034A688	sbObjNodeTable	.sbss	0x8	void **	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/scene/sb_scene_object_table.c
+0x8034A690	sbPlayerShipSpawned	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/part/sb_part_ship.c
+0x8034A698	sbCamCurPtr	.sbss	0x4	SbCamParm *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/sb_cam_main.c
+0x8034A69C	sbCamFrameIdx	.sbss	0x4	SbCamFrame *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/sb_cam_main.c
+0x8034A6A0	sbCamTailBuf	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/sb_cam_main.c
+0x8034A6A4	sbCamTbl	.sbss	0x4	SbCamBlendTbl *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/sb_cam_main.c
+0x8034A6A8	sbCamState	.sbss	0x4	SbCamState *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/sb_cam_main.c
+0x8034A6AC	sbCamScriptBuf	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/sb_camera.h
+0x8034A6B0	sbCamHead	.sbss	0x4	SbCamHead *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/sb_camera.h
+0x8034A6B4	sbCamPool	.sbss	0x4	SbCamRec *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/sb_camera.h
+0x8034A6B8	sbPointTbl	.sbss	0x4	SbPointTbl *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/part/sb_point.h
+0x8034A6BC	sbSeFrameCounter	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/sb_ship_update.c
+0x8034A6C0	sbTurnInRound	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A6C4	sbClockBase	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A6C8	sbShips	.sbss	0x8	SbShip *[2]	[2]ptr	src-decl	extern in 1 file(s): include/game/shipbattle/sb_ship_record.h
+0x8034A6D0	sbOverrideTbl	.sbss	0x4	s8 *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A6D4	sbPolyBufCur	.sbss	0x4	SbPathBuf *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/part/sb_part_list.h
+0x8034A6D8	sbPolyBufs	.sbss	0x8	void *[2]	[2]ptr	src-decl	extern in 1 file(s): include/game/shipbattle/part/sb_part_list.h
+0x8034A6E0	sbVib	.sbss	0x8	SbVib *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/sb_vibration.h
+0x8034A6E8	sbScenePathTbl	.sbss	0x8	SbScenePath *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/scene/sb_scene_paths.c
+0x8034A6F0	sndStreamCloseSlotIdx	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sound/snd_stream_slot.c
+0x8034A6F4	sndStreamOpenSlotIdx	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sound/snd_stream_slot.c
+0x8034A6F8	sndStreamSlots	.sbss	0x8	Slot[1]	[1]{id:s32,ptr:ptr}	src-decl	extern in 1 file(s): src/game/sound/snd_stream_slot.c
+0x8034A700	gSlotRec	.sbss	0x8	SlotRec *	ptr	src-decl	extern in 1 file(s): src/game/sound/snd_slot.c
+0x8034A708	sbErrMsgPtr	.sbss	0x4	char *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A70C	sbShipInitOnly	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/sb_ship_init.c
+0x8034A710	sbPartsDirty	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/part/sb_part_list.h
+0x8034A714	sbPartsCur	.sbss	0x8	void *[2]	[2]ptr	src-decl	extern in 1 file(s): include/game/shipbattle/part/sb_part_list.h
+0x8034A71C	sbPartsPending	.sbss	0x8	void *[2]	[2]ptr	src-decl	extern in 1 file(s): include/game/shipbattle/part/sb_part_list.h
+0x8034A724	sbPlaceNextId	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A728	sbStsIconRes	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_status.h
+0x8034A72C	sbStsIconLoaded	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_status.h
+0x8034A730	sbStsIconOwner	.sbss	0x4	ResList *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_status.h
+0x8034A734	sbStsIconList	.sbss	0x4	ResList *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/ui/sb_ui_status.h
+0x8034A738	sbStsPhase1Latch	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_round.c
+0x8034A73C	sbStsRowsShow	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_round.c
+0x8034A740	sbStsRowsOpen	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_round.c
+0x8034A744	sbStsGaugeDrained	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_round.c
+0x8034A748	sbAiScript	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A74C	sbStsRoundResetDone	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A750	sbStsHintPtrs	.sbss	0x8	SbGunReq *[2]	[2]ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_round.c
+0x8034A758	sbStsShipTasks	.sbss	0x8	FldTask *[2]	[2]ptr	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_round.c
+0x8034A760	sbStsSecondSide	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_round.c
+0x8034A764	sbStsFirstSide	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_round.c
+0x8034A768	sbStsSecondSideIdx	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_round.c
+0x8034A76C	sbStsFirstSideIdx	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/shipbattle/ui/sb_ui_status_round.c
+0x8034A770	sbGeffShadowCur	.sbss	0x8	SbGeff *	ptr	src-decl	extern in 1 file(s): src/game/shipbattle/scene/sb_scene_geff_verbs.c
+0x8034A778	sndEmitPanPrev	.sbss	0x8	u8[8]	[8]u8	src-decl	extern in 1 file(s): src/game/sound/snd_emitter.c
+0x8034A780	sndEmitPan	.sbss	0x8	u8[8]	[8]u8	src-decl	extern in 1 file(s): src/game/sound/snd_emitter.c
+0x8034A788	sndEmitCount	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sound/snd_emitter.c
+0x8034A78C	sndEmitHead	.sbss	0x4	SndEmitTask *	ptr	src-decl	extern in 1 file(s): src/game/sound/snd_emitter.c
+0x8034A790	fldDialRes0	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/field/dial/fld_dial.h
+0x8034A794	fldDialRes1	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/field/dial/fld_dial.h
+0x8034A798	fldDialRes2	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/field/dial/fld_dial.h
+0x8034A79C	fldDialRes3	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/field/dial/fld_dial.h
+0x8034A7A0	fldAltimTask	.sbss	0x8	AltimTask *	ptr	src-decl	extern in 1 file(s): src/game/field/dial/fld_dial_altimeter.c
+0x8034A7A8	fldCompassSpin	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/dial/fld_dial_compass.c
+0x8034A7AC	fldManshipIconAng	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/actor/fld_act.h
+0x8034A7B0	fldCompassTask	.sbss	0x8	CompassTask *	ptr	src-decl	extern in 1 file(s): src/game/field/dial/fld_dial_compass.c
+0x8034A7B8	fldGaugeTask	.sbss	0x8	GaugeTask *	ptr	src-decl	extern in 1 file(s): src/game/field/dial/fld_dial_gauge.c
+0x8034A7C0	menuHakkenListDir	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/menu/screen/menu_discovery_list.c
+0x8034A7C8	gMenuWantedRowsDirty	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/menu/screen/menu_page2.c
+0x8034A7D0	menuPosterMld	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): src/game/menu/screen/menu_wanted_poster.c
+0x8034A7D4	menuPosterScrollX	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/menu/screen/menu_wanted_poster.c
+0x8034A7D6	menuPosterPage	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/menu/screen/menu_wanted_poster.c
+0x8034A7D8	menuPosterSprB	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/menu/screen/menu_wanted_poster.c
+0x8034A7DC	menuPosterSprA	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/menu/screen/menu_wanted_poster.c
+0x8034A7E0	menuPosterMll	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/menu/screen/menu_wanted_poster.c
+0x8034A7E4	menuPosterTex	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): src/game/menu/screen/menu_wanted_poster.c
+0x8034A7E8	menuSprBank0	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/menu/menu_screen.h
+0x8034A7EC	menuSprBank1	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/menu/menu_screen.h
+0x8034A7F0	menuSprBank2	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/menu/menu_screen.h
+0x8034A7F4	menuSprBank3	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/menu/menu_screen.h
+0x8034A7F8	menuResFile	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/menu/menu_main.c
+0x8034A7FC	menuRootTaskPtr	.sbss	0x4	MenuOpenTask *	ptr	src-decl	extern in 1 file(s): src/game/menu/menu_main.c
+0x8034A800	menuResLoadHandlePtr	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/menu/menu_main.c
+0x8034A804	menuResLoadHandle	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/menu/menu_main.c
+0x8034A80C	menuCtx	.sbss	0x4	MenuRootTask *	ptr	src-decl	extern in 1 file(s): include/game/menu/menu_cursor.h
+0x8034A810	gMenuScreenId	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/menu/menu_cursor.h
+0x8034A814	gMenuTask	.sbss	0x4	MenuRootTask *	ptr	src-decl	extern in 1 file(s): src/game/menu/menu_main.c
+0x8034A818	menuSaveBlinkAlpha	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/menu/menu_screens.c
+0x8034A81C	menuBlinkCursorOfs	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/menu/menu_screens.c
+0x8034A81E	menuBlinkCursorFrame	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/menu/menu_screens.c
+0x8034A838	menuCardSlotSel	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/menu/window/menu_win_card_slot.c
+0x8034A83C	gMenuWantedShipFlag	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/menu/screen/menu_page2.c
+0x8034A840	menuEquipCommitFlag	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/menu/menu_screen.h
+0x8034A844	menuOpenUnusedB	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/menu/menu_main.c
+0x8034A848	menuOpenUnusedA	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/menu/menu_main.c
+0x8034A84C	menuRumblePattern	.sbss	0x8	u8[8]	[8]u8	src-decl	extern in 1 file(s): include/game/menu/menu_main.h
+0x8034A854	menuRumbleFrames	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/menu/menu_main.h
+0x8034A858	menuRumbleChan	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/menu/menu_main.h
+0x8034A85C	menuOptSoundMode	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/menu/menu_option_values.c
+0x8034A860	menuOptValues	.sbss	0x1	s8[4]	[4]s8	src-decl	extern in 1 file(s): include/game/menu/menu_main.h
+0x8034A861	gap_08_8034A861_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034A864	menuSeHandlesB	.sbss	0x8	u32[2]	[2]u32	src-decl	extern in 1 file(s): src/game/menu/menu_main.c
+0x8034A86C	menuPadPort	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/menu/menu_cursor.h
+0x8034A870	menuCardPulseAlpha	.sbss	0x8	f32	f32	src-decl	extern in 1 file(s): src/game/menu/window/menu_win_card_slot.c
+0x8034A878	fldShipSpeed	.sbss	0x8	f32	f32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_wave.c
+0x8034A880	memdrvIconTpl	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/save/save.h
+0x8034A884	memdrvBannerTpl	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/save/save.h
+0x8034A888	memdrvStatus	.sbss	0x8	s32[2]	[2]s32	src-decl	extern in 1 file(s): src/game/save/w_memdrv.c
+0x8034A890	memdrvProbed	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/save/w_memdrv.c
+0x8034A894	memdrvChanState	.sbss	0x1	u8[2]	[2]u8	src-decl	extern in 1 file(s): src/game/save/w_memdrv.c
+0x8034A895	gap_08_8034A895_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034A898	memdrvFormatStep	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/save/w_memdrv.c
+0x8034A89C	memdrvMounted	.sbss	0x8	s32[2]	[2]s32	src-decl	extern in 1 file(s): include/game/save/save.h
+0x8034A8A4	memdrvWorkArea	.sbss	0xC	void *[2]	[2]ptr	src-decl	extern in 1 file(s): include/game/save/save.h
+0x8034A8B0	ShopWantedIconFrame	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/shop/shop_parts.c
+0x8034A8B8	bountyPosterMld	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): src/game/shop/bounty_list.c
+0x8034A8BC	bountyPosterXA	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/shop/bounty_list.c
+0x8034A8BE	bountyPosterXB	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/shop/bounty_list.c
+0x8034A8C0	bountyPosterList	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/shop/bounty.h
+0x8034A8C4	bountySprBank	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/shop/bounty_guild.c
+0x8034A8C8	bountyWantedRes	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/shop/bounty_guild.c
+0x8034A8CC	bountyPosterGlyphs	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/shop/bounty.h
+0x8034A8D0	gWshop	.sbss	0x8	WshopCtx *	ptr	src-decl	extern in 1 file(s): include/game/shop/wshop.h
+0x8034A8D8	uiSeExclusiveHandle	.sbss	0x8	u32	u32	src-decl	extern in 1 file(s): src/game/gfx/gfx_ui_draw.c
+0x8034A8E0	akFioLiveHead	.sbss	0x4	AkFile *	ptr	src-decl	extern in 1 file(s): src/game/io/akFIO.c
+0x8034A8E4	akFioDvdStatus	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/akFIO.c
+0x8034A8E8	akFioUnused	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/io/akFIO.c
+0x8034A900	gfxClipDepth	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_render_state.c
+0x8034A904	renderStateDepth	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_render_state.c
+0x8034A908	screenIdleDimFrames	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/gfx/gfx_screen_fade.c
+0x8034A90C	screenIdleDimLevel	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/gfx/gfx_screen_fade.c
+0x8034A910	fadeKillOnDone	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_screen_fade.c
+0x8034A918	fioAsyncQueue	.sbss	0x4	FioJob *	ptr	src-decl	extern in 1 file(s): include/game/io/fio.h
+0x8034A91C	btlItemDrawDone	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/model/btl_weapon.c
+0x8034A920	gfxLayerReady	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A924	gfxLayerActive	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A928	gfxLayerDlPeak	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A92C	mdlDrawReqSortMode	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A930	gfxLayerDlSize	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A934	gfxLayerDlPrimed	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A938	gfxDrawModeCur	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A93C	gfxDrawOverride	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A940	mdlDrawReqCmd	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A944	mdlDrawReqModel	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A948	mdlDrawReqObj	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A94C	mdlDrawReqMotionA	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A950	mdlDrawReqMotionB	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A954	mdlDrawReqMotion2A	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A958	mdlDrawReqMotion2B	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A95C	mdlDrawReqFrame	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A960	mdlDrawReqFlags	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A964	mdlDrawReqProjMode	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A968	gfxLayerCount	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A96C	gfxLayerNodePeak	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A96E	gfxLayerNodeCount	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A970	gfxLayerDlUsed	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A974	gfxLayerDlCur	.sbss	0x4	u8 *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A978	gfxLayerNodes	.sbss	0x4	ZNode *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A97C	gfxLayerDlBuf	.sbss	0x4	u8 *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_layer.c
+0x8034A980	dvdErrorSeen	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/io/dvd_error.c
+0x8034A988	gfxDeferredUnused	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_deferred.c
+0x8034A98C	gfxDeferredCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_deferred.c
+0x8034A990	sbExecState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A994	sbCmdState	.sbss	0x4	SbCmdState *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/action/sb_command.h
+0x8034A998	fldShipBattleReturn	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034A99C	sbNameTagCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9A0	sbRoundResetReq	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9A4	sbScptRoundStartReq	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9A8	sbScptInputActive	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9AC	sbScptInputDone	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9B0	sbSceneEntCap	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/scene/sb_scene.h
+0x8034A9B4	sbShipCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9B8	sbCamTask	.sbss	0x4	SbCamTask *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9BC	sbPartCur	.sbss	0x4	SbSceneEnt *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/scene/sb_scene.h
+0x8034A9C0	sbPartList	.sbss	0x4	SbSceneTbl *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/scene/sb_scene.h
+0x8034A9C4	sbPartShipNo	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9C8	sbPlayerShipNo	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9CC	sbPartIdx	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/scene/sb_scene.h
+0x8034A9D0	sbFirstSide	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): include/game/shipbattle/part/sb_point.h
+0x8034A9D4	sbSceneNo	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/scene/sb_scene.h
+0x8034A9D8	sbTurn	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9DC	sbSceneTblOpen	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/scene/sb_scene.h
+0x8034A9E0	sbSceneTblStarts	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/scene/sb_scene.h
+0x8034A9E4	sbBTArea	.sbss	0x4	SbCmdPair *	ptr	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9E8	sbTurnsPerRound	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9EC	sbSceneTurnBase	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/scene/sb_scene.h
+0x8034A9F0	sbRound	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9F4	sbClockStep	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9F8	sbClockPos	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/shipbattle/sb_main.h
+0x8034A9FC	sbBattleStartReq	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): src/game/field/fld_state.c
+0x8034AA00	fldBgmAltActive	.sbss	0x4	s32	s32	src-decl	extern in 3 file(s): src/game/battle/btl_main.c
+0x8034AA04	btlSkipSave	.sbss	0x4	struct SkipSave *	ptr	src-decl	extern in 1 file(s): include/game/battle/effect/btl_effect_cmd_spawn.h
+0x8034AA08	btlResetUnused0	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/battle/btl_preload.c
+0x8034AA0C	btlEffFlags	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/battle/btl_preload.h
+0x8034AA10	btlResetUnused1	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/battle/btl_preload.c
+0x8034AA14	btlWeaponColourTaskPtr	.sbss	0x4	BtlMenuTask *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_menu.h
+0x8034AA18	btlSpecialMenuTaskPtr	.sbss	0x4	BtlMenuTask *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_menu.h
+0x8034AA1C	btlSMoveMenuTaskPtr	.sbss	0x4	BtlMenuTask *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_menu.h
+0x8034AA20	btlItemMenuTaskPtr	.sbss	0x4	BtlMenuTask *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_menu.h
+0x8034AA24	btlPickAllyTaskPtr	.sbss	0x4	BtlMenuTask *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_menu.h
+0x8034AA28	btlPickEnemyTaskPtr	.sbss	0x4	BtlMenuTask *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_menu.h
+0x8034AA2C	btlMagicMenuTaskPtr	.sbss	0x4	BtlMenuTask *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_menu.h
+0x8034AA30	btlCmdMenuTaskPtr	.sbss	0x4	BtlCmdTask *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_cmd_menu.h
+0x8034AA34	btlSpGaugeTaskPtr	.sbss	0x4	struct BtlPanelTask *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_panel.h
+0x8034AA38	btlBanner	.sbss	0x4	BtlBanner *	ptr	src-decl	extern in 1 file(s): include/game/battle/ui/btl_menu.h
+0x8034AA3C	btlMenuOpenMode	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/ui/btl_menu.h
+0x8034AA40	btlIconPrevUnit	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/ui/btl_icon.h
+0x8034AA44	btlIconUnit	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/ui/btl_icon.h
+0x8034AA48	btlCurSlot	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/btl_turn.h
+0x8034AA4C	btlActingUnit	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): include/game/battle/btl_combatant.h
+0x8034AA4D	btlTurnIndex	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): src/game/battle/btl_turn.c
+0x8034AA4E	gap_08_8034AA4E_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034AA50	btlTurnSubState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/btl_turn.h
+0x8034AA54	btlPhase	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/btl_main.h
+0x8034AA58	btlRound	.sbss	0x1	s8	s8	src-decl	extern in 1 file(s): include/game/battle/btl_turn.h
+0x8034AA59	gap_08_8034AA59_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034AA5C	btlFirstStrike	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/action/btl_damage.h
+0x8034AA60	btlAttackStartedFlag	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/btl_schedule.h
+0x8034AA64	btlGridQueueTail	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/action/btl_grid.c
+0x8034AA66	btlGridQueueHead	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/action/btl_grid.c
+0x8034AA68	btlGrid	.sbss	0x4	s8 *	ptr	src-decl	extern in 1 file(s): include/game/battle/action/btl_grid_place.h
+0x8034AA6C	btlGridWork	.sbss	0x4	s8 *	ptr	src-decl	extern in 1 file(s): include/game/battle/action/btl_grid_place.h
+0x8034AA70	btlFormRecDefault	.sbss	0x4	BtlFormRec *	ptr	src-decl	extern in 1 file(s): src/game/battle/btl_unit.c
+0x8034AA74	btlEpEventData	.sbss	0x4	BtlEvpFile *	ptr	src-decl	extern in 1 file(s): src/game/battle/btl_unit.c
+0x8034AA78	btlEnpCur	.sbss	0x4	BtlEnpFile *	ptr	src-decl	extern in 1 file(s): src/game/battle/btl_unit.c
+0x8034AA7C	btlFinisherBgmHandle	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/battle/btl_turn.h
+0x8034AA80	btlDemoPadActive	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/battle/btl_main.c
+0x8034AA82	btlResult	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): include/game/battle/btl_turn.h
+0x8034AA84	btlRootTask	.sbss	0x4	TaskHdr *	ptr	src-decl	extern in 1 file(s): include/game/battle/btl_turn.h
+0x8034AA88	btlCutsceneBattle	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/btl_main.h
+0x8034AA8C	btlSlotMask	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): include/game/battle/btl_combatant.h
+0x8034AA8E	btlRoundFlags	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): include/game/battle/btl_turn.h
+0x8034AA90	btlCharLockMask	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): include/game/battle/btl_actor.h
+0x8034AA92	gap_08_8034AA92_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034AA94	btlMainState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/battle/btl_main.h
+0x8034AA98	btlMainUnused	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/btl_main.c
+0x8034AA9C	btlFormation	.sbss	0x4	BtlForm *	ptr	src-decl	extern in 1 file(s): include/game/battle/btl_unit.h
+0x8034AAA0	btlEnemyKinds	.sbss	0x8	s16[4]	[4]s16	src-decl	extern in 1 file(s): src/game/battle/btl_unit.c
+0x8034AAA8	btlCtx	.sbss	0x4	BattleCtx *	ptr	src-decl	extern in 1 file(s): include/game/battle/btl_combatant.h
+0x8034AAAC	btlActing	.sbss	0x4	BtlViewer *	ptr	src-decl	extern in 1 file(s): include/game/battle/btl_actor.h
+0x8034AAB0	btlLoadQ	.sbss	0x4	BtlLoadEnt *	ptr	src-decl	extern in 1 file(s): include/game/battle/model/btl_res.h
+0x8034AAB4	btlMldFileList	.sbss	0x4	BtlArc *	ptr	src-decl	extern in 1 file(s): src/game/battle/model/btl_res.c
+0x8034AAB8	btlResCache	.sbss	0x4	BtlRes *	ptr	src-decl	extern in 1 file(s): include/game/battle/model/btl_res.h
+0x8034AABC	fldKmapHidden	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/map/fld_map_area.h
+0x8034AAC0	fldShipHasPos	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/player/fld_ship_main.h
+0x8034AAC4	sbRopeFxFlag	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/shipbattle/effect/sb_fx_rope.h
+0x8034AAC8	saveScreenFromMenu	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/save/save_screen_task.c
+0x8034AACC	saveScreenReq	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/save/save.h
+0x8034AAD0	fldShipWarpPend	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/player/fld_ship_main.h
+0x8034AAD4	shopNo	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): include/game/shop/bounty.h
+0x8034AAD6	guildProgress	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/game/shop/bounty.h
+0x8034AAD7	bountyScreenMode	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/game/shop/bounty.h
+0x8034AAD8	bountyScreenOpen	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): src/game/script/scpt_op_main.c
+0x8034AADC	menuNextScene	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/save/save.h
+0x8034AAE0	fldEncountFlags	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_encounter.c
+0x8034AAE4	fldEncountTable	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/field/fld_encounter.h
+0x8034AAE8	fldEncountParty	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/field/fld_encounter.c
+0x8034AAEC	fldEncountForced	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/field/fld_encounter.c
+0x8034AAF0	fldEncountKindReq	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034AAF4	fldEncountState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_encounter.h
+0x8034AAF8	menuOpenAllowed	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/menu/menu_main.c
+0x8034AAFC	menuOpenFlag	.sbss	0x4	s32	s32	src-decl	extern in 4 file(s): src/game/field/fld_encounter.c
+0x8034AB00	fldMenuAllowed	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034AB04	fldPlayerHold	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB08	fldMovWkPtr	.sbss	0x4	FldMovWk *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8034AB0C	fldCloudTaskState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/weather/fld_sky_main.h
+0x8034AB10	fldMovState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_move.c
+0x8034AB14	fldPlayerSubSlot	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB18	fldPlayerSwitchReqId	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB1C	fldBodyTwoXform	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB20	fldCamInputOff	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_camera.h
+0x8034AB24	fldGndAttrLast	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB26	fldGroundAttr	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB28	fldPlWalkDist	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB2C	fldPlTouchProbe	.sbss	0x4	HitObj *	ptr	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB30	fldActCur	.sbss	0x4	HitObj *	ptr	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB34	fldPlTouchHit	.sbss	0x4	HitObj *	ptr	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB38	fldPlStickGain	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB3C	fldPlLadderRate	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB40	fldPlWalkSpeedCopy	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8034AB44	fldPlSpeedDownThresh	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB48	fldPlSpeedUpThresh	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB4C	fldPlWalkRate	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB50	fldPlRunRate	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB54	fldActStuckFrames	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB58	fldPlayerFadeState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB5C	fldEventLatch	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB60	fldPlUpdateSkip	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/player/fld_player.h
+0x8034AB64	fldEventPressA	.sbss	0x4	HitObj *	ptr	src-decl	extern in 1 file(s): src/game/field/player/fld_player_main.c
+0x8034AB68	fldPlayerEnt	.sbss	0x4	struct FldEnt *	ptr	src-decl	extern in 1 file(s): include/game/field/object/fld_obj.h
+0x8034AB6C	fldShipTask	.sbss	0x4	FldTask *	ptr	src-decl	extern in 1 file(s): include/game/field/player/fld_ship_main.h
+0x8034AB70	fldObjNextId	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): include/game/field/object/fld_obj_registry.h
+0x8034AB72	gap_08_8034AB72_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034AB74	fldObjRegCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/object/fld_obj_registry.h
+0x8034AB78	fldObjRegList	.sbss	0x4	FldObjReg *	ptr	src-decl	extern in 1 file(s): include/game/field/object/fld_obj_registry.h
+0x8034AB7C	fldInSkyArea	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034AB80	manshipSave	.sbss	0x4	ManshipRec *	ptr	src-decl	extern in 1 file(s): include/game/field/fld_manship.h
+0x8034AB84	fldBattlePath	.sbss	0x4	char *	ptr	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034AB88	fldStartWarpDone	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034AB8C	fldLeaving	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034AB90	fldSavedGndNo	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034AB92	gap_08_8034AB92_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034AB94	fldSavedAngY	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034AB98	fldSavedZ	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034AB9C	fldSavedY	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034ABA0	fldSavedX	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034ABA4	fldDeferredArg	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/fld_state.c
+0x8034ABA8	fldDeferredFn	.sbss	0x4	FldDeferredFn	ptr	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034ABAC	manshipNextId	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/field/manship_load.c
+0x8034ABB0	fldObjDefaultAct	.sbss	0x4	FldActFn	ptr	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034ABB4	fldTrainLeadTask	.sbss	0x4	FldTask *	ptr	src-decl	extern in 1 file(s): include/game/field/actor/fld_act.h
+0x8034ABB8	playTimeCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/sys/sys_play_time.h
+0x8034ABBC	playTimeTicks	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/sys/sys_play_time.h
+0x8034ABC0	fldBgmSpecial	.sbss	0x4	s32	s32	src-decl	extern in 3 file(s): src/game/battle/btl_main.c
+0x8034ABC4	fldSavedGndNoTbl	.sbss	0x2	s16[2]	[2]s16	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034ABC6	gap_08_8034ABC6_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034ABC8	fldSavedPosValid	.sbss	0x8	s32[2]	[2]s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034ABD0	fldEncEnpCur	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/party/enemy_known.h
+0x8034ABD4	fldEncEctCur	.sbss	0x4	EncTable *	ptr	src-decl	extern in 1 file(s): src/game/field/fld_encounter.c
+0x8034ABD8	gndUnused1	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/collision/ground.h
+0x8034ABDC	gndUnused2	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/collision/ground.h
+0x8034ABE0	sysUnusedCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_unused_table.c
+0x8034ABE4	sysUnusedPair	.sbss	0x8	s32[2]	[2]s32	src-decl	extern in 1 file(s): src/game/sys/sys_unused_table.c
+0x8034ABEC	sysUnusedFlag	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_unused_table.c
+0x8034ABF0	gPartyTables	.sbss	0x4	PartyTables *	ptr	src-decl	extern in 1 file(s): include/game/party/party_work.h
+0x8034ABF4	mldTaskCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/model/mld_load.c
+0x8034ABF8	sndDrvActive	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): src/game/sound/snd_driver.c
+0x8034ABFC	btlIconResPool	.sbss	0x8	ResPool	{slots:ptr,count:s16,used:s16}	src-decl	extern in 1 file(s): src/game/battle/ui/btl_icon.c
+0x8034AC04	fldTexResPool	.sbss	0x8	ResPool	{slots:ptr,count:s16,used:s16}	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034AC0C	screenIdleFrames	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/gfx/gfx_screen_fade.h
+0x8034AC10	screenOverlayCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_screen_fade.c
+0x8034AC14	screenIdleDimActive	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_screen_fade.c
+0x8034AC18	screenIdleDimOff	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_screen_fade.c
+0x8034AC1C	fldPauseMode	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): include/game/field/fld_state.h
+0x8034AC20	fadeBusy	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): include/game/gfx/gfx_screen_fade.h
+0x8034AC24	fadeOverlayColor	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_screen_fade.c
+0x8034AC28	fadeLevel	.sbss	0x4	f32	f32	src-decl	extern in 2 file(s): include/game/gfx/gfx_screen_fade.h
+0x8034AC2C	fadeRate	.sbss	0x4	f32	f32	src-decl	extern in 2 file(s): include/game/gfx/gfx_screen_fade.h
+0x8034AC30	fadeDir	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): include/game/gfx/gfx_screen_fade.h
+0x8034AC34	hitObjCount	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): include/game/collision/hit.h
+0x8034AC36	gap_08_8034AC36_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034AC38	hitObjTail	.sbss	0x4	HitObj *	ptr	src-decl	extern in 1 file(s): include/game/collision/hit.h
+0x8034AC3C	hitObjHead	.sbss	0x4	HitObj *	ptr	src-decl	extern in 1 file(s): include/game/collision/hit.h
+0x8034AC40	gGndSetCount	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): include/game/collision/ground.h
+0x8034AC42	gGndSetMax	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): include/game/collision/ground.h
+0x8034AC44	gGndSets	.sbss	0x4	GndSet *	ptr	src-decl	extern in 1 file(s): include/game/collision/ground.h
+0x8034AC48	effDrawLock	.sbss	0x4	s32	s32	src-decl	extern in 6 file(s): src/game/effect/eff_core.c
+0x8034AC4C	mdlLightLevelApplied	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/gfx/gfx_light_set.h
+0x8034AC50	mdlLightLevel	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/gfx/gfx_light_set.h
+0x8034AC54	fldShipNoShadow	.sbss	0x4	s32	s32	src-decl	extern in 3 file(s): include/game/field/player/fld_ship_main.h
+0x8034AC58	mdlLightLevelRender	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/gfx/gfx_light_set.h
+0x8034AC5C	fldManStickOff	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_man.c
+0x8034AC60	mdlParamModeFlag	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): include/game/model/mdl_param.h
+0x8034AC62	gap_08_8034AC62_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034AC64	sysMtxStackSp	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_matrix_stack.c
+0x8034AC68	memIdWasResident	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_memory.c
+0x8034AC6C	sysMainUnused1	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AC70	sysMainUnused2	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AC74	gfxClipFarSaved	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/gfx/gfx_render_state.c
+0x8034AC78	gfxClipNearCur	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/game/gfx/gfx_render_state.h
+0x8034AC7C	renderFogEnable	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/gfx/gfx_render_state.h
+0x8034AC80	resCtx	.sbss	0x8	ResList	{ent:nptr,count:u32}	src-decl	extern in 1 file(s): include/game/model/mdl_tex_record.h
+0x8034AC88	camFovDeg	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/gfx/gfx_camera.c
+0x8034AC8C	camSolveResult	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/gfx/gfx_camera.c
+0x8034AC90	padStickDisable	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/sys/sys_pad.h
+0x8034AC94	padActivePort	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): include/game/shipbattle/rdt_vibrate.h
+0x8034AC98	tasLayerUnread	.sbss	0x4	TaskHdr *	ptr	src-decl	extern in 1 file(s): include/game/sys/sys_task_list.h
+0x8034AC9C	tasLayerFldObj	.sbss	0x4	TaskHdr *	ptr	src-decl	extern in 1 file(s): include/game/sys/sys_task_list.h
+0x8034ACA0	tasLayerSys	.sbss	0x4	TaskHdr *	ptr	src-decl	extern in 3 file(s): include/game/shipbattle/effect/sb_fx_screen.h
+0x8034ACA4	tasLayerObjHi	.sbss	0x4	TaskHdr *	ptr	src-decl	extern in 1 file(s): include/game/sys/sys_task_list.h
+0x8034ACA8	tasLayerObj	.sbss	0x4	TaskHdr *	ptr	src-decl	extern in 1 file(s): include/game/sys/sys_task_list.h
+0x8034ACAC	tasLayerSbObj	.sbss	0x4	TaskHdr *	ptr	src-decl	extern in 1 file(s): include/game/sys/sys_task_list.h
+0x8034ACB0	tasLayerStage	.sbss	0x4	TaskHdr *	ptr	src-decl	extern in 1 file(s): include/game/sys/sys_task_list.h
+0x8034ACB4	tasLayerSnd	.sbss	0x4	TaskHdr *	ptr	src-decl	extern in 1 file(s): include/game/sys/sys_task_list.h
+0x8034ACB8	tasLayerUi	.sbss	0x4	TaskHdr *	ptr	src-decl	extern in 1 file(s): include/game/sys/sys_task_list.h
+0x8034ACBC	tasMiniRootTask	.sbss	0x4	Node *	ptr	src-decl	extern in 1 file(s): src/game/sys/sys_task.c
+0x8034ACC0	tasLayerGame	.sbss	0x4	TaskHdr *	ptr	src-decl	extern in 1 file(s): include/game/sys/sys_task_list.h
+0x8034ACC4	sotDir	.sbss	0x4	SotList *	ptr	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ACC8	sotFile	.sbss	0x4	u8 *	ptr	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ACCC	sysDevHwFlag	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/sys/main.h
+0x8034ACD0	fldBattleReturn	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034ACD4	sysRetraceDiv	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/sys/main.h
+0x8034ACD8	sysFps2x	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ACDC	sysFpsLastFrame	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ACE0	sysFrameCount	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/sys/main.h
+0x8034ACE4	sysFpsWindowStartUs	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ACE8	sysTimeUs	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ACEC	sysModeCur	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/sys/main.h
+0x8034ACF0	sysCardBusy	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/sys/main.h
+0x8034ACF4	fldWarpReq	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/field/fld_state.h
+0x8034ACF8	sysResetPending	.sbss	0x4	s32	s32	src-decl	extern in 4 file(s): include/game/menu/menu_screen.h
+0x8034ACFC	sysColdBoot	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AD00	saveStateBusy	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/save/save_screen.c
+0x8034AD04	sysDispListBuf	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/sys/main.h
+0x8034AD08	sysResObjPool	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AD0C	recTable	.sbss	0x4	ResMgrEnt *	ptr	src-decl	extern in 1 file(s): include/game/model/mdl_tex_record.h
+0x8034AD10	sysCnkVtxBlock	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AD14	sysXformStackBlock	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AD18	gpHangStrikes	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/gfx/gp_check.c
+0x8034AD1C	gpHangLastOverflow	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/gfx/gp_check.c
+0x8034AD20	gpWatchdogTicks	.sbss	0x8	u32	u32	src-decl	extern in 1 file(s): src/game/gfx/gp_check.c
+0x8034AD28	sprJobRing	.sbss	0x4	SprJob *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gfx_sprite_bank.h
+0x8034AD2C	sprBtlMld0	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gfx_sprite_bank.h
+0x8034AD30	sprBtlMld3	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gfx_sprite_bank.h
+0x8034AD34	fldHakkenGrp	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gfx_sprite_bank.h
+0x8034AD38	menuSprMld	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gfx_sprite_draw.h
+0x8034AD3C	sprJobRingIdx	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/gfx/gfx_sprite_bank.h
+0x8034AD40	sprFlatMode	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): include/game/gfx/gfx_sprite_draw.h
+0x8034AD48	sprBtlBank1	.sbss	0x4	SprBank *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gfx_sprite_bank.h
+0x8034AD4C	sprBtlBank2	.sbss	0x4	SprBank *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gfx_sprite_bank.h
+0x8034AD50	padStickDirPrev	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/sys/sys_pad.h
+0x8034AD54	padZStartSwap	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/sys/sys_pad.h
+0x8034AD58	padStatusPrev	.sbss	0x4	PadStatusBuf *	ptr	src-decl	extern in 1 file(s): src/game/sys/sys_pad.c
+0x8034AD5C	padStatusCur	.sbss	0x4	PadStatusBuf *	ptr	src-decl	extern in 1 file(s): include/game/sys/sys_pad.h
+0x8034AD60	padPortLocked	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_sprite_rec.c
+0x8034AD68	esaInitDone	.sbss	0x8	u32	u32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_bait.c
+0x8034AD70	loadScrWork	.sbss	0x4	s8 *	ptr	src-decl	extern in 1 file(s): src/game/save/load_screen_task.c
+0x8034AD74	loadScrTask	.sbss	0x4	SaveScrTask *	ptr	src-decl	extern in 1 file(s): src/game/save/load_screen_task.c
+0x8034AD78	titleMenuSeHandle	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/title/title_menu.c
+0x8034AD7C	titleMenuWork	.sbss	0x4	TitleMenuWork *	ptr	src-decl	extern in 1 file(s): src/game/title/title_menu.c
+0x8034AD80	titleMenuTask	.sbss	0x8	TitleMenuTask *	ptr	src-decl	extern in 1 file(s): src/game/title/title_menu.c
+0x8034AD88	sysLightStackSp	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): include/game/gfx/gfx_light.h
+0x8034AD90	sysSoftResetFlag	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AD94	sysResetReq	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AD98	sysLanguageIdx	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/game/sys/sot.h
+0x8034AD99	gap_08_8034AD99_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034AD9C	sysResetClearRemain	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADA0	sysResetClearCursor	.sbss	0x4	u8 *	ptr	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADA4	sysMainUnused3	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADA8	sysMainHeapCheck	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADAC	sysMainUnused4	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADB0	sysFrameStartRetrace	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADB4	sysUnblankReq	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADB5	gap_08_8034ADB5_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034ADB8	mainHeap	.sbss	0x4	OSHeapHandle	s32	src-decl	extern in 1 file(s): include/game/sys/main.h
+0x8034ADBC	sotHeap	.sbss	0x4	OSHeapHandle	s32	src-decl	extern in 1 file(s): include/game/sys/sot.h
+0x8034ADC0	resNodeHeap	.sbss	0x4	OSHeapHandle	s32	src-decl	extern in 1 file(s): include/game/sys/main.h
+0x8034ADC4	sndDataHeap	.sbss	0x4	OSHeapHandle	s32	src-decl	extern in 1 file(s): include/game/sys/main.h
+0x8034ADC8	memArenaAlt	.sbss	0x4	OSHeapHandle	s32	src-decl	extern in 1 file(s): include/game/sys/sys_memory.h
+0x8034ADCC	gfxLayerHeap	.sbss	0x4	OSHeapHandle	s32	src-decl	extern in 1 file(s): include/game/sys/main.h
+0x8034ADD0	gpFifoBase	.sbss	0x4	uptr	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADD4	gpXfbCur	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gp_check.h
+0x8034ADD8	gpXfb1	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gp_check.h
+0x8034ADDC	gpXfb0	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gp_check.h
+0x8034ADE0	sysArenaCursor	.sbss	0x4	uptr	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADE4	sysArenaHi	.sbss	0x4	uptr	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADE8	gpRenderMode	.sbss	0x4	GXRenderModeObj *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gp_check.h
+0x8034ADEC	sysBootArenaHi	.sbss	0x4	uptr	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADF0	sysBootArenaLo	.sbss	0x4	uptr	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADF4	sysResetLatched	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADF8	sysResetHoldTick	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034ADFC	sysResetBtnBits	.sbss	0x4	volatile u32	u32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AE00	sysFrameLoopOn	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AE04	sysBootLoopOn	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AE08	memAllocCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_memory.c
+0x8034AE0C	memAllocFieldFlag	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/game/sys/sys_memory.h
+0x8034AE10	memArenaFlipped	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_memory.c
+0x8034AE14	memArenaFlipDone	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_memory.c
+0x8034AE18	memFreeLastPtr	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/sys/sys_memory.c
+0x8034AE1C	memUnused1	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_memory.c
+0x8034AE20	memUnused2	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_memory.c
+0x8034AE24	memAllocTotal	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/sys/sys_memory.c
+0x8034AE28	memStaticAllocCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_memory.c
+0x8034AE2C	btlActiveFlag	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/battle/btl_main.c
+0x8034AE30	sysFontImage	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE34	sysFontEncode	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE36	gap_08_8034AE36_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034AE38	sysFontState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE3C	sysTextColorSp	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE40	sysTextCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE44	sysTextTail	.sbss	0x4	SysText *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE48	sysTextHead	.sbss	0x4	SysText *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE4C	sysTextLastColor	.sbss	0x4	GXColor	{r:u8,g:u8,b:u8,a:u8}	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE50	sysTextCursorX	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE54	sysTextCursorY	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE58	sysTextLineX	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE5C	sysTextTevColor	.sbss	0x4	GXColor	{r:u8,g:u8,b:u8,a:u8}	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE60	sysTextGlyphSlot	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE64	sysTextGlyphRing	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE68	sysFontData	.sbss	0x8	SysFont *	ptr	src-decl	extern in 1 file(s): src/game/gfx/gfx_text.c
+0x8034AE70	gNjMotionNodeIdx	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/model/nj_motion.h
+0x8034AE74	gNjMotionInpHi	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/model/nj_motion.h
+0x8034AE78	gNjMotionType	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/model/nj_motion.h
+0x8034AE7C	gNjMotionChCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/model/nj_motion.h
+0x8034AE80	gNjMotionInpFn	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/model/nj_motion_play.c
+0x8034AE84	gNjMotionClass	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/model/nj_motion_play.c
+0x8034AE88	gNjMotionCursor4	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/model/nj_motion_play.c
+0x8034AE8C	gNjMotionCursor3	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/model/nj_motion_play.c
+0x8034AE90	gNjMotionCursor2	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/model/nj_motion_play.c
+0x8034AE94	gNjMotionCursor1	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/model/nj_motion_play.c
+0x8034AE98	mdlChunkLastData	.sbss	0x8	void *	ptr	src-decl	extern in 1 file(s): include/game/gfx/gfx_prim_quad.h
+0x8034AEA0	mfMode	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AEA4	mfBaitEnergy	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AEA8	mfFishChild	.sbss	0x4	FldTask *	ptr	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AEAC	mfModeStep	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AEAE	gap_08_8034AEAE_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034AEB0	mfCatchMsgObj	.sbss	0x4	MfBMsg *	ptr	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AEB4	mfResetWord	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AEB8	mfInRange	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AEBC	mfLockState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AEC0	mfGunHit	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AEC4	mfScaleMaxed	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AEC8	mfShotCooldown	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AECC	mfCatchText	.sbss	0x4	char *	ptr	src-decl	extern in 1 file(s): src/game/field/actor/fld_act_moonfish.c
+0x8034AED0	scptWaitFrames	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/script/scpt_flow.c
+0x8034AED4	gScptWaitTotal	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/script/scpt_flow.c
+0x8034AED8	scptFameListSlot	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/script/scpteve.c
+0x8034AEDC	scptFameListMsg	.sbss	0x4	ScptTextMsg *	ptr	src-decl	extern in 1 file(s): src/game/script/scpteve.c
+0x8034AF18	sysDrawListLen	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_task.c
+0x8034AF1C	tasRunLimit	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_task.c
+0x8034AF20	recFoundIndex	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/model/mdl_tex_record.h
+0x8034AF24	recNextHandle	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/model/mdl_tex_record.c
+0x8034AF28	resChainCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/model/mdl_tex_record.c
+0x8034AF2C	recChain	.sbss	0x4	ChainNode *	ptr	src-decl	extern in 1 file(s): src/game/model/mdl_tex_record.c
+0x8034AF30	playTimePaused	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): include/game/sys/sys_play_time.h
+0x8034AF38	gStartTime	.sbss	0x8	s64	s64	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF40	titleStateFrames	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF44	titleDemoToggle	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF48	titleFadeStep	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF4C	titleFadeTimer	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF50	titleArqPreloadStep	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF54	titleDemoRan	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF58	endingDoneFlag	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/game/title/title.h
+0x8034AF5C	titleBgmHandle	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF60	titleStartSeHandle	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF64	titleBgmRetry	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF68	titleBgmElapsedMs	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF6C	titleBgmStartTick	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF70	titleSkipIntro	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF74	titleLoadResult	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF78	titleScene	.sbss	0x4	TitleScene *	ptr	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF7C	titleWarningMld	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF80	titleTs26Mld	.sbss	0x4	FldObjFile *	ptr	src-decl	extern in 1 file(s): include/game/title/title.h
+0x8034AF84	titlePrevState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/title/title.c
+0x8034AF88	arqPreloadDmaDone	.sbss	0x4	volatile s32	s32	src-decl	extern in 1 file(s): src/game/io/arq_dir.c
+0x8034AF8C	arqPreloadIdx	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/arq_dir.c
+0x8034AF90	arqPreloadFileData	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/io/arq_dir.c
+0x8034AF94	arqSavedChunkSize	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/arq_dir.c
+0x8034AF98	arqPreloadAramCursor	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/arq_dir.c
+0x8034AF9C	arqPreloadEntry	.sbss	0x4	ArqEntry *	ptr	src-decl	extern in 1 file(s): src/game/io/arq_dir.c
+0x8034AFA0	arqPreloadFile	.sbss	0x8	AkFile *	ptr	src-decl	extern in 1 file(s): src/game/io/arq_dir.c
+0x8034AFA8	njCnkStormVtxCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/model/nj_storm.c
+0x8034AFAC	njCnkStormStripFlip	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/model/nj_storm.c
+0x8034AFB0	ArenaEnd	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/sys/sys_os_heap.c
+0x8034AFB0	ArenaEnd	.sbss	0x4	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x8034AFB4	ArenaStart	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/sys/sys_os_heap.c
+0x8034AFB8	NumHeaps	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/sys/sys_os_heap.c
+0x8034AFBC	HeapArray	.sbss	0x4	HeapDesc *	ptr	src-decl	extern in 1 file(s): src/game/sys/sys_os_heap.c
+0x8034AFC0	animMotionModeHi	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/game/model/mdl_anim_sample.c
+0x8034AFC2	animMotionFlags	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/game/model/mdl_anim_sample.c
+0x8034AFC4	animMotionMode	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/game/model/mdl_anim_sample.c
+0x8034AFC6	gap_08_8034AFC6_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034AFC8	resRdBufSize	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFCC	resRdBuf	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFD0	resRdFileLen	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFD4	resRdFileBlocks	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFD8	resRdBlockOff	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFDC	resRdDirect	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFE0	resRdState	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFE4	resRdBlk	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFE8	resRdPos	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFEC	resRdRemain	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFF0	resRdDst	.sbss	0x4	u8 *	ptr	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFF4	resRdCacheLen	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFF8	resRdCacheBlkCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034AFFC	resRdCacheBase	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034B000	resRdCacheBuf	.sbss	0x4	u8 *	ptr	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034B004	resRdFile	.sbss	0x4	DVDFileInfo *	ptr	src-decl	extern in 1 file(s): src/game/io/res_read.c
+0x8034B138	IsInitialized	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B13C	retraceCount	.sbss	0x4	volatile u32	u32	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B140	flushFlag	.sbss	0x4	volatile u32	u32	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B14C	PreCB	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B150	PostCB	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B154	encoderType	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B158	displayOffsetH	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B15A	displayOffsetV	.sbss	0x2	s16	s16	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B15C	changeMode	.sbss	0x4	volatile u32	u32	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B160	changed	.sbss	0x8	volatile u64	u64	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B168	shdwChangeMode	.sbss	0x8	volatile u32	u32	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B170	shdwChanged	.sbss	0x8	volatile u64	u64	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B178	CurrTiming	.sbss	0x4	VITiming *	ptr	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B17C	CurrTvMode_80347AA4	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B180	NextBufAddr	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B184	CurrBufAddr	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B188	FBSet	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B18C	PalCautionMessage	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/dolphin/vi.h
+0x8034B270	__peReg	.sbss	0x4	vu16 *	ptr	src-decl	extern in 1 file(s): include/dolphin/gx_hw.h
+0x8034B2B8	fileCacheEnabled	.sbss	0x8	u8[8]	[8]u8	src-decl	extern in 1 file(s): include/dolphin/charPipeline.h
+0x8034B33C	gap_08_8034B33C_sbss	.sbss	0x4		[4]u8	asm-directive	
+0x8034B340	seq_next_id	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/musyx/seq.h
+0x8034B344	curFadeOutState	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/musyx/seq.h
+0x8034B345	gap_08_8034B345_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034B348	curSeqId	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/musyx/seq.h
+0x8034B34C	sndNodeFree	.sbss	0x4	NOTE *	ptr	src-decl	extern in 1 file(s): include/musyx/seq.h
+0x8034B350	cseq	.sbss	0x4	SEQ_INSTANCE *	ptr	src-decl	extern in 1 file(s): include/musyx/seq.h
+0x8034B354	sndSeqFreeList	.sbss	0x4	SEQ_INSTANCE *	ptr	src-decl	extern in 1 file(s): include/musyx/seq.h
+0x8034B358	sndSeqPaused	.sbss	0x4	SEQ_INSTANCE *	ptr	src-decl	extern in 1 file(s): include/musyx/seq.h
+0x8034B35C	sndSeqPlaying	.sbss	0x4	SEQ_INSTANCE *	ptr	src-decl	extern in 1 file(s): include/musyx/seq.h
+0x8034B3A8	nextPublicID	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B3AC	streamCallDelay	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B3AD	streamCallCnt	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B3AE	gap_08_8034B3AE_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034B3B0	dataGetLayerResult	.sbss	0x4	LAYER_TAB *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3B4	dataGetKeymapResult	.sbss	0x4	DATA_TAB *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3B8	dataGetKeymapKey	.sbss	0x8	DATA_TAB	{data:ptr,id:u16,refCount:u16}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3C0	dataGetCurveResult	.sbss	0x4	DATA_TAB *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3C4	dataGetCurveKey	.sbss	0x8	DATA_TAB	{data:ptr,id:u16,refCount:u16}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3CC	dataGetSampleSheader	.sbss	0x4	SAMPLE_HEADER *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3D0	dataGetSampleResult	.sbss	0x4	SDIR_DATA *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3D4	dataGetMacroResult	.sbss	0x4	MAC_SUBTAB *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3D8	dataGetMacroKey	.sbss	0x8	MAC_SUBTAB	{data:ptr,id:u16,refCount:u16}	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3E0	dataGetMacroMain	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3E4	dataGetMacroBase	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3E8	dataFXGroupNum	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3EA	dataMacTotal	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3EC	dataLayerNum	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3EE	dataKeymapNum	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3F0	dataCurveNum	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3F2	dataSmpSDirNum	.sbss	0x6	u16	u16	src-decl	extern in 1 file(s): src/musyx/runtime/synthdata.c
+0x8034B3F8	sndSeqEvent	.sbss	0x8	MSTEP	{para:[2]u32}	src-decl	extern in 1 file(s): src/musyx/runtime/synthmacros.c
+0x8034B400	macRealTime	.sbss	0x8	u64	u64	src-decl	extern in 1 file(s): include/musyx/macro.h
+0x8034B408	macTimeQueueRoot	.sbss	0x4	SYNTH_VOICE *	ptr	src-decl	extern in 1 file(s): include/musyx/macro.h
+0x8034B40C	macActiveMacroRoot	.sbss	0x4	SYNTH_VOICE *	ptr	src-decl	extern in 1 file(s): include/musyx/macro.h
+0x8034B410	sndSeqStepCount	.sbss	0x8	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/synthmacros.c
+0x8034B418	vidFree	.sbss	0x4	VID_LIST *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/synthvoice.c
+0x8034B41C	vidRoot	.sbss	0x4	VID_LIST *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/synthvoice.c
+0x8034B420	vidCurrentId	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/musyx/runtime/synthvoice.c
+0x8034B424	sndPrioHead	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/musyx/runtime/synthvoice.c
+0x8034B426	voiceMusicRunning	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/synthvoice.c
+0x8034B427	voiceFxRunning	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/synthvoice.c
+0x8034B428	voiceListInsert	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/synthvoice.c
+0x8034B429	voiceListRoot	.sbss	0x7	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/synthvoice.c
+0x8034B430	sndLoadDepth	.sbss	0x8	s16	s16	src-decl	extern in 1 file(s): include/musyx/synth_voice.h
+0x8034B438	dspARAMZeroBuffer	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B43C	dspCmdLastLoad	.sbss	0x4	u16 *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/hw_dspctrl.c
+0x8034B440	dspCmdLastBase	.sbss	0x4	u16 *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/hw_dspctrl.c
+0x8034B444	dspCmdLastSize	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/musyx/runtime/hw_dspctrl.c
+0x8034B446	gap_08_8034B446_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034B448	dspCmdCurBase	.sbss	0x4	u16 *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/hw_dspctrl.c
+0x8034B44C	dspCmdMaxPtr	.sbss	0x4	u16 *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/hw_dspctrl.c
+0x8034B450	dspCmdPtr	.sbss	0x4	u16 *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/hw_dspctrl.c
+0x8034B454	dspCmdFirstSize	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B456	gap_08_8034B456_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034B458	dspCmdList	.sbss	0x4	u16 *	ptr	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B45C	dspHRTFOn	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B460	dspHrtfHistoryBuffer	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B464	sndMixOut	.sbss	0x4	s32 *	ptr	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B468	dspITDBuffer	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B46C	dspVoice	.sbss	0x4	DSPvoice *	ptr	src-decl	extern in 1 file(s): include/musyx/dsp.h
+0x8034B470	salMessageCallback	.sbss	0x8	u32 (*)(u32, u32)	ptr	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B478	runListNum	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B479	startListNumnum	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B47A	startGroupNum	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B47B	s3dUseMaxVoices	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B47C	snd_max_studios	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B47D	snd_base_studio	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B47E	gap_08_8034B47E_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034B480	snd_used_studios	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B484	s3dDoorRoot	.sbss	0x4	SND_DOOR *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B488	s3dRoomRoot	.sbss	0x4	SND_ROOM *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B48C	s3dListenerRoot	.sbss	0x4	SND_LISTENER *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B490	sndSeqList	.sbss	0x4	SND_EMITTER *	ptr	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B494	s3dCallCnt	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/snd3d.c
+0x8034B495	gap_08_8034B495_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034B498	salTimeOffset	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B499	gap_08_8034B499_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034B49C	salHooks	.sbss	0x8	SndAllocHooks	{alloc:ptr,free:ptr}	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4A4	salMaxStudioNum	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): src/musyx/runtime/hw_dspctrl.c
+0x8034B4A5	sndVoiceCount	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4A6	salAuxFrame	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4A7	sndPhase3	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4A8	aramFreeStreamBuffers	.sbss	0x4	SndAramBlock *	ptr	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4AC	aramIdleStreamBuffers	.sbss	0x4	SndAramBlock *	ptr	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4B0	aramUsedStreamBuffers	.sbss	0x4	SndAramBlock *	ptr	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4B4	sndUploadChunkMax	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4B8	sndUploadConvert	.sbss	0x4	void *(*)(u32, u32)	ptr	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4BC	aramStream	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4C0	sndAramTop	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4C4	sndAramLimit	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4C8	oldState	.sbss	0x4	volatile s32	s32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4CC	hwIrqLevel	.sbss	0x2	volatile u16	u16	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4CE	gap_08_8034B4CE_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034B4D0	salDspInitIsDone	.sbss	0x4	volatile u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4D4	salLastTick	.sbss	0x4	volatile u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4D8	salLogicActive	.sbss	0x4	volatile u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4DC	salLogicIsWaiting	.sbss	0x4	volatile u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4E0	salDspIsDone	.sbss	0x4	volatile u32	u32	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4E4	sndAiRing	.sbss	0x4	u8 *	ptr	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4E8	sndAiSlot	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4E9	gap_08_8034B4E9_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034B4EC	userCallback	.sbss	0x4	void (*)(void)	ptr	src-decl	extern in 1 file(s): include/musyx/hardware.h
+0x8034B4F0	gCnkVtxTypeA	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/ninja/cnk/njCnkDrawModelU3a.c
+0x8034B4F8	gCnkVtxTypeB	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/ninja/cnk/njCnkDrawModelU3b.c
+0x8034B500	njCnkDrawPass	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B504	njCnkVtxTypeU4a	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/cnk/njCnkDrawModelU4a.c
+0x8034B508	gfxLineMatColor	.sbss	0x8	GXColor	{r:u8,g:u8,b:u8,a:u8}	src-decl	extern in 1 file(s): src/ninja/prim/gfxLineListBegin.c
+0x8034B510	njCnkVtxTypeU4b	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/ninja/cnk/njCnkDrawModelU4b.c
+0x8034B518	njPrintSavedBlendOp	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/ninja/prim/njPrint.c
+0x8034B51A	njPrintSavedBlendDst	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/ninja/prim/njPrint.c
+0x8034B51C	njPrintSavedBlendSrc	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/ninja/prim/njPrint.c
+0x8034B51E	njPrintSavedBlendType	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/ninja/prim/njPrint.c
+0x8034B520	njPrintSavedTexFilter	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): src/ninja/prim/njPrint.c
+0x8034B524	njPrintGlyphSize	.sbss	0x4	f32	f32	src-decl	extern in 2 file(s): src/ninja/prim/njPrint.c
+0x8034B528	njPrintColorRgba	.sbss	0x8	u32	u32	src-decl	extern in 2 file(s): src/ninja/prim/njPrint.c
+0x8034B530	gfxRectColorMode	.sbss	0x4	s32	s32	src-decl	extern in 3 file(s): src/ninja/prim/gfxDrawRect2D.c
+0x8034B534	gfxRectColor2	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/ninja/prim/gfxDrawRect2D.c
+0x8034B538	gfxRectColor	.sbss	0x4	u32	u32	src-decl	extern in 3 file(s): src/ninja/prim/gfxDrawRect2D.c
+0x8034B53C	gfxRectAlphaTest	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/ninja/prim.h
+0x8034B540	njNodeHook	.sbss	0x4	void (*)(void *)	ptr	src-decl	extern in 1 file(s): include/ninja/scene.h
+0x8034B544	gSceneStream	.sbss	0x4	SceneStream *	ptr	src-decl	extern in 1 file(s): include/ninja/scene.h
+0x8034B548	njAngleDelta32Mode	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): include/ninja/scene.h
+0x8034B550	gNjBlendWeight	.sbss	0x8	f32	f32	src-decl	extern in 1 file(s): include/ninja/scene.h
+0x8034B558	gNjHideChannel	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/scene.h
+0x8034B55C	gNjHideBits	.sbss	0x2	u16	u16	src-decl	extern in 1 file(s): include/ninja/scene.h
+0x8034B55E	gap_08_8034B55E_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034B560	gNjDLSlotTable	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): include/ninja/motion.h
+0x8034B564	gNjDLParamCache	.sbss	0x4	u32 *	ptr	src-decl	extern in 1 file(s): include/ninja/motion.h
+0x8034B568	gNjDLCursor	.sbss	0x8	SceneDlCtx *	ptr	src-decl	extern in 1 file(s): include/ninja/scene.h
+0x8034B570	gNjMotionDesc	.sbss	0x8	const NJS_MOTION *	ptr	src-decl	extern in 1 file(s): include/ninja/scene.h
+0x8034B578	gGfxMatColor	.sbss	0x8	GXColor	{r:u8,g:u8,b:u8,a:u8}	src-decl	extern in 1 file(s): src/ninja/prim/gfxPointSpriteBegin.c
+0x8034B580	njCnkFlatShade	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B584	njClipZEnable	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): src/ninja/cnk/njClipZ.c
+0x8034B588	gXformDepth	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/gfx.h
+0x8034B58C	gXformStackMax	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/gfx.h
+0x8034B590	gXformStack	.sbss	0x4	MtxPtr	ptr	src-decl	extern in 1 file(s): include/ninja/gfx.h
+0x8034B594	gXformCur	.sbss	0x4	MtxPtr	ptr	src-decl	extern in 1 file(s): include/ninja/gfx.h
+0x8034B598	gfxDepthBits	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/gfx/gfxInit.c
+0x8034B59C	gfxInitUnused0	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/gfx/gfxInit.c
+0x8034B5A0	resMemSizeInit	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): src/ninja/gfx/gfxInit.c
+0x8034B5A4	resMgrObjLive	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/texture.h
+0x8034B5A8	resMgrObjNum	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/texture.h
+0x8034B5AC	resMgrObj	.sbss	0x4	ResMgrObj *	ptr	src-decl	extern in 1 file(s): include/ninja/texture.h
+0x8034B5B0	resMgrEntNum	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/texture.h
+0x8034B5B4	resMgrEnt	.sbss	0x4	ResMgrEnt *	ptr	src-decl	extern in 1 file(s): include/ninja/texture.h
+0x8034B5B8	njCnkNfWeightScale	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/ninja/cnk_draw.h
+0x8034B5BC	njCnkForceAlpha	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): src/ninja/cnk/njCnkDrawModelU15f.c
+0x8034B5C0	gBlendOverride	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): src/ninja/cnk/njCnkSetMaterial.c
+0x8034B5C4	njConstantAttrOr	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B5C8	njConstantAttrAnd	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B5CC	njControl3DFlag	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B5D0	njStatVtxTotal	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B5D4	gCnkVtxTotal	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B5D8	njCnkVtxCountFrame	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B5DC	gCnkVtxBuf	.sbss	0x4	u8 *	ptr	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B5E0	gGfxClearColor	.sbss	0x4	GXColor	{r:u8,g:u8,b:u8,a:u8}	src-decl	extern in 2 file(s): src/ninja/fbfx/fbfx.c
+0x8034B5E4	gfxFrameStartTick	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/ninja/gfx/gfxFrame.c
+0x8034B5E8	gfxFrameWorkEndTick	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): src/ninja/gfx/gfxFrame.c
+0x8034B5EC	gfxEfbHeight	.sbss	0x4	s32	s32	src-decl	extern in 3 file(s): src/game/gfx/gfx_text.c
+0x8034B5F0	gfxFbWidth	.sbss	0x4	s32	s32	src-decl	extern in 3 file(s): src/game/gfx/gfx_text.c
+0x8034B5F4	gfxInitRetraceCount	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/gfx/gfxInit.c
+0x8034B5F8	gfxInitUnused1	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/gfx/gfxInit.c
+0x8034B5FC	gfxInitUnused2	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/gfx/gfxInit.c
+0x8034B600	gfxInitUnused3	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/gfx/gfxInit.c
+0x8034B604	njCnkCacheDepth	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/cnk_walk.h
+0x8034B608	gfxFarZ	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B60C	gfxNearZ	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B610	gfx2DDepthScale	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B614	gfx2DDepthBias	.sbss	0x4	f32	f32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B618	gfxReady	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/gfx/gfxInit.c
+0x8034B61C	gfxTlutNameC4	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B620	gfxTlutNameEnd	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/gfx/gfxInit.c
+0x8034B624	resHeap	.sbss	0x4	OSHeapHandle	s32	src-decl	extern in 3 file(s): src/ninja/gfx/gfxInit.c
+0x8034B628	resHeapSize	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/ninja/gfx/gfxInit.c
+0x8034B630	gfxAlphaOnZLoc	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/ninja/tev.h
+0x8034B634	gfxAlphaOnRef0	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/ninja/tev.h
+0x8034B635	gap_08_8034B635_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034B638	gfxAlphaOnOp	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/ninja/tev.h
+0x8034B63C	gfxAlphaOnRef1	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/ninja/tev.h
+0x8034B63D	gfxAlphaOffRef0	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/ninja/tev.h
+0x8034B63E	gap_08_8034B63E_sbss	.sbss	0x2		[2]u8	asm-directive	
+0x8034B640	gfxAlphaOffOp	.sbss	0x4	u32	u32	src-decl	extern in 1 file(s): include/ninja/tev.h
+0x8034B644	gfxAlphaOffRef1	.sbss	0x1	u8	u8	src-decl	extern in 1 file(s): include/ninja/tev.h
+0x8034B645	gap_08_8034B645_sbss	.sbss	0x3		[3]u8	asm-directive	
+0x8034B648	gfxMatAlphaTest	.sbss	0x4	s32	s32	src-decl	extern in 3 file(s): src/ninja/gfx/gfxFrame.c
+0x8034B64C	gfxProjMode	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B650	gXformDirty	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): include/ninja/gfx.h
+0x8034B654	gGfxMatClass	.sbss	0x4	s32	s32	src-decl	extern in 3 file(s): src/ninja/gfx/gfxFrame.c
+0x8034B658	njCnkDAdjustFunc	.sbss	0x4	void (*)(s32)	ptr	src-decl	extern in 1 file(s): include/ninja/state.h
+0x8034B65C	gfxPaletteMode	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/tev/gfxPaletteMode.c
+0x8034B660	gCnkVtxId	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/ninja/cnk/njCnkDrawModelU13.c
+0x8034B668	njCnkVtxTypeU15d	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/ninja/cnk/njCnkDrawModelU15d.c
+0x8034B670	njCnkVtxTypeU15e	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/ninja/cnk/njCnkDrawModelU15e.c
+0x8034B678	njCnkVtxTypeU15f	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): src/ninja/cnk/njCnkDrawModelU15f.c
+0x8034B680	gNjDlBuf	.sbss	0x4	u8 *	ptr	src-decl	extern in 1 file(s): include/ninja/dlist.h
+0x8034B684	gNjDlBufSize	.sbss	0x4	s32	s32	src-decl	extern in 2 file(s): src/ninja/dlist/njDlBegin.c
+0x8034B688	gNjDlEntry	.sbss	0x4	u8 *	ptr	src-decl	extern in 1 file(s): include/ninja/dlist.h
+0x8034B68C	gNjDlRec	.sbss	0x4	NjDlRec *	ptr	src-decl	extern in 3 file(s): src/ninja/dlist/njDlBegin.c
+0x8034B690	gNjDlHeader	.sbss	0x4	NjDlHeader *	ptr	src-decl	extern in 1 file(s): include/ninja/dlist.h
+0x8034B694	gNjDlDrawn	.sbss	0x4	s32	s32	src-decl	extern in 4 file(s): src/ninja/dlist/njDlBegin.c
+0x8034B698	gNjShapeBuf	.sbss	0x4	u8 *	ptr	src-decl	extern in 1 file(s): include/ninja/shape.h
+0x8034B69C	gNjShapeCur	.sbss	0x4	NjMotCursor *	ptr	src-decl	extern in 1 file(s): include/ninja/dlist.h
+0x8034B6A0	gNjShapeWeight	.sbss	0x8	f32	f32	src-decl	extern in 1 file(s): include/ninja/shape.h
+0x8034B6A8	njScanHasNfVtx	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/cnk/njObjScan.c
+0x8034B6AC	njScanStripFlag800	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/cnk/njObjScan.c
+0x8034B6B0	gSceneLightEnable	.sbss	0x8	s32	s32	src-decl	extern in 1 file(s): include/ninja/scene.h
+0x8034B6B8	fbfxVtxHead	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/fbfx/fbfx.c
+0x8034B6BC	fxCapTint	.sbss	0x4	GXColor	{r:u8,g:u8,b:u8,a:u8}	src-decl	extern in 1 file(s): src/ninja/fbfx/fbfx.c
+0x8034B6C0	fbfxTexFmt	.sbss	0x4	s32	s32	src-decl	extern in 1 file(s): src/ninja/fbfx/fbfx.c
+0x8034B6C4	fbfxCopyBuf	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/ninja/fbfx/fbfx.c
+0x8034B6C8	fbfxAccumBuf	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/ninja/fbfx/fbfx.c
+0x8034B6CC	fbfxVtxBase	.sbss	0x4	void *	ptr	src-decl	extern in 1 file(s): src/ninja/fbfx/fbfx.c
+0x8034B6D4	gap_08_8034B6D4_sbss	.sbss	0x4		[4]u8	asm-directive	
+0x8034B6D8	StopAtNextInt_80347998	.sbss	0x4		[4]u8	asm-directive	
+0x8034B6DC	LastLength	.sbss	0x4		[4]u8	asm-directive	
+0x8034B6E0	Callback_803479A0	.sbss	0x4		[4]u8	asm-directive	
+0x8034B6E4	ResetCoverCallback	.sbss	0x4		[4]u8	asm-directive	
+0x8034B6E8	LastResetEnd_803479A8	.sbss	0x8		[8]u8	asm-directive	
+0x8034B6F0	ResetOccurred_803479B0	.sbss	0x4		[4]u8	asm-directive	
+0x8034B6F4	WaitingCoverClose_803479B4	.sbss	0x4		[4]u8	asm-directive	
+0x8034B6F8	Breaking	.sbss	0x4		[4]u8	asm-directive	
+0x8034B6FC	WorkAroundType_803479BC	.sbss	0x4		[4]u8	asm-directive	
+0x8034B700	WorkAroundSeekLocation_803479C0	.sbss	0x4		[4]u8	asm-directive	
+0x8034B704	gap_08_8034B704_sbss	.sbss	0x4		[4]u8	asm-directive	
+0x8034B708	LastReadFinished	.sbss	0x4		[4]u8	asm-directive	
+0x8034B70C	lbl_8034B70C	.sbss	0x4		[4]u8	asm-directive	
+0x8034B710	LastReadIssued	.sbss	0x4		[4]u8	asm-directive	
+0x8034B714	lbl_8034B714	.sbss	0x4		[4]u8	asm-directive	
+0x8034B718	LastCommandWasRead	.sbss	0x4		[4]u8	asm-directive	
+0x8034B71C	NextCommandNumber_803479DC	.sbss	0x4		[4]u8	asm-directive	
+0x80351060	fldFogOffColor	.sbss2	0x8	GXColor	{r:u8,g:u8,b:u8,a:u8}	src-decl	extern in 1 file(s): src/game/field/weather/fld_fog_main.c
+0x80351060	fldFogOffColor	.sbss2	0x8	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x80351078	gpClearColor	.sbss2	0x8	GXColor	{r:u8,g:u8,b:u8,a:u8}	src-decl	extern in 1 file(s): src/game/sys/main.c
+0x80351080	njCnkStormAmbColor	.sbss2	0x4	s32	s32	src-decl	extern in 1 file(s): src/game/model/nj_storm.c
+0x80351084	sysResetSbss2End	.sbss2	0x4	u8[]	[]u8	src-decl	extern in 1 file(s): src/game/sys/main.c

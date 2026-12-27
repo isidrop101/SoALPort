@@ -1,0 +1,27 @@
+index 4cef80dc01819e6ad1bef2d31c363c31cbc23f1e
+--- a/src/game/io/arq_dir.c
++++ b/src/game/io/arq_dir.c
+@@ -26,5 +26,5 @@
+     /* 0x14 */ s32 aram;
+     /* 0x18 */ s32 len;
+-    /* 0x1C */ void* callback; /* the entries are 0x20 apart */
++    /* 0x1C */ NJPTR(void) callback; /* the entries are 0x20 apart */
+ } ArqEntry;
+ 
+@@ -47,10 +47,14 @@
+ };
+ 
++/* the GameCube keeps the ARAM directory across a soft reset at the fixed MEM1 address 0x80800000 (past the
++ * arena); on the PC that address is unmapped, so a static buffer takes its place. */
++static u8 arqDirStage[0x204];
++
+ void arqDirRestore(void) {
+-    memcpy(arqDir, (void*)0x80800000, 0x204);
++    memcpy(arqDir, arqDirStage, 0x204);
+ }
+ 
+ void arqDirStash(void) {
+-    memcpy((void*)0x80800000, arqDir, 0x204);
++    memcpy(arqDirStage, arqDir, 0x204);
+ }
+ 

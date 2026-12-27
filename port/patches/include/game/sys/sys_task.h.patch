@@ -1,0 +1,17 @@
+index 0d56c95d49f2375c80e6bf12f129d2ec7d839984
+--- a/include/game/sys/sys_task.h
++++ b/include/game/sys/sys_task.h
+@@ -42,5 +42,5 @@
+ 
+ /* 0x24 bytes */
+-typedef char TaskHdr_size_check[(sizeof(TaskHdr) == 0x24) ? 1 : -1];
++typedef char TaskHdr_size_check[(sizeof(void*) != 4 || sizeof(TaskHdr) == 0x24) ? 1 : -1];
+ 
+ /*
+@@ -61,5 +61,5 @@
+ #define TASK_PAYLOAD(n) ((void*)((TaskNode*)(n) + 1))
+ 
+-typedef char TaskNode_size_check[(sizeof(TaskNode) == 0x40) ? 1 : -1];
++typedef char TaskNode_size_check[(sizeof(void*) != 4 || sizeof(TaskNode) == 0x40) ? 1 : -1];
+ 
+ #endif /* GAME_SYS_SYS_TASK_H */

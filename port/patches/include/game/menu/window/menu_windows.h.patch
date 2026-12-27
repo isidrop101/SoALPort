@@ -1,0 +1,52 @@
+index 0a6c5adc41ba3ee8c8730f33bfcdd8630d22b9f1
+--- a/include/game/menu/window/menu_windows.h
++++ b/include/game/menu/window/menu_windows.h
+@@ -57,5 +57,5 @@
+     /* 0x03 */ u8 pad03;
+     /* 0x04 */ f32 unk04;
+-    /* 0x08 */ MenuIconDesc* item;
++    /* 0x08 */ NJPTR(MenuIconDesc) item;
+ } MenuIcon; /* 0xC */
+ 
+@@ -103,5 +103,5 @@
+     /* 0x05 */ s8 chara;           /* character id */
+     /* 0x06 */ u8 pad06[2];
+-    /* 0x08 */ char* name;  /* the character record, read as its name */
++    /* 0x08 */ NJPTR(char) name;  /* the character record, read as its name */
+     /* 0x0C */ s8 level;
+     /* 0x0D */ u8 pad0D[3];
+@@ -126,7 +126,7 @@
+ 
+ typedef struct MenuInfoRec {
+-    /* 0x00 */ const char* label0;
++    /* 0x00 */ NJPTR(const char) label0;
+     /* 0x04 */ s32 value0;
+-    /* 0x08 */ const char* label1;
++    /* 0x08 */ NJPTR(const char) label1;
+     /* 0x0C */ s32 value1;
+     /* 0x10 */ s32 crew;
+@@ -149,5 +149,5 @@
+     /* 0x07 */ s8 equip;    /* element / holder character */
+     /* 0x08 */ s32 itemId;   /* item id */
+-    /* 0x0C */ char* name; /* name (NULL = empty row); menuListRowsFill sets it */
++    /* 0x0C */ NJPTR(char) name; /* name (NULL = empty row); menuListRowsFill sets it */
+ } MenuItemRow; /* 0x10 */
+ 
+@@ -214,7 +214,7 @@
+     /* 0x44 */ s32 armor;     /* armor */
+     /* 0x48 */ s32 accessory;     /* accessory */
+-    /* 0x4C */ const char* weaponName;
+-    /* 0x50 */ const char* armorName;
+-    /* 0x54 */ const char* accessoryName;
++    /* 0x4C */ NJPTR(const char) weaponName;
++    /* 0x50 */ NJPTR(const char) armorName;
++    /* 0x54 */ NJPTR(const char) accessoryName;
+     /* 0x58 */ s32 exp;
+     /* 0x5C */ s32 expToNext;
+@@ -226,5 +226,5 @@
+     /* 0x74 */ s32 vigor;
+     /* 0x78 */ s32 agile;
+-    /* 0x7C */ const char* title;
++    /* 0x7C */ NJPTR(const char) title;
+     /* 0x80 */ s32 magicLevel[6];
+     /* 0x98 */ s32 magicToNext[6];

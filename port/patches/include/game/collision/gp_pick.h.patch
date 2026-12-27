@@ -1,0 +1,50 @@
+index 2346d65be6e3767a4bd389d5fa08a2f9bbcc148d
+--- a/include/game/collision/gp_pick.h
++++ b/include/game/collision/gp_pick.h
+@@ -24,5 +24,5 @@
+     /* 0x00 */ Vec center;
+     /* 0x0C */ f32 r2;      /* bounding radius SQUARED, tested in XZ only */
+-    /* 0x10 */ f32* points; /* vertex pool; an index steps it by 4 bytes */
++    /* 0x10 */ NJPTR(f32) points; /* vertex pool; an index steps it by 4 bytes */
+     /* 0x14 */ s32 nbStrip;
+     /* 0x18 */ Mtx mtx;     /* the world matrix (njObjectGetMatrices) */
+@@ -34,5 +34,5 @@
+  * replaced by the model pointer. */
+ typedef struct GpNode {
+-    /* 0x00 */ GpModel* model;
++    /* 0x00 */ NJPTR(GpModel) model;
+     /* 0x04 */ u16 unk04;
+     /* 0x06 */ s16 id;
+@@ -40,6 +40,6 @@
+     /* 0x14 */ s32 ang[3];
+     /* 0x20 */ Vec scl;
+-    /* 0x2C */ struct GpNode* child;
+-    /* 0x30 */ struct GpNode* sibling;
++    /* 0x2C */ NJPTR(struct GpNode) child;
++    /* 0x30 */ NJPTR(struct GpNode) sibling;
+ } GpNode;
+ 
+@@ -48,6 +48,6 @@
+ typedef struct GpMesh {
+     /* 0x00 */ Vec pos;
+-    /* 0x0C */ f32* points;
+-    /* 0x10 */ GpStripVtx* strips;
++    /* 0x0C */ NJPTR(f32) points;
++    /* 0x10 */ NJPTR(GpStripVtx) strips;
+     /* 0x14 */ u32 unk14;
+ } GpMesh;
+@@ -62,11 +62,11 @@
+ typedef struct GpCell {
+     /* 0x0 */ s32 count;
+-    /* 0x4 */ GpTriRef* list;
++    /* 0x4 */ NJPTR(GpTriRef) list;
+ } GpCell;
+ 
+ /* The flat XZ grid the field uses to index its ground triangles. */
+ typedef struct GpGrid {
+-    /* 0x00 */ GpMesh* meshes;
+-    /* 0x04 */ GpCell* cells;
++    /* 0x00 */ NJPTR(GpMesh) meshes;
++    /* 0x04 */ NJPTR(GpCell) cells;
+     /* 0x08 */ f32 ox;
+     /* 0x0C */ f32 oz;

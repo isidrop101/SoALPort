@@ -1,0 +1,11 @@
+index 4da8957f492a0d9565c4820ffa4096e15e13a8db
+--- a/src/game/field/actor/fld_act_screen_anim.c
++++ b/src/game/field/actor/fld_act_screen_anim.c
+@@ -408,7 +408,4 @@
+     s32 ok;
+     FldEnt* e;
+-    s32 fldScrTexStep(FldEnt*);
+-    s32 fldScrAlphaStep(FldEnt*);
+-    s32 fldScrColorStep(FldEnt*);
+ 
+     e = task->work;

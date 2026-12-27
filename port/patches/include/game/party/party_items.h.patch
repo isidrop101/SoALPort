@@ -1,0 +1,12 @@
+index 2da2cb8946b5fef4fa2a90145da404823b987d7d
+--- a/include/game/party/party_items.h
++++ b/include/game/party/party_items.h
+@@ -84,6 +84,6 @@
+     /* 0x08 */ s16 effect; /* what it does (`effectOp` of the item or spell) */
+     /* 0x0A */ s16 level;  /* the sort key: the level of a super move, `sortKey` of a spell */
+-    /* 0x0C */ const char* name; /* NULL = empty row */
+-    /* 0x10 */ const char* desc; /* text for the help window */
++    /* 0x0C */ NJPTR(const char) name; /* NULL = empty row */
++    /* 0x10 */ NJPTR(const char) desc; /* text for the help window */
+ } MenuListCand; /* 0x14 */
+ 

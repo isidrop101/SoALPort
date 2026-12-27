@@ -1,0 +1,86 @@
+index fa30fab05962feaf17b6677cdd2f35dd62fff794
+--- a/src/game/battle/model/btl_res.c
++++ b/src/game/battle/model/btl_res.c
+@@ -31,12 +31,12 @@
+ typedef struct BtlMldModels {
+     /* 0x0 */ u32 n;
+-    /* 0x4 */ FldSub* e[1];
++    /* 0x4 */ NJPTR(FldSub) e[1];
+ } BtlMldModels;
+ 
+ typedef struct BtlMldRec {
+     /* 0x00 */ u8 pad00[0x14];
+-    /* 0x14 */ BtlMldModels* subs;
++    /* 0x14 */ NJPTR(BtlMldModels) subs;
+     /* 0x18 */ u8 pad18[0x8];
+-    /* 0x20 */ ResList* texList;
++    /* 0x20 */ NJPTR(ResList) texList;
+     /* 0x24 */ u8 pad24[0x44];
+ } BtlMldRec; /* 0x68 */
+@@ -44,5 +44,5 @@
+ typedef struct BtlMldFile {
+     /* 0x00 */ u32 count;
+-    /* 0x04 */ BtlMldRec* recs;
++    /* 0x04 */ NJPTR(BtlMldRec) recs;
+ } BtlMldFile;
+ 
+@@ -83,5 +83,5 @@
+     case 2:
+         if (fioReadPoll(work->file) == 1) {
+-            work->pack = fioReadTake(work->file);
++            work->pack = BTL_LOAD_MLK(fioReadTake(work->file));
+             if (btlResPackKeysUnique(work->pack)) {
+                 task->hdr.state = 3;
+@@ -175,5 +175,5 @@
+ 
+                 if (entry != -1) {
+-                    work->queue[work->index].data = arqFetch(entry);
++                    work->queue[work->index].data = BTL_LOAD_MLK(arqFetch(entry));
+                 }
+                 if (work->queue[work->index].data == NULL) {
+@@ -190,5 +190,5 @@
+         if (work->file ? fioReadPoll(work->file) : 1) {
+             if (work->queue[work->index - 1].data == NULL) {
+-                work->queue[work->index - 1].data = fioReadTake(work->file);
++                work->queue[work->index - 1].data = BTL_LOAD_MLK(fioReadTake(work->file));
+             }
+             if (btlResPackKeysUnique(work->queue[work->index - 1].data)) {
+@@ -315,5 +315,5 @@
+     if (noJouchu == 0) {
+         btlLoadQueueAdd("JOUCHU.MLK");
+-        btlLoadQ->data = arqFetch(7);
++        btlLoadQ->data = BTL_LOAD_MLK(arqFetch(7));
+     }
+     btlPreloadEnemyMlk();
+@@ -431,8 +431,8 @@
+         model = recs[i].subs->e[0];
+         if (model != NULL) {
+-            if (strncmp(model->model, "NJCM", 4) == 0) {
++            if (NJ_MAGIC_NCMP(model->model, "NJCM") == 0) {
+                 model->model = (char*)model->model + 8;
+                 btlNodeMaskFlags(model->model, 0x80000000, 0);
+-            } else if (strncmp(model->model, "NJBM", 4) == 0) {
++            } else if (NJ_MAGIC_NCMP(model->model, "NJBM") == 0) {
+                 model->model = (char*)model->model + 8;
+             }
+@@ -1008,5 +1008,5 @@
+     case 2:
+         if (fioReadPoll(work->file) == 1) {
+-            work->queue[work->index - 1].data = fioReadTake(work->file);
++            work->queue[work->index - 1].data = BTL_LOAD_RECS(fioReadTake(work->file), 1);
+             if (work->index - 1 < 12) {
+                 btlState.recs[work->index] = btlRecListUnpack(work->queue[work->index - 1].data);
+@@ -1042,5 +1042,5 @@
+             }
+             entry = arqNameToIndex(work->name);
+-            if (entry != 0xFFFFFFFF && (data = arqFetch(entry)) != NULL) {
++            if (entry != 0xFFFFFFFF && (data = BTL_LOAD_PACK(arqFetch(entry))) != NULL) {
+                 work->queue[work->index].data = data;
+                 work->index++;
+@@ -1077,5 +1077,5 @@
+     case 2:
+         if (fioReadPoll(work->file) == 1) {
+-            work->queue[work->index - 1].data = fioReadTake(work->file);
++            work->queue[work->index - 1].data = BTL_LOAD_PACK(fioReadTake(work->file));
+             task->hdr.state = 1;
+         }

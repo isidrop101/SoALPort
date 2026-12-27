@@ -1,0 +1,17 @@
+index 42453a4d9bde15b43988f6311922433f6ad620e7
+--- a/src/game/shipbattle/effect/sb_fx_wipe.c
++++ b/src/game/shipbattle/effect/sb_fx_wipe.c
+@@ -259,5 +259,5 @@
+                     renderStatePush(&delayBox);
+                 }
+-                resMgrBind(99998);
++                CAPTURE_BIND(99998);
+                 gfxDrawTexture2D((const GfxVtx2DTex*)wipe->v, 4, 1);
+                 if (wipe->flags & 0x100) {
+@@ -286,5 +286,5 @@
+                     renderStatePush(&box);
+                 }
+-                resMgrBind(99998);
++                CAPTURE_BIND(99998);
+                 gfxDrawTexture2D((const GfxVtx2DTex*)wipe->v, 4, 1);
+                 if (wipe->flags & 0x100) {

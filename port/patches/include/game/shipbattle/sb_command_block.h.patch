@@ -1,0 +1,17 @@
+index f45a1d50ff3bc09584e02241333a16a5a5a9b4cf
+--- a/include/game/shipbattle/sb_command_block.h
++++ b/include/game/shipbattle/sb_command_block.h
+@@ -28,5 +28,5 @@
+     /* 0x08 */ s32 element;
+     /* 0x0C */ u8 pad0C[0x4];
+-    /* 0x10 */ void* host; /* the other ship's FldTask */
++    /* 0x10 */ NJPTR(void) host; /* the other ship's FldTask */
+     /* 0x14 */ SbGunReqEnt ent[4];
+     /* 0x84 */ u32 ready; /* the ship may appear */
+@@ -147,5 +147,5 @@
+ 
+ /* the console's size */
+-typedef char SbCmdBlk_size_check[(sizeof(SbCmdBlk) == 0xA00) ? 1 : -1];
++typedef char SbCmdBlk_size_check[(sizeof(void*) != 4 || sizeof(SbCmdBlk) == 0xA00) ? 1 : -1];
+ 
+ #endif

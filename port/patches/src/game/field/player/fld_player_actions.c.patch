@@ -1,0 +1,21 @@
+index 9124b52b1b28e90756fa08ae8308144a2d05e8c1
+--- a/src/game/field/player/fld_player_actions.c
++++ b/src/game/field/player/fld_player_actions.c
+@@ -873,8 +873,8 @@
+         scptSendRet(0xFFFF);
+         if ((ent->rideTop = fldObjTaskById(fldPlTouchProbe->placeId)) == NULL) {
+-            sysWarnf(str + 0x30);
++            sysWarnf(LBL_OFF(str, 0x30));
+         }
+         if ((ent->rideBall = fldObjTaskById(fldArgAt(((FldTask*)ent->rideTop)->work, 8))) == NULL) {
+-            sysWarnf(str + 0xC);
++            sysWarnf(LBL_OFF(str, 0xC));
+         }
+         mdlObjMotionChange(0x25, ent);
+@@ -951,5 +951,5 @@
+         base->gndHit->nodeId = GND_ANY;
+         if (fldVolBlocks((Vec*)&base->lastX, base->gndHit) != 1) {
+-            sysWarnf(str + 0x54);
++            sysWarnf(LBL_OFF(str, 0x54));
+         }
+         base->x = base->lastX;

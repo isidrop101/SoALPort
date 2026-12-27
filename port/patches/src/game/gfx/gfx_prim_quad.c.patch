@@ -1,0 +1,10 @@
+index bceea20d4dbd43a5832ae5a946a40a2f73899209
+--- a/src/game/gfx/gfx_prim_quad.c
++++ b/src/game/gfx/gfx_prim_quad.c
+@@ -22,5 +22,5 @@
+ 
+     mdlChunkLastData = data;
+-    njChunkAdvancePastHeader((void**)&chunk);
++    njChunkAdvancePastHeader((NJPTR(void)*)&chunk);
+     if ((mode & 0x7F) >= 5 && mdlLightLevelRender != -1) {
+         mode -= 5;

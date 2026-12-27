@@ -1,0 +1,26 @@
+index 97ceb611a653e495216ca5eb9c856e8b5fdd4134
+--- a/src/game/save/save_data.c
++++ b/src/game/save/save_data.c
+@@ -51,4 +51,5 @@
+     h->unk1C = 0;
+     memcpy(&d->date, &memdrvStamp, 0xA);
++    SAVE_BLOB_TO_BE(d);
+ 
+     if (d == NULL) {
+@@ -68,8 +69,10 @@
+     h->buf = memAlloc(0x6000);
+     if (h->buf == NULL) {
++        SAVE_BLOB_FROM_BE(d);
+         return NULL;
+     }
+     memset(h->buf, 0, 0x6000);
+     memcpy((u8*)h->buf + 0x1440, d, 0x3200);
++    SAVE_BLOB_FROM_BE(d);
+     return h;
+ }
+@@ -79,4 +82,5 @@
+     s8 ship;
+ 
++    SAVE_BLOB_FROM_BE(d);
+     playTimeSet(d->playTime);
+     sysMemCopy(&gCharaWork, &d->party, sizeof(PartyWork));

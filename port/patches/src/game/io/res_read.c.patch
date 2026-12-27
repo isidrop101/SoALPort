@@ -1,0 +1,28 @@
+index 74101940f08c3dcf12826de463feccd291669936
+--- a/src/game/io/res_read.c
++++ b/src/game/io/res_read.c
+@@ -255,5 +255,5 @@
+     picture = resReadHeader(&info, (u32*)&fileId, RES_ENT(list, i).data);
+     if (picture == 0) {
+-        picture = resReadHeader(&info, (u32*)&fileId, *(void**)RES_ENT(list, i).data);
++        picture = resReadHeader(&info, (u32*)&fileId, *((NJPTR(void)*)RES_ENT(list, i).data));
+         if (picture == 0) {
+             hdr = (ResHdr*)RES_ENT(list, i).data;
+@@ -263,8 +263,8 @@
+             picture = (u8*)hdr->magic; /* the pointer to the picture */
+         } else {
+-            magic = **(u32**)RES_ENT(list, i).data;
++            magic = BE32(**((NJPTR(u32)*)RES_ENT(list, i).data));
+         }
+     } else {
+-        magic = *(u32*)RES_ENT(list, i).data;
++        magic = BE32(*(u32*)RES_ENT(list, i).data);
+     }
+     if (magic == 0x47434958) {
+@@ -331,5 +331,5 @@
+         return -1;
+     }
+-    if (*(u32*)buf == 0x47434958) {
++    if (BE32(*(u32*)buf) == 0x47434958) {
+         if (overrideId != -1) {
+             fileId = overrideId;

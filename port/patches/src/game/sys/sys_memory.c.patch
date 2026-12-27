@@ -1,0 +1,9 @@
+index 6f3e4a4ccf8e82467a2ee7cbf3d855fc48b13017
+--- a/src/game/sys/sys_memory.c
++++ b/src/game/sys/sys_memory.c
+@@ -182,4 +182,5 @@
+     if (pool == -1) {
+         sysWarnf("memory reallocate error -1");
++        MEM_REALLOC_FOREIGN(p, size);
+     }
+     return memRealloc(&memPools[pool], p, size, 1);

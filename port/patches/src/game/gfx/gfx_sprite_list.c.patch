@@ -1,0 +1,41 @@
+index c4bdbabed4c223cccdb330855cfeb0e302f7a3be
+--- a/src/game/gfx/gfx_sprite_list.c
++++ b/src/game/gfx/gfx_sprite_list.c
+@@ -317,5 +317,9 @@
+     register f32 tmp;
+     // clang-format off
++#ifdef __MWERKS__
+     asm { psq_l tmp, 0(in), 1, 2 }
++#else
++    tmp = (f32)*(const u8*)in; /* GQR2: u8 */
++#endif
+     // clang-format on
+     *out = tmp;
+@@ -631,11 +635,27 @@
+     argb[3] = color;
+ 
++#ifdef __MWERKS__
+     asm { psq_l x, 0(argbPtr), 1, 2 }
++#else
++    x = (f32)*(const u8*)argbPtr; /* GQR2: u8 */
++#endif
+     out[0] = x;
++#ifdef __MWERKS__
+     asm { psq_l x, 1(argbPtr), 1, 2 }
++#else
++    x = (f32)*(const u8*)((u8*)argbPtr + 0x1); /* GQR2: u8 */
++#endif
+     out[1] = x;
++#ifdef __MWERKS__
+     asm { psq_l x, 2(argbPtr), 1, 2 }
++#else
++    x = (f32)*(const u8*)((u8*)argbPtr + 0x2); /* GQR2: u8 */
++#endif
+     out[2] = x;
++#ifdef __MWERKS__
+     asm { psq_l x, 3(argbPtr), 1, 2 }
++#else
++    x = (f32)*(const u8*)((u8*)argbPtr + 0x3); /* GQR2: u8 */
++#endif
+     out[3] = x;
+ 

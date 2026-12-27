@@ -1,0 +1,42 @@
+index 64c981013a967f7ffad87a8ca2c322e499a64ce9
+--- a/include/game/battle/btl_camera.h
++++ b/include/game/battle/btl_camera.h
+@@ -81,5 +81,5 @@
+     /* 0x070 */ s16 frame;
+     /* 0x072 */ u8 pad072[0x2];
+-    /* 0x074 */ struct BtlActor* owner;
++    /* 0x074 */ NJPTR(struct BtlActor) owner;
+     /* 0x078 */ u8 pad078[0x4];
+     /* 0x07C */ s8 ids[8];     /* the units to keep in view, -1 = end */
+@@ -108,5 +108,5 @@
+     /* 0x175 */ s8 idB;
+     /* 0x176 */ u8 pad176[0x2];
+-    /* 0x178 */ BtlCamShotDef* def;
++    /* 0x178 */ NJPTR(BtlCamShotDef) def;
+ } BtlCamShot; /* 0x17C */
+ 
+@@ -114,6 +114,6 @@
+ typedef struct BtlCamLive {
+     /* 0x000 */ u8 pad000[0x40]; /* the view matrix */
+-    /* 0x040 */ BtlCam* primary; /* the view of an effect */
+-    /* 0x044 */ BtlCam* secondary; /* the director's */
++    /* 0x040 */ NJPTR(BtlCam) primary; /* the view of an effect */
++    /* 0x044 */ NJPTR(BtlCam) secondary; /* the director's */
+     /* 0x048 */ u32 flags;
+     /* 0x04C */ Vec3f eye;
+@@ -136,5 +136,5 @@
+ 
+ typedef struct BtlKeyList {
+-    /* 0x0 */ BtlKey* keys; /* loaded motion data (NJS_MOTION/MDATA) */
++    /* 0x0 */ NJPTR(BtlKey) keys; /* loaded motion data (NJS_MOTION/MDATA) */
+     /* 0x4 */ u32 pad4;
+     /* 0x8 */ u32 count;
+@@ -143,6 +143,6 @@
+ /* A player of a keyframed vector track (btlKeyAnimStep), sampled at `time`. */
+ typedef struct BtlKeyAnim {
+-    /* 0x00 */ NJS_MOTION* trk;
+-    /* 0x04 */ NJS_MOTION* trk2; /* btlKeyAnimStep2 only */
++    /* 0x00 */ NJPTR(NJS_MOTION) trk;
++    /* 0x04 */ NJPTR(NJS_MOTION) trk2; /* btlKeyAnimStep2 only */
+     /* 0x08 */ u32 frames;
+     /* 0x0C */ u32 idx;

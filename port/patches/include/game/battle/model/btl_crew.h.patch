@@ -1,0 +1,12 @@
+index b9b301680b4a1302e93c1ab37ab588b18066e0f4
+--- a/include/game/battle/model/btl_crew.h
++++ b/include/game/battle/model/btl_crew.h
+@@ -21,6 +21,6 @@
+     /* 0x28 */ s32 voice;
+     /* 0x2C */ s32 voice2;
+-    /* 0x30 */ BtlActor* ship;
+-    /* 0x34 */ CrewWazaParam* limit;
++    /* 0x30 */ NJPTR(BtlActor) ship;
++    /* 0x34 */ NJPTR(CrewWazaParam) limit;
+ } CrewWazaWork;
+ 

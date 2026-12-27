@@ -1,0 +1,125 @@
+index 0adb293e6fe789a40dca11417411eecd90e38294
+--- a/include/game/battle/effect/btl_effect_cmd_screen.h
++++ b/include/game/battle/effect/btl_effect_cmd_screen.h
+@@ -29,5 +29,5 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ Vec3f saved;
+     /* 0x14 */ Vec3f delta;
+@@ -38,5 +38,5 @@
+     /* 0x44 */ u16 steps;
+     /* 0x46 */ u8 pad46[0x2];
+-    /* 0x48 */ CharaPressParam* cmd;
++    /* 0x48 */ NJPTR(CharaPressParam) cmd;
+ } CharaPressWork;
+ 
+@@ -53,9 +53,9 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
+-    /* 0x08 */ void* attach; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x04 */ NJPTR(BtlActor) actor;
++    /* 0x08 */ NJPTR(void) attach; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x0C */ Vec3f pos;
+     /* 0x18 */ Vec3i rot;
+-    /* 0x24 */ ModelBindParam* cmd;
++    /* 0x24 */ NJPTR(ModelBindParam) cmd;
+     /* 0x28 */ s32 saved;
+ } ModelBindWork;
+@@ -74,6 +74,6 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 timer;
+-    /* 0x04 */ BtlActor* actor;
+-    /* 0x08 */ IconControllParam* param;
++    /* 0x04 */ NJPTR(BtlActor) actor;
++    /* 0x08 */ NJPTR(IconControllParam) param;
+ } IconControllWork;
+ 
+@@ -128,5 +128,5 @@
+     /* 0x20 */ s16 tick;
+     /* 0x22 */ u8 pad22[0x2];
+-    /* 0x24 */ BtlActor* unit;
++    /* 0x24 */ NJPTR(BtlActor) unit;
+     /* 0x28 */ u8 pad28[0x4];
+     /* 0x2C */ u8 alpha;
+@@ -139,5 +139,5 @@
+     /* 0x3C */ s16 tex;
+     /* 0x3E */ u8 pad3E[0x2];
+-    /* 0x40 */ UpSmokeSpParam* param;
++    /* 0x40 */ NJPTR(UpSmokeSpParam) param;
+ } UpSmokeSpWork;
+ 
+@@ -160,9 +160,9 @@
+     /* 0x50 */ s16 frame;
+     /* 0x52 */ u8 pad52[0x2];
+-    /* 0x54 */ BtlActor* actor;
++    /* 0x54 */ NJPTR(BtlActor) actor;
+     /* 0x58 */ f32 fade;
+     /* 0x5C */ u8 pad5C[0x4];
+     /* 0x60 */ BtlScreenCapture capture;
+-    /* 0x8C */ ScreenShotParam* param;
++    /* 0x8C */ NJPTR(ScreenShotParam) param;
+ } ScreenShotWork;
+ 
+@@ -183,6 +183,6 @@
+     /* 0x00 */ u16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
+-    /* 0x08 */ void* mat;
++    /* 0x04 */ NJPTR(BtlActor) actor;
++    /* 0x08 */ NJPTR(void) mat;
+     /* 0x0C */ s8 hit[14];
+     /* 0x1A */ s16 code;
+@@ -191,5 +191,5 @@
+     /* 0x20 */ Vec3f edge[2];
+     /* 0x38 */ Vec3f dir;
+-    /* 0x44 */ ConeColisionParam* param;
++    /* 0x44 */ NJPTR(ConeColisionParam) param;
+ } ConeColisionWork;
+ 
+@@ -223,6 +223,6 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
+-    /* 0x08 */ void* attach; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x04 */ NJPTR(BtlActor) actor;
++    /* 0x08 */ NJPTR(void) attach; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x0C */ u8 alpha;
+     /* 0x0D */ u8 outStep;
+@@ -231,8 +231,8 @@
+     /* 0x1C */ s16 texFrame;
+     /* 0x1E */ u8 pad1E[0x2];
+-    /* 0x20 */ Vec3f* pts;
+-    /* 0x24 */ f32* phase;
++    /* 0x20 */ NJPTR(Vec3f) pts;
++    /* 0x24 */ NJPTR(f32) phase;
+     /* 0x28 */ f32 size;
+-    /* 0x2C */ ParticleSprParam* param;
++    /* 0x2C */ NJPTR(ParticleSprParam) param;
+ } ParticleSprWork;
+ 
+@@ -255,6 +255,6 @@
+     /* 0x02 */ u8 pad02[0x2];
+     /* 0x04 */ s32 handle;
+-    /* 0x08 */ BtlActor* obj;
+-    /* 0x0C */ SeRequestParam* param;
++    /* 0x08 */ NJPTR(BtlActor) obj;
++    /* 0x0C */ NJPTR(SeRequestParam) param;
+ } SeRequestWork;
+ 
+@@ -275,5 +275,5 @@
+     /* 0x00 */ u16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* obj;
++    /* 0x04 */ NJPTR(BtlActor) obj;
+     /* 0x08 */ f32 inStep;
+     /* 0x0C */ f32 outStep;
+@@ -281,5 +281,5 @@
+     /* 0x1D */ s8 count;
+     /* 0x1E */ u8 pad1E[0x2];
+-    /* 0x20 */ RangeFadeParam* param;
++    /* 0x20 */ NJPTR(RangeFadeParam) param;
+ } RangeFadeWork;
+ 

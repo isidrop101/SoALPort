@@ -1,0 +1,12 @@
+index f9ffc1bdd7b2ee18ac6ef1f10c490f4d77368cbb
+--- a/include/game/battle/effect/btl_effect_cmd_tex_change.h
++++ b/include/game/battle/effect/btl_effect_cmd_tex_change.h
+@@ -12,6 +12,6 @@
+ 
+ typedef struct TexChangeWork {
+-    /* 0x00 */ BtlActor* obj;
+-    /* 0x04 */ TexChangeParam* param;
++    /* 0x00 */ NJPTR(BtlActor) obj;
++    /* 0x04 */ NJPTR(TexChangeParam) param;
+ } TexChangeWork;
+ 

@@ -1,0 +1,24 @@
+index a259767f2957925d36035ef8dc8e7bf5659ebe30
+--- a/src/game/battle/effect/btl_cupil.c
++++ b/src/game/battle/effect/btl_cupil.c
+@@ -2679,6 +2679,6 @@
+ 
+         task->hdr.state = 1;
+-        njObjectClone(work->inst.res->nodeState, (void*)&chr->object);
+-        njObjectClone(work->inst.res->nodeState, (void*)&chr->object2);
++        NJOBJCLONE(work->inst.res->nodeState, chr->object);
++        NJOBJCLONE(work->inst.res->nodeState, chr->object2);
+         chr->height = btlActorHeight(chr->unit, &pos);
+         chr->action = 1;
+@@ -2885,7 +2885,11 @@
+         rec = memAlloc(2 * sizeof(BtlRec));
+         memcpy(rec, src, sizeof(BtlRec));
++        BE_FIX32(rec->size);
++        BE_FIX16(rec->id);
++        BE_FIX16(rec->kind);
+         src = (char*)src + 0x10;
+         ents = memAlloc((rec->size + 1) * sizeof(BtlActionEnt));
+         memcpy(ents, src, rec->size * sizeof(BtlActionEnt));
++        BTL_LOAD_STDENTS(ents, rec->size);
+         ents[rec->size].code = 0x26;
+         ents[rec->size].kind = 3;

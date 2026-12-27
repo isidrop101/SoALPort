@@ -1,0 +1,54 @@
+index b025172b468db93d562e686ba7f54c30990bb59a
+--- a/src/game/model/nj_vertex_copy.c
++++ b/src/game/model/nj_vertex_copy.c
+@@ -83,5 +83,5 @@
+     cur = entry;
+     while (1) {
+-        type = *(u16*)(cur + 2) & 0xFF;
++        type = NJVL16(cur + 2) & 0xFF;
+         data = cur + 4;
+         stride = njCnkVtxStride(type);
+@@ -115,10 +115,10 @@
+     cur = entry;
+     while (1) {
+-        type = *(u16*)((u8*)cur + 2) & 0xFF;
++        type = NJVL16((u8*)cur + 2) & 0xFF;
+         data = (u8*)cur + 4;
+-        length = *(u16*)cur;
++        length = NJVL16(cur);
+         stride = njCnkVtxStride(type);
+         if (stride >= 0) {
+-            nbVtx = *(u16*)data;
++            nbVtx = NJVL16(data);
+         }
+         if (!(zero <= stride)) {
+@@ -156,11 +156,11 @@
+     copied = 0;
+     while (1) {
+-        type = *(u16*)(cur + 2) & 0xFF;
++        type = NJVL16(cur + 2) & 0xFF;
+         data = cur + 4;
+-        length = *(u16*)cur;
++        length = NJVL16(cur);
+         cur = data;
+         stride = njCnkVtxStride(type);
+         if (stride >= 0) {
+-            vtxLeft = *(u16*)data;
++            vtxLeft = NJVL16(data);
+             data += 4;
+         } else {
+@@ -219,11 +219,11 @@
+     copied = 0;
+     while (1) {
+-        type = *(u16*)(cur + 2) & 0xFF;
++        type = NJVL16(cur + 2) & 0xFF;
+         data = cur + 4;
+-        length = *(u16*)cur;
++        length = NJVL16(cur);
+         cur = data;
+         stride = njCnkVtxStride(type);
+         if (stride >= 0) {
+-            vtxLeft = *(u16*)data;
++            vtxLeft = NJVL16(data);
+             data += 4;
+         } else {

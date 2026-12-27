@@ -1,0 +1,11 @@
+index d85b8bdd246f5cf10d06d300dcd0aab05ef102d9
+--- a/src/game/field/fld_move.c
++++ b/src/game/field/fld_move.c
+@@ -214,5 +214,7 @@
+         XformScale(0, MARK_SCALE_X, 1.0f, 1.0f);
+         resMgrSetList((ResList*)&resCtx);
++        CAPTURE_SCOPE_BEGIN(0x1869E);
+         njCnkEasyDrawObject((NJS_OBJECT*)&fldMovCloudObj);
++        CAPTURE_SCOPE_END();
+         XformPopEx();
+         renderStatePop(0);

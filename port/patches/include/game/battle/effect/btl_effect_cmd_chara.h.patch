@@ -1,0 +1,199 @@
+index d766966005112c8cde15d62b75e4294f5e22e4eb
+--- a/include/game/battle/effect/btl_effect_cmd_chara.h
++++ b/include/game/battle/effect/btl_effect_cmd_chara.h
+@@ -30,9 +30,9 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ Vec3f pos[4];
+     /* 0x38 */ f32 rot[4];
+     /* 0x48 */ s8 ids[4];
+-    /* 0x4C */ GattaiHaichiParam* cmd;
++    /* 0x4C */ NJPTR(GattaiHaichiParam) cmd;
+ } GattaiHaichiWork;
+ 
+@@ -76,8 +76,8 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 left;
+-    /* 0x04 */ s16* times;
+-    /* 0x08 */ BtlActor* unit;
+-    /* 0x0C */ void* attach; /* the attach matrix (btlEffAttachCreate) */
+-    /* 0x10 */ UpSmokeDxParam* cmd;
++    /* 0x04 */ NJPTR(s16) times;
++    /* 0x08 */ NJPTR(BtlActor) unit;
++    /* 0x0C */ NJPTR(void) attach; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x10 */ NJPTR(UpSmokeDxParam) cmd;
+ } UpSmokeDxWork;
+ 
+@@ -94,9 +94,9 @@
+     /* 0x01 */ s8 chrId;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ s16 frame;
+     /* 0x0A */ char name[0x12];
+-    /* 0x1C */ void* file;
+-    /* 0x20 */ CallCharaParam* cmd;
++    /* 0x1C */ NJPTR(void) file;
++    /* 0x20 */ NJPTR(CallCharaParam) cmd;
+ } CallCharaWork;
+ 
+@@ -137,6 +137,6 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 hold;
+-    /* 0x04 */ BtlActor* unit;
+-    /* 0x08 */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x04 */ NJPTR(BtlActor) unit;
++    /* 0x08 */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x0C */ f32 alpha;
+     /* 0x10 */ s16 idx;
+@@ -146,10 +146,10 @@
+     /* 0x1A */ s16 scale2Count;
+     /* 0x1C */ Vec3f org;
+-    /* 0x28 */ NJS_OBJECT* uv;
++    /* 0x28 */ NJPTR(NJS_OBJECT) uv;
+     /* 0x2C */ BtlKeyAnim anim;
+     /* 0x54 */ Vec3f saved;
+     /* 0x60 */ u8 pad60[0x4];
+     /* 0x64 */ s32 owned;
+-    /* 0x68 */ PutModelSpParam* param;
++    /* 0x68 */ NJPTR(PutModelSpParam) param;
+ } PutModelSpWork;
+ 
+@@ -165,7 +165,7 @@
+     /* 0x0 */ s8 id;
+     /* 0x1 */ u8 pad01[0x3];
+-    /* 0x4 */ BtlActor* actor;
+-    /* 0x8 */ void* part;
+-    /* 0xC */ CharaUvParam* cmd;
++    /* 0x4 */ NJPTR(BtlActor) actor;
++    /* 0x8 */ NJPTR(void) part;
++    /* 0xC */ NJPTR(CharaUvParam) cmd;
+ } CharaUvWork;
+ 
+@@ -187,11 +187,11 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
+-    /* 0x08 */ void* attach;
++    /* 0x04 */ NJPTR(BtlActor) actor;
++    /* 0x08 */ NJPTR(void) attach;
+     /* 0x0C */ f32 motFrame;
+     /* 0x10 */ u8 pad10[0xC];
+     /* 0x1C */ Vec3f pos;           /* the unit's saved pose */
+     /* 0x28 */ Vec3i rot;
+-    /* 0x34 */ MotionBindPlusParam* param;
++    /* 0x34 */ NJPTR(MotionBindPlusParam) param;
+     /* 0x38 */ s32 saved;
+ } MotionBindPlusWork;
+@@ -212,6 +212,6 @@
+     /* 0x4E */ u8 level;
+     /* 0x4F */ u8 pad4F[0x1];
+-    /* 0x50 */ BtlActor* actor;
+-    /* 0x54 */ EnvTexFadeParam* cmd;
++    /* 0x50 */ NJPTR(BtlActor) actor;
++    /* 0x54 */ NJPTR(EnvTexFadeParam) cmd;
+ } EnvTexFadeWork;
+ 
+@@ -231,10 +231,10 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ f32 alpha;             /* -1 (not seen) .. 0 (opaque) */
+     /* 0x0C */ f32 startFrame;
+     /* 0x10 */ u8 pad10[0x4];
+     /* 0x14 */ BtlResInst inst;
+-    /* 0x60 */ TexCopyModelParam* param;
++    /* 0x60 */ NJPTR(TexCopyModelParam) param;
+ } TexCopyModelWork;
+ 
+@@ -259,9 +259,9 @@
+     /* 0x50 */ s16 frame;
+     /* 0x52 */ u8 pad52[0x2];
+-    /* 0x54 */ BtlActor* actor;
++    /* 0x54 */ NJPTR(BtlActor) actor;
+     /* 0x58 */ f32 rate;
+     /* 0x5C */ BtlScreenCapture copy;
+     /* 0x88 */ BtlScreenCapture fadingCopy;
+-    /* 0xB4 */ ScreenBullerParam* param;
++    /* 0xB4 */ NJPTR(ScreenBullerParam) param;
+ } ScreenBullerWork;
+ 
+@@ -276,5 +276,5 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ BtlResInst inst;
+     /* 0x54 */ MotionPause2Param cmd;
+@@ -294,11 +294,11 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* target;
+-    /* 0x08 */ void* attach;
++    /* 0x04 */ NJPTR(BtlActor) target;
++    /* 0x08 */ NJPTR(void) attach;
+     /* 0x0C */ f32 motFrame;
+     /* 0x10 */ Vec3f pos;
+     /* 0x1C */ Vec3f savePos;       /* the object's saved pose */
+     /* 0x28 */ Vec3i saveRot;
+-    /* 0x34 */ MotionBindParam* param;
++    /* 0x34 */ NJPTR(MotionBindParam) param;
+     /* 0x38 */ s32 saved;
+ } MotionBindWork;
+@@ -316,5 +316,5 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ s16 step;
+     /* 0x0A */ u8 pad0A[0x2];
+@@ -322,5 +322,5 @@
+     /* 0x20 */ u16 steps;
+     /* 0x22 */ u8 pad22[0x2];
+-    /* 0x24 */ CameraEffectParam* param;
++    /* 0x24 */ NJPTR(CameraEffectParam) param;
+ } CameraEffectWork;
+ 
+@@ -334,7 +334,7 @@
+ typedef struct TokushuTaikiWork {
+     /* 0x0 */ u8 pad00[0x4];
+-    /* 0x4 */ BtlActor* actor;
++    /* 0x4 */ NJPTR(BtlActor) actor;
+     /* 0x8 */ u8 pad08[0x4];
+-    /* 0xC */ TokushuTaikiParam* cmd;
++    /* 0xC */ NJPTR(TokushuTaikiParam) cmd;
+ } TokushuTaikiWork;
+ 
+@@ -349,6 +349,6 @@
+ typedef struct DragonMoveWork {
+     /* 0x0 */ u8 pad00[0x4];
+-    /* 0x4 */ BtlActor* actor;
+-    /* 0x8 */ DragonMoveParam* cmd;
++    /* 0x4 */ NJPTR(BtlActor) actor;
++    /* 0x8 */ NJPTR(DragonMoveParam) cmd;
+ } DragonMoveWork;
+ 
+@@ -362,6 +362,6 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 slot;
+-    /* 0x04 */ BtlActor* actor;
+-    /* 0x08 */ StreamSetParam* cmd;
++    /* 0x04 */ NJPTR(BtlActor) actor;
++    /* 0x08 */ NJPTR(StreamSetParam) cmd;
+ } StreamSetWork;
+ 
+@@ -380,9 +380,9 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ s8 ids[8];
+     /* 0x10 */ Vec3f pos[8];
+     /* 0x70 */ s32 rot[8];
+-    /* 0x90 */ MagicHaichiParam* cmd;
++    /* 0x90 */ NJPTR(MagicHaichiParam) cmd;
+ } MagicHaichiWork;
+ 

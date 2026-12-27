@@ -1,0 +1,10 @@
+index 9966f01e6001c06f297b219bbd6a818fa56b94c4
+--- a/src/game/shipbattle/ui/sb_ui_gauge_panel.c
++++ b/src/game/shipbattle/ui/sb_ui_gauge_panel.c
+@@ -19,5 +19,5 @@
+     /* 0x04 */ s32 max;
+     /* 0x08 */ u8 pad08[0x4];
+-    /* 0x0C */ ResList* tex;
++    /* 0x0C */ NJPTR(ResList) tex;
+     /* 0x10 */ s32 tlut;
+     /* 0x14 */ s32 flag;

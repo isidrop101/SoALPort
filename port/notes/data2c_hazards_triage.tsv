@@ -1,0 +1,22 @@
+# Hand verdicts on data2c.py hazards `fix` rows (read by `data2c.py hazards`).  verdict ok + the SAME classes ->
+# severity `triaged`; a different class list (the C or the data changed) brings the row back as `fix`.
+label	classes	verdict	note
+HeapArray	typed-bss-with-pointers,code-byte-offset	ok	array size uses the host sizeof(HeapDesc), indexing is typed
+btlLoadQ	typed-bss-with-pointers,code-byte-offset	ok	BtlLoadEnt is 0x1C on both builds (NJPTR slot), the flagged offset arithmetic uses sizeof
+fldCloudPartNext	typed-bss-with-pointers,code-byte-offset	ok	FldCloudPart uses NJPTR slots, 0xB4 on both builds; pool sized with the same 0xB4 stride
+fldFxList2	typed-bss-with-pointers,code-byte-offset	ok	stride MENU_WIN_REC_SIZE is host-aware (sizeof(MenuLayout) + sizeof(void*))
+fldPlayerEnt	typed-bss-with-pointers,code-byte-offset	ok	PL() reads x/y/z at 0x38..0x40, before FldEnt's first pointer (0xE4)
+gNjDLContexts	typed-bss-with-pointers,code-byte-offset	ok	offset is i * sizeof(SceneDlCtx) (host stride)
+gSceneStreams	typed-bss-with-pointers,code-byte-offset	ok	offset is i * sizeof(SceneStream) (host stride); the byte write is a codegen filler no-op
+gpXfbCur	typed-bss-with-pointers,code-byte-offset	ok	byte offset into a raw framebuffer
+hakkenRecs	typed-with-pointers,code-byte-offset	ok	bounty_board.c indexes by sizeof(BountyRec) = host stride 0x38; every local view places 3 pointers then pads, key at host +0x30
+menuMain	typed-bss-with-pointers,code-byte-offset	ok	MMO() scales the GC offset by sizeof(MenuObj*)/4 and every flagged offset sits in the MenuObj* run 0x10..0x284: exact on the host
+njAngleDelta32Mode	bss-prefix-decl,code-byte-offset	ok	the flagged reads are NULL tests
+resRdDst	typed-bss-with-pointers,code-byte-offset	ok	the cast only tests the low 5 bits (alignment)
+saveCardSpriteSets	typed-with-pointers,raw-pointer-value	ok	only entries [0]/[1] are {list,count} records (page 0/1); the rest of the 0x2D0 symbol is the memcard banner/icon payload, which no C reads as records (symbols.txt extent too large, harmless)
+sbCmdState	typed-bss-with-pointers,code-byte-offset	ok	SbCmdState is deliberately GC-shaped: its pointers are NJPTR handles, every raw offset is valid
+sbOverrideTbl	typed-bss-with-pointers,code-byte-offset	ok	a u8/s8 byte table (no pointers) indexed by byte
+sbPolyBufCur	typed-bss-with-pointers,code-byte-offset	ok	raw numeric buffer (SbPolyRec: ints/u8, no pointers), same bytes on both builds
+sbStsSeClass	mixed-struct-untyped,c-view-pointer	ok	bytes, read byte-wise (sb_ui_status_round.c)
+sonarWork	typed-bss-with-pointers,code-byte-offset	ok	SonarWork has no pointer members; the +0x10 offsets are plain ints
+titleScene	typed-bss-with-pointers,code-byte-offset	ok	all flagged offsets (0x19..0x2B8) precede the first pointer at 0x358; views agree on the host layout

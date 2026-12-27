@@ -1,0 +1,22 @@
+index 6ae7a60d26d694236b9a0ca9f69af84feef14eeb
+--- a/include/game/battle/model/btl_res.h
++++ b/include/game/battle/model/btl_res.h
+@@ -38,9 +38,9 @@
+ typedef struct BtlResReq {
+     /* 0x00 */ u32 key;
+-    /* 0x04 */ void* src; /* BtlResEnt.off relocated in place */
++    /* 0x04 */ NJPTR(void) src; /* BtlResEnt.off relocated in place */
+     /* 0x08 */ s32 size;
+     /* 0x0C */ u8 pad0C[0xC];
+     /* 0x18 */ s32 size2;
+-    /* 0x1C */ void* src2;
++    /* 0x1C */ NJPTR(void) src2;
+ } BtlResReq;
+ 
+@@ -56,5 +56,5 @@
+ typedef struct BtlLoadEnt {
+     /* 0x00 */ s32 state;
+-    /* 0x04 */ void* data; /* the loaded file; the queue is also written as
++    /* 0x04 */ NJPTR(void) data; /* the loaded file; the queue is also written as
+                                     BtlCand (game/battle/model/btl_res_record.h, 0x1C stride) */
+     /* 0x08 */ char name[0x10];

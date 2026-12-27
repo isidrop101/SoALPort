@@ -1,0 +1,19 @@
+index 338c74965b6518a879f3a727f5ed0047f276397d
+--- a/src/game/sys/sys_debug_print.c
++++ b/src/game/sys/sys_debug_print.c
+@@ -6,4 +6,8 @@
+ /* Debug output that does nothing in this version: the text is formatted and split into lines, and then dropped. */
+ 
++/* PC: the game discards the formatted text (the debug print is stripped).  The only caller is
++ * the debug stage-select screen (fldStageSelect, xy = 0xA000A = x 10, y 10): draw it with the game's own
++ * text queue, so that the F2 teleport shows the chosen area. */
++void* sysTextPut(short x, short y, const char* s);
+ 
+ /* `xy`: x and y, 16 bits each.  Returns the length of the text. */
+@@ -18,4 +22,6 @@
+         va_start(args, fmt);
+         len = vsprintf(buf, fmt, args);
++        va_end(args);
++        sysTextPut((short)((xy >> 16) & 0xFFFF), (short)(xy & 0xFFFF), buf);
+         p = strchr(strtok(buf, "\n"), 0xD);
+         if (p != NULL) {

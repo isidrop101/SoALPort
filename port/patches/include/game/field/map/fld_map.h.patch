@@ -1,0 +1,10 @@
+index 3ba84ba3e259b7440a02c66698c5a5318e88fe29
+--- a/include/game/field/map/fld_map.h
++++ b/include/game/field/map/fld_map.h
+@@ -71,5 +71,5 @@
+ typedef struct MldImage {
+     /* 0x00 */ s32 count;
+-    /* 0x04 */ struct MldRec* recs; /* on disc: the record-table offset */
++    /* 0x04 */ NJPTR(struct MldRec) recs; /* on disc: the record-table offset */
+     /* 0x08 */ u32 metaOff;         /* == recOff + count * 0x68               */
+     /* 0x0C */ u32 chunkOff;

@@ -1,0 +1,22 @@
+index bd65bf259e32104a6ec897c2acca3491f9ff1713
+--- a/src/game/battle/effect/btl_effect_cmd_light.c
++++ b/src/game/battle/effect/btl_effect_cmd_light.c
+@@ -82,5 +82,5 @@
+         job->inst.scale.z = 1.0f;
+         btlVecCopy(&w->param->pos, &job->inst.pos);
+-        btlResGetMotion(job->inst.res->data, (void*)&job->inst.motion, 0, job->inst.block);
++        NJGETMOTION(job->inst.res->data, job->inst.motion, 0, job->inst.block);
+         /* fallthrough */
+     case 3:
+@@ -327,9 +327,9 @@
+         }
+         motionNo = ((w->param->variants != 0) ? RAND_N(w->param->variants) : 0) * 2;
+-        if (btlResGetMotion(job->inst.res->data, (void*)&w->anim.one.trk, (s16)motionNo, 0) == 0) {
++        if (NJGETMOTIONR(job->inst.res->data, w->anim.one.trk, (s16)motionNo, 0) == 0) {
+             task->hdr.state = EFF_STATE_END;
+             return;
+         }
+-        if (btlResGetMotion(job->inst.res->data, (void*)&w->anim.one.trk2, (s16)motionNo + 1, 0) == 0) {
++        if (NJGETMOTIONR(job->inst.res->data, w->anim.one.trk2, (s16)motionNo + 1, 0) == 0) {
+             task->hdr.state = EFF_STATE_END;
+             return;

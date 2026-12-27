@@ -1,0 +1,10 @@
+index aa3de5673f6fe75ac04aad2420782de17a03e2ac
+--- a/include/game/model/nj_file_reloc.h
++++ b/include/game/model/nj_file_reloc.h
+@@ -14,5 +14,5 @@
+ void njRelocatePof0(NjBlock* file);
+ void* njChunkSkipHeader(void* chunk);
+-s32 njChunkAdvancePastHeader(void** pp);
++s32 njChunkAdvancePastHeader(NJPTR(void)* pp);
+ 
+ #endif /* GAME_MODEL_NJ_FILE_RELOC_H */

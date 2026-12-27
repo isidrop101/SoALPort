@@ -1,0 +1,63 @@
+index ead90149ed95eee9b3c0712c161b9bea19745809
+--- a/src/game/battle/model/btl_motion_blend.c
++++ b/src/game/battle/model/btl_motion_blend.c
+@@ -17,6 +17,6 @@
+ typedef struct BtlMotBlend {
+     /* 0x000 */ u8 pad000[0x74];
+-    /* 0x074 */ NJS_MOTION* from;
+-    /* 0x078 */ NJS_MOTION* to;
++    /* 0x074 */ NJPTR(NJS_MOTION) from;
++    /* 0x078 */ NJPTR(NJS_MOTION) to;
+     /* 0x07C */ f32 fromFrame;
+     /* 0x080 */ f32 toFrame;
+@@ -25,5 +25,5 @@
+     /* 0x0D0 */ NJS_MOTION copy;
+     /* 0x0DC */ u8 pad0DC[0x78];
+-    /* 0x154 */ void* model;
++    /* 0x154 */ NJPTR(void) model;
+ } BtlMotBlend;
+ 
+@@ -126,5 +126,5 @@
+         BtlMData2* dstTracks;
+         BtlMData2* srcTracks;
+-        memAllocClear(&dst->mdata, nodes * sizeof(BtlMData2), 0);
++        NJALLOCCLR(dst->mdata, nodes * sizeof(BtlMData2), 0);
+         dstTracks = dst->mdata;
+         srcTracks = src->mdata;
+@@ -137,5 +137,5 @@
+         BtlMData3* dstTracks;
+         BtlMData3* srcTracks;
+-        memAllocClear(&dst->mdata, nodes * sizeof(BtlMData3), 0);
++        NJALLOCCLR(dst->mdata, nodes * sizeof(BtlMData3), 0);
+         dstTracks = dst->mdata;
+         srcTracks = src->mdata;
+@@ -257,5 +257,5 @@
+ /* 0 at the chunk that ends the mdata array. */
+ static inline s32 mdataValid(void* e) {
+-    return strncmp((char*)e, "POF0", 4) != 0;
++    return NJ_MAGIC_NCMP((char*)e, "POF0") != 0;
+ }
+ 
+@@ -267,6 +267,6 @@
+     s32 interp;
+     u16 mask;
+-    void** tracks;
+-    void* base;
++    NJPTR(void)* tracks;
++    NJPTR(void) base;
+ 
+     interp = motion->inp_fn & 0xF; /* one local: the number of channels here, the interpolation flag below */
+@@ -276,5 +276,5 @@
+     } else if (interp == 2) {
+         base = motion->mdata;
+-        tracks = (void**)((BtlMData2*)base + node);
++        tracks = (NJPTR(void)*)((BtlMData2*)base + node);
+         if (tracks == NULL) {
+             return 0;
+@@ -313,5 +313,5 @@
+     } else if (interp == 3) {
+         base = motion->mdata;
+-        tracks = (void**)((BtlMData3*)base + node);
++        tracks = (NJPTR(void)*)((BtlMData3*)base + node);
+         if (tracks == NULL) {
+             return 0;

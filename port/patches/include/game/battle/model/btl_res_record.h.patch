@@ -1,0 +1,18 @@
+index e018f3597645d4550c3ebedaea5fc2b7232ce5de
+--- a/include/game/battle/model/btl_res_record.h
++++ b/include/game/battle/model/btl_res_record.h
+@@ -13,11 +13,11 @@
+     /* 0x04 */ s32 src;
+     /* 0x08 */ s32 size;   /* of an action list (.STD): the number of entries */
+-    /* 0x0C */ void* data; /* disc: byte offset from the table; runtime: payload handle */
++    /* 0x0C */ NJPTR(void) data; /* disc: byte offset from the table; runtime: payload handle */
+ } BtlRec;
+ 
+ /* What the records of a character are spawned from (btlRecSetContext). */
+ typedef struct BtlSpawnSrc {
+-    /* 0x0 */ BtlRes* res;
+-    /* 0x4 */ struct BtlResInst* inst;
++    /* 0x0 */ NJPTR(BtlRes) res;
++    /* 0x4 */ NJPTR(struct BtlResInst) inst;
+ } BtlSpawnSrc;
+ 

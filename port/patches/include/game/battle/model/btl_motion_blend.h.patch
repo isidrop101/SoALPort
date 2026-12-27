@@ -1,0 +1,16 @@
+index 1c3c3765069ed235949c29ee9d45fb9d27b49a0d
+--- a/include/game/battle/model/btl_motion_blend.h
++++ b/include/game/battle/model/btl_motion_blend.h
+@@ -7,10 +7,10 @@
+ /* one node's channel slots in the mdata array (disc layout: pointers then counts) */
+ typedef struct BtlMData2 {
+-    /* 0x00 */ void* p[2];
++    /* 0x00 */ NJPTR(void) p[2];
+     /* 0x08 */ u32 nb[2];
+ } BtlMData2; /* 0x10 */
+ 
+ typedef struct BtlMData3 {
+-    /* 0x00 */ void* p[3];
++    /* 0x00 */ NJPTR(void) p[3];
+     /* 0x0C */ u32 nb[3];
+ } BtlMData3; /* 0x18 */

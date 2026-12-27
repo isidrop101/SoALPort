@@ -1,0 +1,27 @@
+index b5563aaf71fd25307969e20d3ac53a10966206c2
+--- a/include/game/collision/ground.h
++++ b/include/game/collision/ground.h
+@@ -36,5 +36,5 @@
+ typedef struct GndPartList {
+     /* 0x0 */ u32 n;
+-    /* 0x4 */ s32* items[1]; /* G chunks */
++    /* 0x4 */ NJPTR(s32) items[1]; /* G chunks */
+ } GndPartList;
+ 
+@@ -42,7 +42,7 @@
+     /* 0x00 */ u32 tag;          /* the handle links refer to */
+     /* 0x04 */ u32 no;           /* the ground number that becomes GndNode.id */
+-    /* 0x08 */ GndSrcList* links; /* placement record (FldObjRec) */
++    /* 0x08 */ NJPTR(GndSrcList) links; /* placement record (FldObjRec) */
+     /* 0x0C */ u8 pad0C[0xC]; /* the rest of the placement record is not read here, see FldObjRec */
+-    /* 0x18 */ GndPartList* parts;
++    /* 0x18 */ NJPTR(GndPartList) parts;
+     /* 0x1C */ u8 pad1C[0x28];
+     /* 0x44 */ Vec pos;
+@@ -53,5 +53,5 @@
+ typedef struct GndSrcSet {
+     /* 0x0 */ s32 n;
+-    /* 0x4 */ GndSrc* rec;
++    /* 0x4 */ NJPTR(GndSrc) rec;
+ } GndSrcSet;
+ 

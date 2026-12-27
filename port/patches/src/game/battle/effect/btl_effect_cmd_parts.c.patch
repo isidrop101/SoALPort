@@ -1,0 +1,10 @@
+index daebae722617a30ea928556b1b9eb3b2857eaf2c
+--- a/src/game/battle/effect/btl_effect_cmd_parts.c
++++ b/src/game/battle/effect/btl_effect_cmd_parts.c
+@@ -25,5 +25,5 @@
+             return;
+         }
+-        memAllocClear(&rec->save, n * 4, 0);
++        NJALLOCCLR(rec->save, n * 4, 0);
+         njCnkMaterialColorXfer(sub, rec->save, 0, 0);
+         njCnkMaterialColorXfer(sub, &rec->save[rec->n0], 1, 0);

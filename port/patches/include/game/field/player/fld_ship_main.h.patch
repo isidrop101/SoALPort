@@ -1,0 +1,10 @@
+index a41a5cb6125888557ac908e6a268729e2a8c9d00
+--- a/include/game/field/player/fld_ship_main.h
++++ b/include/game/field/player/fld_ship_main.h
+@@ -13,5 +13,5 @@
+     /* 0x0A */ s16 seVol;
+     /* 0x0C */ s32 unused0C;
+-    /* 0x10 */ char* fx[4]; /* event names (scripts played on landing) */
++    /* 0x10 */ NJPTR(char) fx[4]; /* event names (scripts played on landing) */
+ } FldShipGndKind; /* 0x20 */
+ extern FldShipGndKind fldShipGndTbl[];

@@ -1,0 +1,22 @@
+index cd5952cb3ba859225e2eb14820b6ef118eec919f
+--- a/include/game/gfx/sys_text.h
++++ b/include/game/gfx/sys_text.h
+@@ -47,9 +47,9 @@
+     /* 0x00 */ u16 rle;
+     /* 0x02 */ u16 unused02;
+-    /* 0x04 */ void* data;
++    /* 0x04 */ NJPTR(void) data;
+ } SysFontGlyph; /* 0x08 */
+ 
+ typedef struct SysFontBank {
+-    /* 0x00 */ SysFontGlyph* glyphs;
++    /* 0x00 */ NJPTR(SysFontGlyph) glyphs;
+     /* 0x04 */ u32 count;
+ } SysFontBank; /* 0x08 */
+@@ -60,5 +60,5 @@
+     /* 0x00 */ u8 magic[4]; /* "AFNT" */
+     /* 0x04 */ u32 unk04;
+-    /* 0x08 */ SysFontBank* banks;
++    /* 0x08 */ NJPTR(SysFontBank) banks;
+     /* 0x0C */ u32 numBanks;
+ } SysFont;

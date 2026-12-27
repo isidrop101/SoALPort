@@ -1,0 +1,20 @@
+index 8c042ab762d01663c7a9af6797b3869d59be7d32
+--- a/src/game/sound/snd_sky_filter.c
++++ b/src/game/sound/snd_sky_filter.c
+@@ -75,12 +75,12 @@
+ typedef struct SfltTexD { u32 obj; } SfltTexD;
+ typedef struct SfltTexC { u8 pad[0xC]; SfltTexD* d; } SfltTexC;
+-typedef struct SfltTexB { u8 pad[0x8]; SfltTexC* c; } SfltTexB;
+-typedef struct SfltTex { SfltTexB* b; } SfltTex;
++typedef struct SfltTexB { u8 pad[0x8]; NJPTR(SfltTexC) c; } SfltTexB;
++typedef struct SfltTex { NJPTR(SfltTexB) b; } SfltTex;
+ 
+ typedef struct SfltMdl {
+     /* 0x00 */ u8 pad00[0x10];
+-    /* 0x10 */ SfltHdr* hdr;
++    /* 0x10 */ NJPTR(SfltHdr) hdr;
+     /* 0x14 */ u8 pad14[0xC];
+-    /* 0x20 */ SfltTex* tex;
++    /* 0x20 */ NJPTR(SfltTex) tex;
+ } SfltMdl;
+ 

@@ -1,0 +1,18 @@
+index fbcd789d62b0ae46380434dea623b5745d1da716
+--- a/src/game/menu/menu_discovery_info.c
++++ b/src/game/menu/menu_discovery_info.c
+@@ -16,4 +16,5 @@
+  * of the table. */
+ 
++
+ s16 menuOptValueGet(s8 i) {
+     return menuOptValues[i];
+@@ -155,5 +156,7 @@
+ 
+ s32 menuHakkenEntryFound(s32 a, s32 b, s32 c) {
+-    s32 ret;
++    /* PC: retail leaves ret unset for menuParty.unk70C outside 0/1 and returns r3, which
++     * still holds `a` (docs/original_ub.md). */
++    s32 ret = a;
+     u32 n;
+ 

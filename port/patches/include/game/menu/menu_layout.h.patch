@@ -1,0 +1,10 @@
+index e9798b2ce4f65c33f05cf3475b9f22d9507cf108
+--- a/include/game/menu/menu_layout.h
++++ b/include/game/menu/menu_layout.h
+@@ -14,5 +14,5 @@
+ /* What a window draws: three groups of sprites with their places, and the sprite of its background. menuLayoutApply
+  * allocates the groups, menuLayoutSetSlot fills a slot, menuWinDraw draws them, menuWinClose frees them. */
+-typedef struct MenuLayout {
++typedef struct PACK4 MenuLayout {
+     /* 0x00 */ f32 z;  /* depth */
+     /* 0x04 */ f32 angle;

@@ -1,0 +1,10 @@
+index 15ac87384a529653d8c9ef74dd47ddf71b93b8c9
+--- a/include/game/gfx/gfx_icon_plate.h
++++ b/include/game/gfx/gfx_icon_plate.h
+@@ -140,5 +140,5 @@
+ 
+ /* 0x204 bytes */
+-typedef char IconPlate_size_check[(sizeof(IconPlate) == 0x204) ? 1 : -1];
++typedef char IconPlate_size_check[(sizeof(void*) != 4 || sizeof(IconPlate) == 0x204) ? 1 : -1];
+ 
+ void iconPlateDraw(IconPlate* p, void* tex, s16 kind);

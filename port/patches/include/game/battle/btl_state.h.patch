@@ -1,0 +1,10 @@
+index f24a112788c1445416683c58e15ba42b0cf51cfe
+--- a/include/game/battle/btl_state.h
++++ b/include/game/battle/btl_state.h
+@@ -21,5 +21,5 @@
+ 
+ typedef struct BtlVoice {
+-    /* 0x0 */ void* stream;
++    /* 0x0 */ NJPTR(void) stream;
+     /* 0x4 */ s8 unit;
+     /* 0x5 */ s8 kind;      /* which voice of the action (sndVoiceBuildName) */

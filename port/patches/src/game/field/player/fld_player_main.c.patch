@@ -1,0 +1,26 @@
+index 1097e1bd0176a73be5f10c35693c1ead42fded9e
+--- a/src/game/field/player/fld_player_main.c
++++ b/src/game/field/player/fld_player_main.c
+@@ -1100,4 +1100,8 @@
+ }
+ 
++/* PC: wrapcheck: routed fldPlShadowDraw -- movespeed.c wraps it, and --wrap does not reach a caller in the same
++ * object, so this call names the wrapper */
++void __wrap_fldPlShadowDraw(FldEnt* ent);
++
+ /* The same, with his shadow. */
+ void fldPlMdlDrawShadow(FldEnt* ent) {
+@@ -1106,5 +1110,5 @@
+     f32 spd;
+ 
+-    fldPlShadowDraw(ent);
++    __wrap_fldPlShadowDraw(ent);
+     save = effDrawLock;
+     effDrawLock = 1;
+@@ -1144,5 +1148,5 @@
+     Vec off;
+     Vec dir;
+-    Vec draw; /* original bug: the 0x24-byte sysMemCopy into it runs over dir / off (both dead by then) */
++    MdlPose draw; /* PC: the original declares a Vec here and overflows it with a 0x24-byte copy (docs/original_ub.md) */
+     f32 by;
+     f32 bz;

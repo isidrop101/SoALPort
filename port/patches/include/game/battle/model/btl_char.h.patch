@@ -1,0 +1,69 @@
+index d3f3acc2bfa8434343cf69e0a47c248de80e7fdf
+--- a/include/game/battle/model/btl_char.h
++++ b/include/game/battle/model/btl_char.h
+@@ -65,6 +65,6 @@
+ /* A motion cross-fade: the motion that goes, the one that comes, and the frame each was at. */
+ typedef struct BtlCharBlend {
+-    /* 0x00 */ void* from;
+-    /* 0x04 */ void* to;
++    /* 0x00 */ NJPTR(void) from;
++    /* 0x04 */ NJPTR(void) to;
+     /* 0x08 */ f32 fromTime;
+     /* 0x0C */ f32 toTime;
+@@ -138,6 +138,6 @@
+     /* 0x05A */ s8 hitBy;         /* the unit whose hit it takes */
+     /* 0x05B */ u8 pad05B[0x1];
+-    /* 0x05C */ NJS_MOTION* motion;
+-    /* 0x060 */ void* motion2; /* secondary motion (blend[1] is live when set) */
++    /* 0x05C */ NJPTR(NJS_MOTION) motion;
++    /* 0x060 */ NJPTR(void) motion2; /* secondary motion (blend[1] is live when set) */
+     /* 0x064 */ s16 motionId;
+     /* 0x066 */ u8 pad066[0x2];
+@@ -147,6 +147,6 @@
+     /* 0x074 */ BtlCharBlend blend[2];
+     /* 0x094 */ u8 pad094[0x48];
+-    /* 0x0DC */ BtlActionEnt* actions;
+-    /* 0x0E0 */ BtlStepFn* step; /* what its task does each frame (btlTaskEntryForId) */
++    /* 0x0DC */ NJPTR(BtlActionEnt) actions;
++    /* 0x0E0 */ NJPTR(BtlStepFn) step; /* what its task does each frame (btlTaskEntryForId) */
+     /* 0x0E4 */ s16 animIdx;      /* indices into `actions`: now, before, ... */
+     /* 0x0E6 */ s16 actionIdx;
+@@ -170,20 +170,20 @@
+     /* 0x13C */ Vec3f lastPos;
+     /* 0x148 */ Vec3i lastRot;
+-    /* 0x154 */ NJS_OBJECT* object; /* its own copy of the model tree, BtlResInst.nodes nodes */
+-    /* 0x158 */ void* object2;
++    /* 0x154 */ NJPTR(NJS_OBJECT) object; /* its own copy of the model tree, BtlResInst.nodes nodes */
++    /* 0x158 */ NJPTR(void) object2;
+     /* 0x15C */ f32 height;
+     /* 0x160 */ f32 overlayAlpha;
+     /* 0x164 */ BtlDrawParam draw;
+     /* 0x1A0 */ BtlDrawParam copyDraw; /* for a copy that an effect draws (btlEffCmdPutCopyModelDraw) */
+-    /* 0x1DC */ struct BtlCombatant* combatant; /* its combatant in the turn logic, 0 = a model of the action viewer */
+-    /* 0x1E0 */ struct BtlModelTask* weapon[3];  /* the tasks of its weapon models (btl_weapon.c) */
++    /* 0x1DC */ NJPTR(struct BtlCombatant) combatant; /* its combatant in the turn logic, 0 = a model of the action viewer */
++    /* 0x1E0 */ NJPTR(struct BtlModelTask) weapon[3];  /* the tasks of its weapon models (btl_weapon.c) */
+     /* 0x1EC */ u32 weaponFlags;  /* top bits: hide the weapon in weapon[0] / [1] */
+     /* 0x1F0 */ s8 weaponModel;
+     /* 0x1F1 */ s8 weaponColor;
+     /* 0x1F2 */ u8 pad1F2[0x2];
+-    /* 0x1F4 */ ResList* texList; /* of the face */
++    /* 0x1F4 */ NJPTR(ResList) texList; /* of the face */
+     /* 0x1F8 */ s16 timer;
+     /* 0x1FA */ u8 pad1FA[0x2];
+-    /* 0x1FC */ void* mtx;  /* the mount / attach matrix */
++    /* 0x1FC */ NJPTR(void) mtx;  /* the mount / attach matrix */
+     /* 0x200 */ u8 pad200[0x4];
+     /* 0x204 */ s16 slot;
+@@ -199,9 +199,9 @@
+     /* 0x28C */ u8 rotMode;
+     /* 0x28D */ u8 pad28D[0x3];
+-    /* 0x290 */ void* clone; /* a copy of the model that turns by itself (btlEffCmdHighShdTask) */
++    /* 0x290 */ NJPTR(void) clone; /* a copy of the model that turns by itself (btlEffCmdHighShdTask) */
+     /* 0x294 */ s16 unk294;
+     /* 0x296 */ s8 drawMode;
+     /* 0x297 */ u8 pad297[0x1];
+-    /* 0x298 */ struct BtlRecWindow* hitNode;
++    /* 0x298 */ NJPTR(struct BtlRecWindow) hitNode;
+ } BtlChar; /* 0x29C */
+ 

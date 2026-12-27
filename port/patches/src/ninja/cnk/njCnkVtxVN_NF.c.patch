@@ -1,0 +1,57 @@
+index d477b1b3545c90117d44d2a0c175258e193c016c
+--- a/src/ninja/cnk/njCnkVtxVN_NF.c
++++ b/src/ninja/cnk/njCnkVtxVN_NF.c
+@@ -9,4 +9,5 @@
+ static const f64 njCnkVtxIntBias = 4503599627370496.0; /* 0x43300000 00000000: an integer to a float */
+ 
++#ifdef __MWERKS__
+ asm void njCnkVtxVN_NF(s32 n, void* dst, u32* chunk, s32 flags) {
+     nofralloc
+@@ -165,2 +166,47 @@
+     blr
+ }
++#else
++/* PC: C equivalents of the paired-single bodies above. */
++static inline void vtxXf(const f32* m, const f32* v, f32* o) {
++    o[0] = m[0] * v[0] + m[1] * v[1] + m[2] * v[2] + m[3];
++    o[1] = m[4] * v[0] + m[5] * v[1] + m[6] * v[2] + m[7];
++    o[2] = m[8] * v[0] + m[9] * v[1] + m[10] * v[2] + m[11];
++}
++
++static inline void vtxXfN(const f32* m, const f32* v, f32* o) {
++    o[0] = m[0] * v[0] + m[1] * v[1] + m[2] * v[2];
++    o[1] = m[4] * v[0] + m[5] * v[1] + m[6] * v[2];
++    o[2] = m[8] * v[0] + m[9] * v[1] + m[10] * v[2];
++}
++
++void njCnkVtxVN_NF(s32 n, void* dst, u32* chunk, s32 flags) {
++    const f32* m = (const f32*)gXformCur;
++    const u32* s = chunk;
++    s32 acc = (flags >> 8) & 0xFF;
++    f32 p[3];
++    f32 q[3];
++    f32 w;
++    f32* o;
++    s32 i;
++
++    for (; n > 0; n--, s += 7) {
++        vtxXf(m, (const f32*)s, p);
++        vtxXfN(m, (const f32*)s + 3, q);
++        w = (f32)(s[6] >> 16) * njCnkNfWeightScale;
++        o = (f32*)((u8*)dst + (s[6] & 0xFFFF) * 0x18);
++        if (acc == 0) {
++            for (i = 0; i < 3; i++) {
++                o[i] = w * p[i];
++                o[3 + i] = w * q[i];
++            }
++        } else {
++            /* The original's bug: the place adds up, but the normal becomes q * w + q instead of being added to the one that
++             * is there. */
++            for (i = 0; i < 3; i++) {
++                o[i] += w * p[i];
++                o[3 + i] = q[i] * w + q[i];
++            }
++        }
++    }
++}
++#endif

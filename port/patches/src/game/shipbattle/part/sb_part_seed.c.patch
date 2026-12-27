@@ -1,0 +1,30 @@
+index 7e173fd83171a02fb7918c14402fccb9b91f4b08
+--- a/src/game/shipbattle/part/sb_part_seed.c
++++ b/src/game/shipbattle/part/sb_part_seed.c
+@@ -214,6 +214,6 @@
+ }
+ 
+-/* The two loops copy seven bytes out of three-byte arrays, as the original does: past `motOrder0` they read stack bytes that
+- * nothing wrote, past `motOrder1` they read `motOrder0`.  See docs/original_ub.md. */
++/* PC (docs/original_ub.md): the original copies seven bytes out of each three-byte array.  Past `motOrder0` it reads stack
++ * bytes nothing wrote (left at 0xFF here), past `motOrder1` it reads `motOrder0` through the GC frame layout, written out here. */
+ s32 sbPartSeedKind1B(SbPartSeed* p) {
+     u8 restMot[2] = {
+@@ -231,9 +231,12 @@
+         p->row[i].restMot = restMot[i];
+     }
+-    for (i = 0; i < 7; i++) {
+-        p->row[0].motOrder[i] = motOrder0[i];
+-    }
+-    for (i = 0; i < 7; i++) {
+-        p->row[1].motOrder[i] = motOrder1[i];
++    for (i = 0; i < 3; i++) {
++        p->row[0].motOrder[i] = motOrder0[i];
++    }
++    for (i = 0; i < 3; i++) {
++        p->row[1].motOrder[i] = motOrder1[i];
++    }
++    for (i = 0; i < 3; i++) {
++        p->row[1].motOrder[4 + i] = motOrder0[i];
+     }
+     seedTail(p);

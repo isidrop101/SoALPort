@@ -1,0 +1,10 @@
+index 823837af12b73ff0e15274005bddccb620b16b95
+--- a/include/game/shipbattle/sb_player_command.h
++++ b/include/game/shipbattle/sb_player_command.h
+@@ -34,5 +34,5 @@
+     /* 0x0A */ s8 help;   /* the help panel is open */
+     /* 0x0B */ s8 held;   /* the cursor waits for the stick to be let go */
+-    /* 0x0C */ struct SbCycleTask* fx; /* the task that turns the command window */
++    /* 0x0C */ NJPTR(struct SbCycleTask) fx; /* the task that turns the command window */
+     /* 0x10 */ s8 ids[6]; /* what the page of the list shows */
+     /* 0x16 */ s16 sp;    /* the spirit points left */

@@ -1,0 +1,10 @@
+index 7820a2e590f9e2456a81f44822e63c5ecf82ebbe
+--- a/src/ninja/motion/SceneStreamSelect.c
++++ b/src/ninja/motion/SceneStreamSelect.c
+@@ -11,5 +11,5 @@
+     s32 b;
+     s32 n;
+-    void** p;
++    NJPTR(void)* p;
+ 
+     if (d == NULL) {

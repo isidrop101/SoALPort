@@ -1,0 +1,10 @@
+index 10153a508023b3f8c0f111f4fee0220ff5d6d4e4
+--- a/include/game/shipbattle/part/sb_enemy_parts.h
++++ b/include/game/shipbattle/part/sb_enemy_parts.h
+@@ -79,5 +79,5 @@
+ typedef struct SbMotList {
+     /* 0x0 */ s32 n;
+-    /* 0x4 */ NJS_MOTION* mot[1];
++    /* 0x4 */ NJPTR(NJS_MOTION) mot[1];
+ } SbMotList;
+ 

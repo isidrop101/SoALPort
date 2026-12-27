@@ -1,0 +1,13 @@
+index 61cfd4e37149d58475420b6e51041309436d5252
+--- a/src/game/battle/effect/btl_effect_cmd_camera.c
++++ b/src/game/battle/effect/btl_effect_cmd_camera.c
+@@ -1480,5 +1480,9 @@
+ static inline f32 u8IndexToF32(register u8* base, register u32 idx) {
+     register f32 f;
++#ifdef __MWERKS__
+     asm { psq_lx f, base, idx, 1, 2 }
++#else
++    f = (f32)base[idx]; /* GQR2: u8 */
++#endif
+     return f;
+ }

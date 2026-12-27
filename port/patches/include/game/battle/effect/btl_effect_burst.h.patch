@@ -1,0 +1,13 @@
+index eb69d47765840a68b0dedcda500ee59b0861485b
+--- a/include/game/battle/effect/btl_effect_burst.h
++++ b/include/game/battle/effect/btl_effect_burst.h
+@@ -46,7 +46,7 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* unit;
++    /* 0x04 */ NJPTR(BtlActor) unit;
+     /* 0x08 */ u8 pad08[0x84];
+-    /* 0x8C */ BurstParam* p;
++    /* 0x8C */ NJPTR(BurstParam) p;
+ } BurstWork;
+ 

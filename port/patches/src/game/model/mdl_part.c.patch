@@ -1,0 +1,10 @@
+index 4a7b7a6840da29b0f1b3703329e1bacac240f32e
+--- a/src/game/model/mdl_part.c
++++ b/src/game/model/mdl_part.c
+@@ -39,5 +39,5 @@
+ }
+ 
+-ResEnt* mdlTexByName(FldEnt* ent, char** name) {
++ResEnt* mdlTexByName(FldEnt* ent, NJPTR(char)* name) {
+     FldEnt* other;
+     ResEnt* tex;

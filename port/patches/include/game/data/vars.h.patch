@@ -1,0 +1,10 @@
+index c12e4595e4442c060d7b8f5f414fde2531cbdfa5
+--- a/include/game/data/vars.h
++++ b/include/game/data/vars.h
+@@ -13,5 +13,5 @@
+ /* A texture list. */
+ typedef struct TexListData {
+-    /* 0x00 */ void* textures; /* NJS_TEXNAME */
++    /* 0x00 */ NJPTR(void) textures; /* NJS_TEXNAME */
+     /* 0x04 */ u32 nbTexture;
+ } TexListData; /* 0x8, NJS_TEXLIST */

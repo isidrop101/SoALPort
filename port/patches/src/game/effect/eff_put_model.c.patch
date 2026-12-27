@@ -1,0 +1,19 @@
+index 58cdbe71f34f5208d2cbc625398c611ec38ddb02
+--- a/src/game/effect/eff_put_model.c
++++ b/src/game/effect/eff_put_model.c
+@@ -1087,5 +1087,5 @@
+         j = 1;
+     }
+-    nx = (j == gScpt.pathCount[i + 3] - 1) ? 1 : ((j + 1) % gScpt.pathCount[i + 3]);
++    nx = (j == gScpt.pathCount[i + 3] - 1) ? 1 : PPCMOD(j + 1, gScpt.pathCount[i + 3]);
+     f = (f32)(s32)t / (f32)gScpt.pathKeys[i + 3][j].frames;
+     pos->x = f * (gScpt.pathKeys[i + 3][nx].pos.x - gScpt.pathKeys[i + 3][j].pos.x) + gScpt.pathKeys[i + 3][j].pos.x;
+@@ -3628,6 +3628,6 @@
+     FldTask* pt;
+     FldEnt* e;
+-    FldEnt* pe;   /* left unset when the parent is gone (the original does the same) */
+-    EffS3Param* c;
++    FldEnt* pe = NULL; /* PC: the original leaves pe and c unset when the parent is gone, then tests c */
++    EffS3Param* c = NULL;
+     EffS3Puff* p;
+     s32 done;

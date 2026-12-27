@@ -1,0 +1,24 @@
+index 106235d3c2d7c683669a6f7beb1cb8202f7eb11f
+--- a/include/game/battle/model/btl_res_instance.h
++++ b/include/game/battle/model/btl_res_instance.h
+@@ -9,9 +9,9 @@
+ /* A model in use in a battle (btlResOpenInstance): root, motions, resource, nodes, size, textures of the motion. */
+ typedef struct BtlResInst {
+-    /* 0x00 */ NJS_OBJECT* root; /* the model's root node */
++    /* 0x00 */ NJPTR(NJS_OBJECT) root; /* the model's root node */
+     /* 0x04 */ u8 pad04[0x4];
+-    /* 0x08 */ ResList* texList;
+-    /* 0x0C */ NJS_MOTION* motion;
+-    /* 0x10 */ BtlRes* res;    /* what it was made from */
++    /* 0x08 */ NJPTR(ResList) texList;
++    /* 0x0C */ NJPTR(NJS_MOTION) motion;
++    /* 0x10 */ NJPTR(BtlRes) res;    /* what it was made from */
+     /* 0x14 */ s16 nodes;
+     /* 0x16 */ s16 block;            /* which model of the file */
+@@ -24,5 +24,5 @@
+     /* 0x44 */ u8 drawMode;
+     /* 0x45 */ u8 pad45[0x3];
+-    /* 0x48 */ ResList* faces;    /* a second texture list (kind 3) */
++    /* 0x48 */ NJPTR(ResList) faces;    /* a second texture list (kind 3) */
+ } BtlResInst; /* 0x4C */
+ 

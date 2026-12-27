@@ -1,0 +1,10 @@
+index 0fb23e722755be3f93f068edc4199fa00b8d8f4f
+--- a/src/game/battle/ui/btl_panel.c
++++ b/src/game/battle/ui/btl_panel.c
+@@ -1836,5 +1836,5 @@
+     case 0:
+     case 0xFE:
+-        task->work = memAlloc(0x4C); /* 21 sprite slots (the block is 0x4C, rounded to 0x60) */
++        task->work = memAlloc(sizeof(void*) == 4 ? 0x4C : 21 * sizeof(void*)); /* 21 sprite slots (the block is 0x4C, rounded to 0x60) */
+         task->work[0] = sprListClone(sprBankGet(sprBtlBank1, 8));
+         task->work[1] = sprListClone(sprBankGet(sprBtlBank1, 0));

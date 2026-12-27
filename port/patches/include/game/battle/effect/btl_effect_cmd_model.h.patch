@@ -1,0 +1,154 @@
+index 3349f2cbd9cd099ff3336e52252443588c3d877b
+--- a/include/game/battle/effect/btl_effect_cmd_model.h
++++ b/include/game/battle/effect/btl_effect_cmd_model.h
+@@ -27,5 +27,5 @@
+     /* 0x000 */ u16 frame;
+     /* 0x002 */ u8 pad002[0x2];
+-    /* 0x004 */ BtlActor* actor;
++    /* 0x004 */ NJPTR(BtlActor) actor;
+     /* 0x008 */ FaceChangeParam p;
+ } FaceChangeWork;
+@@ -51,8 +51,8 @@
+     /* 0x00 */ u16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ union {
+-        BtlModelTask* weapon; /* btlEffCmdWeaponContTask: its work is a PutItemWork (btl_weapon.h) */
+-        BtlActor* stage;      /* btlEffCmdWeaponContTaskClass2 */
++        NJPTR(BtlModelTask) weapon; /* btlEffCmdWeaponContTask: its work is a PutItemWork (btl_weapon.h) */
++        NJPTR(BtlActor) stage;      /* btlEffCmdWeaponContTaskClass2 */
+     } src;
+     /* 0x0C */ f32 inStep;
+@@ -76,6 +76,6 @@
+     /* 0x00 */ u16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* src; /* the attacking unit */
+-    /* 0x08 */ void* mtx;     /* motion matrix when kind & 0xF == 2 */
++    /* 0x04 */ NJPTR(BtlActor) src; /* the attacking unit */
++    /* 0x08 */ NJPTR(void) mtx;     /* motion matrix when kind & 0xF == 2 */
+     /* 0x0C */ s8 hit[0xE];   /* per unit: already hit */
+     /* 0x1A */ s16 action;    /* what the attacker does on a hit (btlActorGetAction) */
+@@ -116,5 +116,5 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ u8 pad08[0x4C];
+     /* 0x54 */ MotionPauseParam p;
+@@ -141,6 +141,6 @@
+     /* 0x02 */ s16 mode;
+     /* 0x04 */ s32 flags;
+-    /* 0x08 */ BtlActor* obj;
+-    /* 0x0C */ CharaColorParam* def;
++    /* 0x08 */ NJPTR(BtlActor) obj;
++    /* 0x0C */ NJPTR(CharaColorParam) def;
+ } CharaColorWork;
+ 
+@@ -171,5 +171,5 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 tick;
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ f32 alpha;         /* -1 = transparent .. 0 = opaque */
+     /* 0x0C */ s16 frameIdx;
+@@ -177,5 +177,5 @@
+     /* 0x10 */ s16 v;
+     /* 0x12 */ u8 pad12[0x2];
+-    /* 0x14 */ TexScreenExParam* p;
++    /* 0x14 */ NJPTR(TexScreenExParam) p;
+ } TexScreenExWork;
+ 
+@@ -214,6 +214,6 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 tick;
+-    /* 0x04 */ BtlActor* actor;
+-    /* 0x08 */ void* attach; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x04 */ NJPTR(BtlActor) actor;
++    /* 0x08 */ NJPTR(void) attach; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x0C */ f32 alpha;
+     /* 0x10 */ Vec3f from;
+@@ -222,6 +222,6 @@
+     /* 0x34 */ s16 frameIdx;
+     /* 0x36 */ u8 pad36[0x2];
+-    /* 0x38 */ Vec3f* pts;
+-    /* 0x3C */ ThunderParam* p;
++    /* 0x38 */ NJPTR(Vec3f) pts;
++    /* 0x3C */ NJPTR(ThunderParam) p;
+ } ThunderWork;
+ 
+@@ -246,11 +246,11 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 tick;
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ f32 alpha;
+     /* 0x0C */ s16 frameIdx;
+     /* 0x0E */ u8 pad0E[0x2];
+     /* 0x10 */ s32 released;
+-    /* 0x14 */ TexScreenParam* p;
+-    /* 0x18 */ TexScreenParam* copy;
++    /* 0x14 */ NJPTR(TexScreenParam) p;
++    /* 0x18 */ NJPTR(TexScreenParam) copy;
+ } TexScreenWork;
+ 
+@@ -275,5 +275,5 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* owner;
++    /* 0x04 */ NJPTR(BtlActor) owner;
+     /* 0x08 */ f32 alpha;
+     /* 0x0C */ f32 depth;
+@@ -281,5 +281,5 @@
+     /* 0x12 */ s16 fadeAt;
+     /* 0x14 */ u8 pad14[0x4C];
+-    /* 0x60 */ PutCopyModelParam* p;
++    /* 0x60 */ NJPTR(PutCopyModelParam) p;
+ } PutCopyModelWork;
+ 
+@@ -320,6 +320,6 @@
+     /* 0x002 */ s16 tick;
+     /* 0x004 */ f32 angle;       /* orbit angle, degrees */
+-    /* 0x008 */ BtlActor* unit;
+-    /* 0x00C */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x008 */ NJPTR(BtlActor) unit;
++    /* 0x00C */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x010 */ f32 alpha;
+     /* 0x014 */ s16 idx;
+@@ -327,5 +327,5 @@
+     /* 0x018 */ f32 texFrame;
+     /* 0x01C */ Vec3f pos;
+-    /* 0x028 */ NJS_OBJECT* uv; /* from btlNodeGetRootModel */
++    /* 0x028 */ NJPTR(NJS_OBJECT) uv; /* from btlNodeGetRootModel */
+     /* 0x02C */ HitWeaponParam p;
+ } HitWeaponWork;
+@@ -354,6 +354,6 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* unit;
+-    /* 0x08 */ void* mtx;
++    /* 0x04 */ NJPTR(BtlActor) unit;
++    /* 0x08 */ NJPTR(void) mtx;
+     /* 0x0C */ u8 pad0C[0x4];
+     /* 0x10 */ u32 flags; /* bit 31: stopped sampling (fading out) */
+@@ -361,6 +361,6 @@
+     /* 0x15 */ u8 pad15;
+     /* 0x16 */ s16 tex;
+-    /* 0x18 */ Vec3f* tips;
+-    /* 0x1C */ Vec3f* roots;
++    /* 0x18 */ NJPTR(Vec3f) tips;
++    /* 0x1C */ NJPTR(Vec3f) roots;
+     /* 0x20 */ PolyBordParam p;
+ } PolyBordWork;
+@@ -391,9 +391,9 @@
+     /* 0x04 */ s16 scaleCount;
+     /* 0x06 */ u8 pad06[0x2];
+-    /* 0x08 */ BtlActor* unit;
++    /* 0x08 */ NJPTR(BtlActor) unit;
+     /* 0x0C */ f32 alpha;
+     /* 0x10 */ BtlQuadUv uv;
+     /* 0x20 */ Vec3f corner[4];
+-    /* 0x50 */ PolyWallParam* p;
++    /* 0x50 */ NJPTR(PolyWallParam) p;
+ } PolyWallWork;
+ 

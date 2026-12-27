@@ -1,0 +1,41 @@
+index 4705fba2737f3a3551e477b7c3d99c1e9e917b69
+--- a/src/game/save/w_memdrv_init.c
++++ b/src/game/save/w_memdrv_init.c
+@@ -34,6 +34,6 @@
+ 
+ typedef struct TplDesc {
+-    TplImg* img;
+-    TplPal* pal;
++    NJPTR(TplImg) img;
++    NJPTR(TplPal) pal;
+ } TplDesc;
+ 
+@@ -41,5 +41,5 @@
+     /* 0x00 */ u32 magic;
+     /* 0x04 */ u32 count;
+-    /* 0x08 */ TplDesc* desc;
++    /* 0x08 */ NJPTR(TplDesc) desc;
+ } TplFile;
+ 
+@@ -140,11 +140,12 @@
+     u16 i;
+ 
++    TPL_LOAD(tpl);
+     if (tpl->magic != 0x0020AF30) {
+         sysPanic("w_memdrv.c", 0x161, "invalid version number for texture palette");
+     }
+-    tpl->desc = (TplDesc*)((u32)tpl->desc + (u32)tpl);
++    tpl->desc = (NJPTR(TplDesc))((u32)tpl->desc + (u32)tpl);
+     for (i = 0; i < tpl->count; i++) {
+         if (TPL_DESC(tpl)[i].img != 0) {
+-            TPL_DESC(tpl)[i].img = (TplImg*)((u32)TPL_DESC(tpl)[i].img + (u32)tpl);
++            TPL_DESC(tpl)[i].img = (NJPTR(TplImg))((u32)TPL_DESC(tpl)[i].img + (u32)tpl);
+             if (TPL_IMG(tpl, i)->bound == 0) {
+                 TPL_IMG(tpl, i)->data = (u32)tpl + TPL_IMG(tpl, i)->data;
+@@ -153,5 +154,5 @@
+         }
+         if (TPL_DESC(tpl)[i].pal != 0) {
+-            TPL_DESC(tpl)[i].pal = (TplPal*)((u32)TPL_DESC(tpl)[i].pal + (u32)tpl);
++            TPL_DESC(tpl)[i].pal = (NJPTR(TplPal))((u32)TPL_DESC(tpl)[i].pal + (u32)tpl);
+             if (TPL_PAL(tpl, i)->bound == 0) {
+                 TPL_PAL(tpl, i)->data = (u32)tpl + TPL_PAL(tpl, i)->data;

@@ -1,0 +1,10 @@
+index 8c5f88d2fbe596916c6b65ae3cdf1d4e9f16aaa1
+--- a/include/game/gfx/gfx_icon.h
++++ b/include/game/gfx/gfx_icon.h
+@@ -11,5 +11,5 @@
+ typedef struct IconWork {
+     /* 0x00 */ IconPlate* plate;
+-    /* 0x04 */ void* texList;
++    /* 0x04 */ NJPTR(void) texList;
+     /* 0x08 */ u32 tex; /* -1 = not found */
+     /* 0x0C */ SprJob spr; /* what is drawn, with `frame` as its picture */

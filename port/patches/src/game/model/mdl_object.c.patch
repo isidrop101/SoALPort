@@ -1,0 +1,31 @@
+index 9244f263bf60501d3cac90f237f7a117382f216e
+--- a/src/game/model/mdl_object.c
++++ b/src/game/model/mdl_object.c
+@@ -527,5 +527,5 @@
+             renderStatePush(&rs);
+             shadowModel = ent->model;
+-            if (njChunkAdvancePastHeader((void**)&shadowModel) != 0) {
++            if (njChunkAdvancePastHeader((NJPTR(void)*)&shadowModel) != 0) {
+                 shadowRect.x = mdlZero;
+                 mdlChunkLastData = shadowModel;
+@@ -538,5 +538,5 @@
+             modelRenderStatePush(ent);
+             deferredModel = ent->model;
+-            if (njChunkAdvancePastHeader((void**)&deferredModel) != 0) {
++            if (njChunkAdvancePastHeader((NJPTR(void)*)&deferredModel) != 0) {
+                 mdlLightLevel = -1;
+                 mdlChunkLastData = deferredModel;
+@@ -693,5 +693,5 @@
+     }
+     mdlChunkLastData = model;
+-    njChunkAdvancePastHeader((void**)&model);
++    njChunkAdvancePastHeader((NJPTR(void)*)&model);
+     sysHookCall0(model);
+     if (shapes == NULL) {
+@@ -742,5 +742,5 @@
+     }
+     mdlChunkLastData = model;
+-    njChunkAdvancePastHeader((void**)&model);
++    njChunkAdvancePastHeader((NJPTR(void)*)&model);
+     motion = njChunkSkipHeader(motion);
+     if ((drawClass & 0x7F) >= 5 && mdlLightLevelRender != -1) {

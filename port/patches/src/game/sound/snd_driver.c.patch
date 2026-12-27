@@ -1,0 +1,47 @@
+index 7f15a56dacf1a07d8f079d5196dfb855be958d79
+--- a/src/game/sound/snd_driver.c
++++ b/src/game/sound/snd_driver.c
+@@ -453,9 +453,9 @@
+     data = req->data;
+     /* the bank image is disc data: big-endian section offsets */
+-    pool = data + *(u16*)(data + 0) * 4;
+-    sdir = data + *(u16*)(data + 4) * 4;
+-    proj = data + *(u16*)(data + 2) * 4;
++    pool = data + BE16(*(u16*)(data + 0)) * 4;
++    sdir = data + BE16(*(u16*)(data + 4)) * 4;
++    proj = data + BE16(*(u16*)(data + 2)) * 4;
+     req->groupId = proj[5] + (proj[4] << 8);
+-    off = *(u32*)(proj + 0x24);
++    off = BE32(*(u32*)(proj + 0x24));
+     req->firstSongId = (proj + off)[1] + (proj[off] << 8);
+     sndPushGroup(proj, (u16)req->groupId, (u32)req->buffer, sdir, pool);
+@@ -840,5 +840,5 @@
+             sndAuxCallbackUpdateSettingsReverbHI(&sndAuxReverb);
+             song = gSndSeqPlaying.ids[gSndSeqPlaying.next * 2 + 1];
+-            off = ((u16*)rec->data)[song + 3] * 4; /* the bank's song table is disc data */
++            off = BE16(((u16*)rec->data)[song + 3]) * 4; /* the bank's song table is disc data */
+             if (off < 0x100) {
+                 gSndSeqPlaying.count = 0;
+@@ -1017,5 +1017,5 @@
+     sndAuxCallbackUpdateSettingsReverbHI(&sndAuxReverb);
+ 
+-    off = *(u16*)(rec->data + idx * 2 + 6) * 4; /* the bank's song table is disc data */
++    off = BE16(*(u16*)(rec->data + idx * 2 + 6)) * 4; /* the bank's song table is disc data */
+     if (off < 0x100) {
+         return 0;
+@@ -1841,11 +1841,11 @@
+     memcpy(&gSndVoice[slot].left.adpcm, sndDspHeader[slot][0].coef, 0x20);
+     gSndVoice[slot].left.path = sndStreamNameL[slot];
+-    gSndVoice[slot].left.rate = sndDspHeader[slot][0].rate;
+-    gSndVoice[slot].left.size = (sndDspHeader[slot][0].nibbles >> 1) & ~0x1F;
++    gSndVoice[slot].left.rate = BE32(sndDspHeader[slot][0].rate);
++    gSndVoice[slot].left.size = (BE32(sndDspHeader[slot][0].nibbles) >> 1) & ~0x1F;
+     gSndVoice[slot].left.offset = 0x60;
+     memcpy(&gSndVoice[slot].right.adpcm, sndDspHeader[slot][1].coef, 0x20);
+     gSndVoice[slot].right.path = sndStreamNameR[slot];
+-    gSndVoice[slot].right.rate = sndDspHeader[slot][1].rate;
+-    gSndVoice[slot].right.size = (sndDspHeader[slot][1].nibbles >> 1) & ~0x1F;
++    gSndVoice[slot].right.rate = BE32(sndDspHeader[slot][1].rate);
++    gSndVoice[slot].right.size = (BE32(sndDspHeader[slot][1].nibbles) >> 1) & ~0x1F;
+     gSndVoice[slot].right.offset = 0x60;
+     return slot + 0x10;

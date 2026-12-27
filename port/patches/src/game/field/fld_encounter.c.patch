@@ -1,0 +1,39 @@
+index 5f948fb109a6f62267ba3b025b64e2d0e62769c0
+--- a/src/game/field/fld_encounter.c
++++ b/src/game/field/fld_encounter.c
+@@ -115,6 +115,6 @@
+         ect = fldEncEct;
+         enp = fldEncEnp;
+-        ect = (u8*)ect + ENC_OFS(ect, 0, band);
+-        enp = (u8*)enp + ENC_OFS(enp, -1, region);
++        ect = (u8*)ect + BE32(ENC_OFS(ect, 0, band));
++        enp = (u8*)enp + BE32(ENC_OFS(enp, -1, region));
+     }
+     if (ect != fldEncEctCur || enp != fldEncEnpCur) {
+@@ -207,4 +207,8 @@
+     }
+ }
++
++/* PC: the roll's final factor is a literal of this file in src/; here it is a variable with its DOL name, because
++ * port/sdk/encounter.c (battle on B, no random encounters) writes it. */
++f32 lbl_80349008 = 0.5f;
+ 
+ s32 fldEncountRoll(void) {
+@@ -289,5 +293,5 @@
+                 danger = 0.0f;
+             }
+-            danger *= 0.5f;
++            danger *= lbl_80349008;
+             roll = 100.0f * ((1.0f / 32768.0f) * rand()) - 50.0f;
+             if (roll < 0.0f) {
+@@ -395,7 +399,10 @@
+         fldEncEnp = fioReadFile(enp);
+         if (fldAreaCur.number != 0x63) {
++            BTL_LOAD_ECT(fldEncEct);
++            BTL_LOAD_ENP(fldEncEnp, 0x54);
+             fldEncEnpCur = fldEncEnp;
+             fldEncEctCur = fldEncEct;
+         } else {
++            BTL_LOAD_WMAP_ENC(fldEncEct, fldEncEnp);
+         }
+     } else if (fioFileExists(enp) == 1) {

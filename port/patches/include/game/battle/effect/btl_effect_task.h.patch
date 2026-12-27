@@ -1,0 +1,19 @@
+index 770b8af14bce7738dd4c65adb02b36a604f5edf2
+--- a/include/game/battle/effect/btl_effect_task.h
++++ b/include/game/battle/effect/btl_effect_task.h
+@@ -60,6 +60,6 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 tick;
+-    /* 0x04 */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
+-    /* 0x08 */ BtlActor* unit;
++    /* 0x04 */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x08 */ NJPTR(BtlActor) unit;
+     /* 0x0C */ f32 alpha;
+     /* 0x10 */ s16 idx;
+@@ -72,5 +72,5 @@
+     /* 0x30 */ s16 life;
+     /* 0x32 */ u8 pad32[0x2];
+-    /* 0x34 */ EmitParam* p;
++    /* 0x34 */ NJPTR(EmitParam) p;
+ } EmitWork;
+ 

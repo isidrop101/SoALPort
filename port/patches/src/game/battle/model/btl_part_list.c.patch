@@ -1,0 +1,10 @@
+index a62a888ba076bb465ebca54d9e92c417529330fd
+--- a/src/game/battle/model/btl_part_list.c
++++ b/src/game/battle/model/btl_part_list.c
+@@ -73,5 +73,5 @@
+     }
+     if (btlPartList[(s16)actor] == NULL) {
+-        memAllocClear(&btlPartList[(s16)actor], 0x14, 0);
++        memAllocClear(&btlPartList[(s16)actor], sizeof(PartNode), 0);
+         if (btlPartList[(s16)actor] == NULL) {
+             return 0;

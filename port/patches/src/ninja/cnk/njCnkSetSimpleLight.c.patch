@@ -1,0 +1,20 @@
+index 361f847091e53ddc4b1a409be208bdc51a29f3a2
+--- a/src/ninja/cnk/njCnkSetSimpleLight.c
++++ b/src/ninja/cnk/njCnkSetSimpleLight.c
+@@ -3,12 +3,13 @@
+ #include "ninja/cnk_light_set.h"
+ 
+-/* Set a directional light: a place very far away (2 to the 20th) against the direction. */
++#include "dolphin/gx.h"
+ 
++/* PC: the f32 parameters of src/, without reading the direction back. */
+ void njCnkSetSimpleLight(f32 x, f32 y, f32 z) {
+     njCnkLightCtx.dir.x = x;
+     njCnkLightCtx.dir.y = y;
+     njCnkLightCtx.dir.z = z;
+-    GXInitLightPos(&njCnkSimpleLightObj, 1048576.0f * -njCnkLightCtx.dir.x,
+-                1048576.0f * -njCnkLightCtx.dir.y, 1048576.0f * -njCnkLightCtx.dir.z);
++    GXInitLightPos(&njCnkSimpleLightObj, 1048576.0f * -(f32)x, 1048576.0f * -(f32)y,
++                1048576.0f * -(f32)z);
+     GXInitSpecularDir(&njCnkSimpleSpecLightObj, x, y, z);
+ }

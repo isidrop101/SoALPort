@@ -1,0 +1,10 @@
+index a82c3124f67076d7bba314589e27936c0a0d3285
+--- a/src/game/battle/effect/btl_effect_cmd_pause_range.c
++++ b/src/game/battle/effect/btl_effect_cmd_pause_range.c
+@@ -44,5 +44,5 @@
+     case 1:
+         for (i = 0; i < rec->count; i++) {
+-            rec->at[i] = rec->cmd->start + (rand() % rec->cmd->startRand);
++            rec->at[i] = rec->cmd->start + PPCMOD(rand(), rec->cmd->startRand);
+         }
+         task->hdr.state = 2;

@@ -1,0 +1,43 @@
+index 4a0d68a1eca28123e0d6a3bc3a44ee76d88828bb
+--- a/include/game/field/object/fld_obj.h
++++ b/include/game/field/object/fld_obj.h
+@@ -30,5 +30,5 @@
+ /* one of the models of a placed object, with its own textures */
+ typedef struct FldSub {
+-    /* 0x00 */ void* model;
++    /* 0x00 */ NJPTR(void) model;
+     /* 0x04 */ u8 pad04[0x4];
+     /* 0x08 */ ResList texList;
+@@ -37,5 +37,5 @@
+ typedef struct FldSubList {
+     /* 0x00 */ s32 n;
+-    /* 0x04 */ FldSub* e[1];
++    /* 0x04 */ NJPTR(FldSub) e[1];
+ } FldSubList;
+ 
+@@ -48,12 +48,12 @@
+     /* 0x04 */ s32 id;
+     /* 0x08 */ u8 pad08[0x8];
+-    /* 0x10 */ FldArgs* args;
+-    /* 0x14 */ FldSubList* subs; /* its models */
+-    /* 0x18 */ FldArgs* link; /* non-empty: a chained object, see fldObjSpawnFile */
+-    /* 0x1C */ FldArgs* argsB; /* its motions, shape motions */
+-    /* 0x20 */ ResList* texList; /* its textures */
++    /* 0x10 */ NJPTR(FldArgs) args;
++    /* 0x14 */ NJPTR(FldSubList) subs; /* its models */
++    /* 0x18 */ NJPTR(FldArgs) link; /* non-empty: a chained object, see fldObjSpawnFile */
++    /* 0x1C */ NJPTR(FldArgs) argsB; /* its motions, shape motions */
++    /* 0x20 */ NJPTR(ResList) texList; /* its textures */
+     /* 0x24 */ char name[0x10]; /* object class name (fldObjClassTable key) */
+     /* 0x34 */ s32 sight; /* the stamp of the last frame it was in sight (fldSightVisible) */
+-    /* 0x38 */ void* obj; /* written at run time: the spawned task */
++    /* 0x38 */ NJPTR(void) obj; /* written at run time: the spawned task */
+     /* 0x3C */ u8 pad3C[0x8];
+     /* 0x44 */ f32 x;
+@@ -71,5 +71,5 @@
+ typedef struct FldObjFile {
+     /* 0x00 */ s32 count;
+-    /* 0x04 */ FldObjRec* recs;
++    /* 0x04 */ NJPTR(FldObjRec) recs;
+     /* 0x08 */ s32 unk08;
+     /* 0x0C */ s32 unk0C;

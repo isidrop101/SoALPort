@@ -1,0 +1,11 @@
+index e16961d583eb13b368dcd538279289686fea7ddd
+--- a/include/dolphin/os.h
++++ b/include/dolphin/os.h
+@@ -14,5 +14,7 @@
+ 
+ /* The variables of the OS at the start of memory. They start at 0x80000000. */
++#ifndef OS_BASE_CACHED
+ #define OS_BASE_CACHED 0x80000000
++#endif
+ #define OSPhysicalToCached(paddr) ((void*)(OS_BASE_CACHED + (paddr)))
+ 

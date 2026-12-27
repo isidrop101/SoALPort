@@ -1,0 +1,24 @@
+index 963dd01dc916cffb9deebd6bf0e7f4042c901bdf
+--- a/src/game/field/fld_quick_menu.c
++++ b/src/game/field/fld_quick_menu.c
+@@ -73,5 +73,5 @@
+ 
+ typedef struct FldMenuColor {
+-    u8 a, r, g, b; /* the colour of the label, read as one word, 0xAARRGGBB */
++    ARGB_FIELDS(a, r, g, b); /* the colour of the label, read as one word, 0xAARRGGBB */
+ } FldMenuColor;
+ 
+@@ -116,5 +116,5 @@
+ 
+ /* The layout table, found again from the base of the resources at each access */
+-#define QMENU_RES(base) ((FldMenuRes*)((base) + 0x13EC))
++#define QMENU_RES(base) LBL_ALT((FldMenuRes*)((base) + 0x13EC), (FldMenuRes*)fldQmenuResBlk.spr)
+ 
+ void fldQmenuDraw(FldMenu* menu) {
+@@ -137,5 +137,5 @@
+     sysTextSetScale(1.0f, 1.0f);
+     ofs = QMENU_RES(base)->textOfs;
+-    text = QMENU_RES(base)->text;
++    text = LBL_ALT(QMENU_RES(base)->text, (const char**)fldQmenuText);
+     for (i = 0; i < 3; i++) {
+         if (menu->flags[i] != 0) {

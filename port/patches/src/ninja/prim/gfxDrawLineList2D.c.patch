@@ -1,0 +1,18 @@
+index f4cf8c825dce42b5847066b918fb191bac0636c2
+--- a/src/ninja/prim/gfxDrawLineList2D.c
++++ b/src/ninja/prim/gfxDrawLineList2D.c
+@@ -23,12 +23,8 @@
+         x0 = *(const f32*)(v + 0x0);
+         y0 = *(const f32*)(v + 0x4);
+-        GXWGFifo.f32 = x0;
+-        GXWGFifo.f32 = y0;
+-        GXWGFifo.f32 = depth;
++        GXPosition3f32(x0, y0, depth); /* PC: raw FIFO stores -> GXVert */
+         x1 = *(const f32*)(v + 0x8);
+         y1 = *(const f32*)(v + 0xC);
+-        GXWGFifo.f32 = x1;
+-        GXWGFifo.f32 = y1;
+-        GXWGFifo.f32 = depth;
++        GXPosition3f32(x1, y1, depth);
+         v += 0x10;
+     }

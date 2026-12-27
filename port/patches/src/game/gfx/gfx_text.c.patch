@@ -1,0 +1,75 @@
+index 17a4bc04a41aaa8a76d629d64fa79b5ede84a817
+--- a/src/game/gfx/gfx_text.c
++++ b/src/game/gfx/gfx_text.c
+@@ -46,4 +46,8 @@
+ 
+ void sysTextDrawNode(SysText* t);
++/* PC: sysTextFlush calls sysTextDrawNode inside this file, and GNU ld's --wrap only rewrites calls from other files;
++   it calls the port's hook directly (port/sdk/widescreen.c: the HUD text tag per node; its __real_ is this file's
++   sysTextDrawNode).  wrapcheck: routed sysTextDrawNode */
++void __wrap_sysTextDrawNode(SysText* t);
+ 
+ extern SysTextAttr sysTextAttr;
+@@ -76,5 +80,5 @@
+         do {
+             t = next;
+-            sysTextDrawNode(next);
++            __wrap_sysTextDrawNode(next);
+             next = next->next;
+             OSFreeToHeap(resNodeHeap, t);
+@@ -98,4 +102,10 @@
+ extern void* sysTextGlyphRing; /* 0x120 bytes per slot */
+ 
++/* PC: Aurora records the glyph texture's POINTER at GXLoadTexObj and reads the bytes when the frame's
++   FIFO is processed, after the whole frame has been staged.  The GC's ring has 512 slots (0x1FF mask,
++   sysTextGlyphRing); a screen that draws more glyphs than that (the target window of an item) reuses slots within
++   one frame, and its first strings would show the last glyphs.  The host ring has 4096 slots. */
++#define SOA_GLYPH_SLOTS 0x1000
++static u8 sysTextHostRing[SOA_GLYPH_SLOTS * 0x120] __attribute__((aligned(32)));
+ extern SysFont* sysFontData;
+ 
+@@ -130,5 +140,5 @@
+ 
+     z = sysPrioToZ(p->z);
+-    tex = (u8*)sysTextGlyphRing + sysTextGlyphSlot * 0x120;
++    tex = sysTextHostRing + sysTextGlyphSlot * 0x120;
+     if (sysFontState >= 3) {
+         sysTextBuildQuad(0, c, &p->x, 24.0f, 24.0f, sysTextQuad, px, py);
+@@ -191,5 +201,5 @@
+     GXEnd();
+     sysTextGlyphSlot++;
+-    sysTextGlyphSlot &= 0x1FF;
++    sysTextGlyphSlot &= SOA_GLYPH_SLOTS - 1;
+ }
+ 
+@@ -212,8 +222,8 @@
+ 
+         *(u32*)&sysTextLastColor = t->attr.color;
+-        dst[0] = src[1];
+-        dst[1] = src[2];
+-        dst[2] = src[3];
+-        dst[3] = src[0];
++        dst[0] = src[ARGB_B(1)];
++        dst[1] = src[ARGB_B(2)];
++        dst[2] = src[ARGB_B(3)];
++        dst[3] = src[ARGB_B(0)];
+     }
+     p = t->attr.param;
+@@ -928,10 +938,17 @@
+     }
+     if (ok) {
++        BE_FIX32(f->banks);
++        BE_FIX32(f->numBanks);
+         f->banks = (SysFontBank*)((u8*)f->banks + (uptr)f);
+         bank = f->banks;
+         for (i = 0; i < f->numBanks; i++) {
++            BE_FIX32(bank->glyphs);
++            BE_FIX32(bank->count);
+             bank->glyphs = (SysFontGlyph*)((u8*)bank->glyphs + (uptr)f);
+             g = bank->glyphs;
+             for (j = 0; j < bank->count; j++) {
++                BE_FIX16(g->rle);
++                BE_FIX16(g->unused02);
++                BE_FIX32(g->data);
+                 g->data = (u8*)g->data + (uptr)f;
+                 g++;

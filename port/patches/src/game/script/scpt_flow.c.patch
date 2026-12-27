@@ -1,0 +1,16 @@
+index fe06e3b483892c3aa7b43593d01092cd94fe6684
+--- a/src/game/script/scpt_flow.c
++++ b/src/game/script/scpt_flow.c
+@@ -203,5 +203,5 @@
+ 
+     if (dist > 0x10000 && dist < 0xFFFF0000) {
+-        __stwbrx(dist, p, 0);
++        SCPT_STWBRX(dist, p);
+     }
+     p += ((s32)(*(u32*)p & ~3));
+@@ -647,4 +647,5 @@
+         fioRead(file, src, len);
+         fioClose(file);
++        SCT_LOAD(src, size);
+         gScpt.labelCount = *(u32*)(src + 8);
+         src += 0xC;

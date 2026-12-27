@@ -1,0 +1,26 @@
+index 481f238ba413cb965f687c81077674b474f35f0c
+--- a/include/game/data/misc.h
++++ b/include/game/data/misc.h
+@@ -38,6 +38,6 @@
+ 
+ typedef struct NjCnkModelData {
+-    /* 0x00 */ CloudVertexListData* vlist;
+-    /* 0x04 */ u16* plist;
++    /* 0x00 */ NJPTR(CloudVertexListData) vlist;
++    /* 0x04 */ NJPTR(u16) plist;
+     /* 0x08 */ f32 center[3];
+     /* 0x14 */ f32 r;
+@@ -46,10 +46,10 @@
+ typedef struct NjObjectData {
+     /* 0x00 */ u32 evalflags;
+-    /* 0x04 */ NjCnkModelData* model;
++    /* 0x04 */ NJPTR(NjCnkModelData) model;
+     /* 0x08 */ f32 pos[3];
+     /* 0x14 */ s32 ang[3];
+     /* 0x20 */ f32 scl[3];
+-    /* 0x2C */ void* child;
+-    /* 0x30 */ void* sibling;
++    /* 0x2C */ NJPTR(void) child;
++    /* 0x30 */ NJPTR(void) sibling;
+     /* 0x34 */ f32 re; /* real part, when evalflags says `ang` is a quaternion */
+ } NjObjectData; /* 0x38 */

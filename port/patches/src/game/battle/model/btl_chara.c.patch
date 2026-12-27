@@ -1,0 +1,59 @@
+index a93c1072ac258569c36ce3119c64ced5c62fb211
+--- a/src/game/battle/model/btl_chara.c
++++ b/src/game/battle/model/btl_chara.c
+@@ -2098,8 +2098,12 @@
+             rec = memAlloc(2 * sizeof(BtlRec));
+             memcpy(rec, src, sizeof(BtlRec));
++            BE_FIX32(rec->size);
++            BE_FIX16(rec->id);
++            BE_FIX16(rec->kind);
+             ents = (BtlActionEnt*)(src + 0x10); /* the entries follow the header */
+             copy = memAlloc((rec->size + 1) * 0x18);
+             memcpy(copy, ents, rec->size * 0x18);
+             ents = copy;
++            BTL_LOAD_STDENTS(ents, rec->size);
+             ents[rec->size].code = 0x26;
+             ents[rec->size].kind = 3;
+@@ -2149,6 +2153,10 @@
+             file = fioOpen(path);
+             fioRead(file, rec, sizeof(BtlRec));
++            BE_FIX32(rec->size);
++            BE_FIX16(rec->id);
++            BE_FIX16(rec->kind);
+             ents = memAlloc((rec->size + 1) * 0x18);
+             fioRead(file, ents, rec->size * 0x18);
++            BTL_LOAD_STDENTS(ents, rec->size);
+             ents[rec->size].code = 0x26;
+             ents[rec->size].kind = 3;
+@@ -2312,6 +2320,6 @@
+         actor->hdr.state = 1;
+         btlActorGridPlace(actor);
+-        njObjectClone(work->inst.res->nodeState, (void*)&chr->object);
+-        njObjectClone(work->inst.res->nodeState, (void*)&chr->object2);
++        NJOBJCLONE(work->inst.res->nodeState, chr->object);
++        NJOBJCLONE(work->inst.res->nodeState, chr->object2);
+         chr->action = 1;
+         btlCharFirstAction(work);
+@@ -2320,5 +2328,5 @@
+     case 1:
+         btlActorResumeQueued(actor);
+-        chr->step(actor);
++        NJP(BtlStepFn, chr->step)(actor);
+         if (chr->flags & 0x400000) {
+             actor->hdr.state = 2;
+@@ -2566,6 +2574,6 @@
+         actor->hdr.state = 1;
+         btlActorGridPlace(actor);
+-        njObjectClone(work->inst.res->nodeState, (void*)&chr->object);
+-        njObjectClone(work->inst.res->nodeState, (void*)&chr->object2);
++        NJOBJCLONE(work->inst.res->nodeState, chr->object);
++        NJOBJCLONE(work->inst.res->nodeState, chr->object2);
+         chr->height = btlActorHeight(chr->unit, &topPos);
+         chr->action = 1;
+@@ -2575,5 +2583,5 @@
+     case 1:
+         btlCharPickAction(actor);
+-        chr->step(actor);
++        NJP(BtlStepFn, chr->step)(actor);
+         if ((chr->flags & 0x400000) && !(chr->flags50 & 0x80000)) {
+             actor->hdr.state = 2;

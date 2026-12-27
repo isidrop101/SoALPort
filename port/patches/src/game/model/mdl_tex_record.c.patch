@@ -1,0 +1,236 @@
+index 9e5b03e6ab794801d785e7d935dbd9e91cd982a6
+--- a/src/game/model/mdl_tex_record.c
++++ b/src/game/model/mdl_tex_record.c
+@@ -1,3 +1,4 @@
+ #include "types.h"
++#include <string.h>
+ #include "dolphin/os.h"
+ #include "ninja/texture.h"
+@@ -53,5 +54,5 @@
+ /* What recRegisterGvr hands to the loader; the first word points at the picture. */
+ typedef struct DataRef {
+-    /* 0x00 */ s8* data;
++    /* 0x00 */ NJPTR(s8) data;
+ } DataRef;
+ 
+@@ -183,7 +184,7 @@
+             u32 key = recNextHandle;
+ 
+-            resImageSet(desc, img->data, img->format, img->width, img->height);
++            resImageSet(desc, img->data, BE32(img->format), BE16(img->width), BE16(img->height));
+             resEntSet(&entry->owner, desc, key, 0x40800000);
+-            entry->owner.rec = recAcquire(key, img->format, img->width, img->height);
++            entry->owner.rec = recAcquire(key, BE32(img->format), BE16(img->width), BE16(img->height));
+             ret = entry->owner.rec != NULL ? 1 : -1;
+         } else {
+@@ -244,6 +245,7 @@
+     char* p;
+ 
+-    entries = (Entry*)(b->texTable + (uptr)b);
+-    count = *((s32*)entries)++;
++    p = (char*)(b->texTable + (uptr)b);
++    count = *(s32*)p;
++    entries = (Entry*)(p + 4); /* PC: the original steps a cast of `entries` */
+     language = gameEventBlock.language;
+     entry = &entries[idx];
+@@ -343,7 +345,139 @@
+     q[3].color = col;
+ 
+-    resMgrBind(0x1869E);
++    CAPTURE_BIND(0x1869E);
+     gfxDrawTexture2D(q, 4, 1);
+     renderStatePop(NULL);
++}
++
++/* The screen capture gets its own buffer; on the GameCube it shares one with a sprite atlas.
++ *
++ * The scratch resource (id 0x1869E, 1024x512, resCtx) holds the atlas of the quick menu and the main menu's windows, and is also the
++ * destination of screenCaptureCopy.  The EFB copy only fills its top-left 640x480, so on the GameCube both fit in the one buffer.
++ * Aurora maps a copy destination to a render texture for good (copyTextures[dest]), and the copy covers the whole texture: the atlas
++ * would be lost, and the menus would draw the frozen frame.
++ * So the copy goes to s_alias, and the places that READ the capture bind it through CAPTURE_BIND (include/hooks/be.h) =
++ * soa_capture_bind: the resource's descriptor points at s_alias for that one bind.  The atlas stays an ordinary memory texture at
++ * the real buffer.  gGfxState.curId is invalidated before and after so the resource cache never serves one texture for the other. */
++s32 resMgrFind(u32 id);
++static unsigned char s_alias[0x200000] __attribute__((aligned(32)));
++
++void* soa_capture_alias(void) { return s_alias; }
++
++/* Aurora's copy stretches the 640x480 source rect over the WHOLE destination texture (1024x512), and the rect cannot be enlarged
++ * (map_logical_scissor clamps it to the target); the game addresses the capture as the top-left 640x480 of that texture (u1 = 0.625,
++ * v1 = 0.9375).  Every reader draws the capture right after its CAPTURE_BIND with one gfxDrawTexture2D: scaling that draw's u/v by
++ * 1/0.625, 1/0.9375 gives the whole frame 1:1. */
++static int s_capture_pending;
++
++void __real_gfxDrawTexture2D(void* v, s32 n, s32 mode);
++void __wrap_gfxDrawTexture2D(void* v, s32 n, s32 mode) {
++    if (s_capture_pending) {
++        float tmp[8 * 6];
++        s_capture_pending = 0;
++        if (n > 0 && n <= 8) {
++            int i;
++            memcpy(tmp, v, (size_t)n * 24);
++            for (i = 0; i < n; i++) {
++                tmp[i * 6 + 3] *= 1.6f;       /* u / 0.625 */
++                tmp[i * 6 + 4] *= 1.0f / 0.9375f; /* v / 0.9375 */
++            }
++            __real_gfxDrawTexture2D(tmp, n, mode);
++            return;
++        }
++    }
++    __real_gfxDrawTexture2D(v, n, mode);
++}
++
++/* the battle's screen quads (btlDrawScreenQuadAtDepth) draw the capture as a textured strip with the same u/v convention. */
++void __real_gfxDrawTexStrip(const unsigned char* v, s32 n, s32 alphaTest);
++void __wrap_gfxDrawTexStrip(const unsigned char* v, s32 n, s32 alphaTest) {
++    if (s_capture_pending) {
++        unsigned char tmp[8 * 24];
++        s_capture_pending = 0;
++        if (n > 0 && n <= 8) {
++            int i;
++            memcpy(tmp, v, (size_t)n * 24);
++            for (i = 0; i < n; i++) {
++                float* uv = (float*)(tmp + i * 24 + 12);
++                uv[0] *= 1.6f;
++                uv[1] *= 1.0f / 0.9375f;
++            }
++            __real_gfxDrawTexStrip(tmp, n, alphaTest);
++            return;
++        }
++    }
++    __real_gfxDrawTexStrip(v, n, alphaTest);
++}
++
++void soa_capture_bind(unsigned int id) {
++    s32 i = resMgrFind(id);
++    ResMgrObj* o;
++    void* save;
++    if (i < 0) return;
++    o = resMgrEnt[i].obj;
++    save = o->desc.buf;
++    o->desc.buf = s_alias;
++    gGfxState.curId = -2; /* never a real id: force the GX work */
++    resMgrBind(id);
++    o->desc.buf = save;
++    gGfxState.curId = -2; /* the next bind of this id (the sprites) must re-init from the real buffer */
++    s_capture_pending = 1;
++}
++
++/* The encounter transition (fldMovStep / fldCloudDraw, the swirl that tears the frozen frame apart) draws the capture
++ * through the chunk-model path (resMgrSetList(&resCtx) + njCnkEasyDrawObject), which binds the scratch resource by itself and would
++ * get the sprite atlas.  CAPTURE_SCOPE_BEGIN points the resource's descriptor at the alias for the whole scope (the chunk path
++ * rebinds it with resMgrSetNum on every draw, so a one-off bind is not enough); CAPTURE_SCOPE_END restores it.  While the scope is
++ * open the chunk path's texcoord generation (identity matrix) goes through a 1.6 x 1.0667 texture matrix, the same u/v correction
++ * that the 2D wrap above makes for the stretched copy. */
++static int s_capture_scope, s_capture_taken; /* taken: screenCaptureCopy ran at least once (the alias holds a frame) */
++static ResMgrObj* s_scope_obj;
++static void* s_scope_save;
++
++/* Scopes nest (fldMovStep's cloud object draw and fldCloudDraw may enclose each other): only the outermost BEGIN swaps the
++ * descriptor and only its END restores it.  s_capture_scope is the depth; s_scope_obj is NULL when the outer scope found no
++ * capture to show (resource missing, or no screenCaptureCopy yet), and then nothing is swapped or rescaled.
++ */
++void soa_capture_scope_begin(unsigned int id) {
++    s32 i;
++    if (s_capture_scope++ > 0) return;
++    i = resMgrFind(id);
++    s_scope_obj = (i < 0 || !s_capture_taken) ? NULL : resMgrEnt[i].obj;
++    if (s_scope_obj == NULL) return;
++    s_scope_save = s_scope_obj->desc.buf;
++    s_scope_obj->desc.buf = s_alias; /* every bind of the resource inside the scope (resMgrSetNum on each chunk draw) sees the capture */
++    gGfxState.curId = -2;
++}
++
++void soa_capture_scope_end(void) {
++    if (s_capture_scope == 0 || --s_capture_scope > 0) return;
++    if (s_scope_obj == NULL) return;
++    s_scope_obj->desc.buf = s_scope_save;
++    s_scope_obj = NULL;
++    gGfxState.curId = -2;
++}
++
++void __real_GXSetTexCoordGen2(GXTexCoordID dst, GXTexGenType func, GXTexGenSrc src, u32 mtx, GXBool normalize, u32 postmtx);
++void __wrap_GXSetTexCoordGen2(GXTexCoordID dst, GXTexGenType func, GXTexGenSrc src, u32 mtx, GXBool normalize, u32 postmtx) {
++    if (s_scope_obj != NULL && dst == GX_TEXCOORD0 && func == GX_TG_MTX2x4 && src == GX_TG_TEX0 && mtx == GX_IDENTITY) {
++        static const float scale[2][4] = {{1.6f, 0, 0, 0}, {0, 1.0f / 0.9375f, 0, 0}};
++        GXLoadTexMtxImm((void*)scale, GX_TEXMTX0, GX_MTX2x4);
++        mtx = GX_TEXMTX0;
++    }
++    __real_GXSetTexCoordGen2(dst, func, src, mtx, normalize, postmtx);
++}
++
++void soa_wide_copy_narrow(int on); /* port/sdk/widescreen.c */
++int soa_wide_wave_capture(void);   /* port/sdk/widescreen.c */
++
++/* Widescreen: the capture is drawn back as a 4:3 card by the encounter transition (it copies the middle 4:3), but the
++ * START menu (fldQmenuDim, run through fldDeferredSet) draws it back over the whole screen (screenCaptureDraw): that
++ * one copies the whole width, and its full-screen quad widens with it (widescreen.c, a wide EFB copy). */
++static int s_capture_full;
++void __real_fldQmenuDim(void);
++void __wrap_fldQmenuDim(void) {
++    s_capture_full = 1;
++    __real_fldQmenuDim();
++    s_capture_full = 0;
+ }
+ 
+@@ -353,13 +487,17 @@
+ 
+     t = ((ResMgrEnt*)RES_ENT(&resCtx, 0).id)->obj;
+-    buf = t->desc.buf;
++    s_capture_taken = 1;
++    buf = soa_capture_alias(); /* the copy gets its own buffer; t->desc.buf stays the sprite atlas */
+     resMgrSetList(&resCtx);
+     resMgrInvalidateTexRegion(0);
+     DCInvalidateRange(buf, 0x100000);
+     gpWaitDrawSync();
++    /* widescreen.c: a 4:3 card copies the middle 4:3 (above); the screen wave's capture (B046) and the START menu's are the whole width */
++    soa_wide_copy_narrow(!(s_capture_full || soa_wide_wave_capture()));
+     GXSetTexCopySrc(0, 0, gfxFbWidth, gfxEfbHeight);
+     t = ((ResMgrEnt*)RES_ENT(&resCtx, 0).id)->obj;
+-    GXSetTexCopyDst(t->desc.width, t->desc.height, (u16)t->desc.fmt, 0);
++    GXSetTexCopyDst(t->desc.width, t->desc.height, t->desc.fmt, 0);
+     GXCopyTex(buf, 1);
++    soa_wide_copy_narrow(0);
+     GXPixModeSync();
+     GXInvalidateTexAll();
+@@ -685,5 +823,5 @@
+         c.ent = (ResEnt*)((u8*)g->ent + off);
+ #endif
+-        s = *(char**)((u8*)g->ent + off);
++        s = *(NJPTR(char)*)((u8*)g->ent + off);
+         if (s == NULL) {
+             continue;
+@@ -904,4 +1042,6 @@
+ 
+ /* Texture `idx` of an image; returns its size in bytes, or its record when it was there already; 0 past the end. */
++void soa_mld_to_host(void* image); /* PC: port/sdk/loader_mld.c */
++
+ s32 recBindGvrEntry(s32 idx, FldObjFile* b) {
+     Entry* entries;
+@@ -917,4 +1057,11 @@
+     u32 handle;
+ 
++    /* PC: every MLD load route asks for entry 0 first -- convert the image then */
++    if (b == NULL) { /* a failed file open reaches here as NULL; the GC reads a garbage table at 0x10 */
++        return 0;
++    }
++    if (idx == 0) {
++        soa_mld_to_host(b);
++    }
+     /* `p` walks the bundle: over the count, over the table, over the padding */
+     p = (char*)(b->texTable + (uptr)b);
+@@ -935,5 +1082,5 @@
+ 
+ #ifdef VERSION_GEAP8P
+-    if (*(u32*)entries[idx].name == 'xxx_') {
++    if (BE32(*(u32*)entries[idx].name) == 'xxx_') {
+         saved = recLoadLanguageEntry(idx, b);
+     } else
+@@ -997,5 +1144,5 @@
+ 
+     /* the GVR header is disc data (big-endian) */
+-    resImageSet(desc, img->data, img->format, img->width, img->height);
++    resImageSet(desc, img->data, BE32(img->format), BE16(img->width), BE16(img->height));
+     resEntSet(p, desc, magic, 0x40800000);
+ 

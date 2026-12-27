@@ -1,0 +1,10 @@
+index f62258365d7e7bc4a884af43b398009ac4c92ef8
+--- a/include/game/sys/libm.h
++++ b/include/game/sys/libm.h
+@@ -22,5 +22,5 @@
+ 
+ double frexp(double value, int* eptr);
+-double fabs(double x);
++/* PC: no fabs here. Each file that calls it has a static one, and clang makes that global after a declaration without static. */
+ 
+ #endif /* GAME_SYS_LIBM_H */

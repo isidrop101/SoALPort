@@ -1,0 +1,24 @@
+index 5530635575be175f1525a2192e2a8bb2cf1c348f
+--- a/src/ninja/drawer/gfxColorUnpackF.c
++++ b/src/ninja/drawer/gfxColorUnpackF.c
+@@ -3,4 +3,5 @@
+ 
+ /* Colour from bytes to four floats (0 to 1; alpha, red, green, blue). */
++#ifdef __MWERKS__
+ asm void gfxColorUnpackF(const GXColor* src, f32* dst) {
+     nofralloc
+@@ -16,2 +17,14 @@
+     blr
+ }
++#else
++/* PC: C equivalents of the paired-single bodies above. */
++void gfxColorUnpackF(const GXColor* src, f32* dst) {
++    const u8* s = (const u8*)src; /* GQR1 = 0x08040804: u8, scale 2^-8 */
++    f32* d = dst;
++
++    d[0] = s[3] / 256.0f;
++    d[1] = s[0] / 256.0f;
++    d[2] = s[1] / 256.0f;
++    d[3] = s[2] / 256.0f;
++}
++#endif

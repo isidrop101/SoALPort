@@ -1,0 +1,10 @@
+index 7b1b22f3461678b44dd16a33d82830b1c25fb461
+--- a/include/game/model/mdl_part.h
++++ b/include/game/model/mdl_part.h
+@@ -10,5 +10,5 @@
+ s32 mdlSnapToGroundNode(FldEnt* ent, s32 nodeId);
+ ResEnt* mdlTexByIndex(FldEnt* ent, s32 i);
+-ResEnt* mdlTexByName(FldEnt* ent, char** name);
++ResEnt* mdlTexByName(FldEnt* ent, NJPTR(char)* name);
+ ResList* mdlSubTexList(FldEnt* ent, s32 i);
+ void* mdlSubModel(FldEnt* ent, s32 i);

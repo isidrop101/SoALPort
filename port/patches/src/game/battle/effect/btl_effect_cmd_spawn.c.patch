@@ -1,0 +1,34 @@
+index 24b08698bdc42ada638056913bd25f1eb9073e40
+--- a/src/game/battle/effect/btl_effect_cmd_spawn.c
++++ b/src/game/battle/effect/btl_effect_cmd_spawn.c
+@@ -73,12 +73,12 @@
+ typedef struct DebugFrameWork {
+     /* 0x00 */ u8 pad00[0x4];
+-    /* 0x04 */ BtlActor* actor;
+-    /* 0x08 */ EffCmdHead* cmd;
++    /* 0x04 */ NJPTR(BtlActor) actor;
++    /* 0x08 */ NJPTR(EffCmdHead) cmd;
+ } DebugFrameWork;
+ 
+ typedef struct ZoomScreenWork {
+     /* 0x00 */ u8 pad00[0x8];
+-    /* 0x08 */ BtlActor* actor;
+-    /* 0x0C */ EffCmdHead* cmd;
++    /* 0x08 */ NJPTR(BtlActor) actor;
++    /* 0x0C */ NJPTR(EffCmdHead) cmd;
+ } ZoomScreenWork;
+ 
+@@ -711,5 +711,5 @@
+     if (btlTriggerFits(&cmd->head.trig, actor->work->chr) != 0) {
+         for (i = cmd->start; i < cmd->end; i++) {
+-            if ((i % cmd->step) == 0) {
++            if (PPCMOD(i, cmd->step) == 0) {
+                 task = effTaskNew(btlEffCmdPutCopyModelTask);
+                 memAllocClear(&task->rec, sizeof(PutCopyModelWork), 0);
+@@ -2133,5 +2133,5 @@
+         return 0;
+     }
+-    memAllocClear(&rec->data, size, 0);
++    NJALLOCCLR(rec->data, size, 0);
+     rec->size = size;
+     return 1;

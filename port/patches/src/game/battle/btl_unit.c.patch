@@ -1,0 +1,55 @@
+index 76e7024b593ba4f3936657f1eec6b7d83c1f7500
+--- a/src/game/battle/btl_unit.c
++++ b/src/game/battle/btl_unit.c
+@@ -56,4 +56,9 @@
+ extern BtlFormRec* btlFormRecDefault;
+ extern s16 btlEnemyKinds[4];
++
++/* wrapcheck: routed BattleGetEnemyRecord
++ * PC: port/sdk/btl_pc.c's --wrap hook (arena / SOA_BTL_STORY battles: a record the event file lacks is read from the
++ * disc).  --wrap does not reach a call inside the wrapped function's own file, so btlSetupUnits calls the hook by name. */
++BtlEnemyRec* __wrap_BattleGetEnemyRecord(u8);
+ 
+ void btlUnitInitEnemy(BtlUnit* u, BtlEnemyRec* rec) {
+@@ -213,5 +218,5 @@
+             sprintf(name, "../battle/ecinit000.dat", n);
+         }
+-        return fioReadFile(name);
++        return BTL_LOAD_ENEMY(fioReadFile(name));
+     } else {
+         sprintf(name, "../battle/ecinit%03d.dat", id);
+@@ -219,5 +224,5 @@
+             sprintf(name, "../battle/ecinit000.dat", id);
+         }
+-        return fioReadFile(name);
++        return BTL_LOAD_ENEMY(fioReadFile(name));
+     }
+ }
+@@ -345,5 +350,5 @@
+             btlEpEventData = (BtlEvpFile*)fldEncEnpCur;
+         } else {
+-            btlEpEventData = fioReadFile("/battle/epevent.evp");
++            btlEpEventData = BTL_LOAD_ENP(fioReadFile("/battle/epevent.evp"), 0xC8);
+         }
+         btlCtx->noMenuBack = btlEpEventData->rec[group].noMenuBack;
+@@ -408,5 +413,5 @@
+                         recs[j] = btlEnemyFileLoad(id);
+                     } else {
+-                        recs[j] = BattleGetEnemyRecord(id);
++                        recs[j] = __wrap_BattleGetEnemyRecord(id);
+                         if (recs[j] == NULL) {
+                             recs[j] = (u8*)btlEnpCur + btlEnpCur->index[0].offset * 0x2AC;
+@@ -448,5 +453,5 @@
+                     sprintf(path, "../battle/ecinit000.dat", num);
+                 }
+-                return fioReadFile(path);
++                return BTL_LOAD_ENEMY(fioReadFile(path));
+             } else {
+                 sprintf(path, "../battle/ecinit%03d.dat", id);
+@@ -454,5 +459,5 @@
+                     sprintf(path, "../battle/ecinit000.dat", id);
+                 }
+-                return fioReadFile(path);
++                return BTL_LOAD_ENEMY(fioReadFile(path));
+             }
+         }

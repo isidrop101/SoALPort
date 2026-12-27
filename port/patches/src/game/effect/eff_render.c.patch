@@ -1,0 +1,125 @@
+index b9ae28969acb0fb302121d87298ef0076f8a4250
+--- a/src/game/effect/eff_render.c
++++ b/src/game/effect/eff_render.c
+@@ -100,5 +100,5 @@
+ 
+ typedef struct ShildCol {
+-    u8 a, r, g, b;
++    ARGB_FIELDS(a, r, g, b);
+ } ShildCol;
+ 
+@@ -460,5 +460,5 @@
+         }
+         if (i % 4 == 3) {
+-            resMgrBind(99998);
++            CAPTURE_BIND(99998);
+             gfxDrawTexture2D(&effRenderState.net[i - 3], 4, 0);
+         }
+@@ -531,10 +531,10 @@
+                 effRenderBuf.flags &= ~EFF_RENDER_PICTURE;
+             } else {
+-                resMgrBind(99998);
++                CAPTURE_BIND(99998);
+                 gfxDrawTexture2D(quad, 4, 1);
+                 effRenderBuf.flags |= EFF_RENDER_PICTURE;
+             }
+         } else {
+-            resMgrBind(99998);
++            CAPTURE_BIND(99998);
+             gfxDrawTexture2D(quad, 4, 1);
+         }
+@@ -560,12 +560,12 @@
+     if (effRenderBuf.picture != NULL) {
+         if (effRenderBuf.flags & EFF_RENDER_PICTURE) {
+-            resMgrBind(99998);
++            CAPTURE_BIND(99998);
+             gfxDrawTexture2D(quad, 4, 0);
+         } else {
+-            resMgrBind(99998);
++            CAPTURE_BIND(99998);
+             gfxDrawTexture2D(quad, 4, 0);
+         }
+     } else {
+-        resMgrBind(99998);
++        CAPTURE_BIND(99998);
+         gfxDrawTexture2D(quad, 4, 0);
+     }
+@@ -773,5 +773,5 @@
+     rend = &effRenderBuf.rend;
+     renderStatePush(rend);
+-    resMgrBind(99998);
++    CAPTURE_BIND(99998);
+     gfxDrawTexture2D(effWave.vtx, effWave.count, 0);
+     renderStatePop(0);
+@@ -797,5 +797,5 @@
+         effRenderBuf.rend.blendDst = NJD_COLOR_BLENDING_ONE;
+         renderStatePush(rend);
+-        resMgrBind(99998);
++        CAPTURE_BIND(99998);
+         gfxDrawTexture2D(effWave.vtx, effWave.count, 1);
+         effRenderBuf.rend.blendDst = NJD_COLOR_BLENDING_INVSRCALPHA;
+@@ -822,5 +822,5 @@
+         effRenderBuf.rend.blendDst = NJD_COLOR_BLENDING_ONE;
+         renderStatePush(rend);
+-        resMgrBind(99998);
++        CAPTURE_BIND(99998);
+         gfxDrawTexture2D(effWave.vtx, effWave.count, 1);
+         effRenderBuf.rend.blendDst = NJD_COLOR_BLENDING_INVSRCALPHA;
+@@ -1076,5 +1076,5 @@
+ typedef union EffSprite3DCol {
+     u32 w;
+-    struct { u8 a, r, g, b; } c; /* the strip draws read it as 0xAARRGGBB */
++    struct { ARGB_FIELDS(a, r, g, b); } c; /* the strip draws read it as 0xAARRGGBB */
+ } EffSprite3DCol;
+ 
+@@ -1553,8 +1553,8 @@
+         shild = fldEntFromNo(id)->shildWork;
+         /* col is read back as one native ARGB u32 (ShildWork.tint) */
+-        tint[0] = 0xFF;
+-        tint[1] = mld[3];
+-        tint[2] = mld[4];
+-        tint[3] = mld[5];
++        tint[ARGB_B(0)] = 0xFF;
++        tint[ARGB_B(1)] = mld[3];
++        tint[ARGB_B(2)] = mld[4];
++        tint[ARGB_B(3)] = mld[5];
+         startPlate = mld[2];
+         if (shild != NULL) {
+@@ -1914,8 +1914,8 @@
+ 
+     if (shild->flags & SHILD_TINT) {
+-        tintA = shild->tintCh[0] * t;
+-        tintR = shild->tintCh[1] * t;
+-        tintG = shild->tintCh[2] * t;
+-        tintB = shild->tintCh[3] * t;
++        tintA = shild->tintCh[ARGB_B(0)] * t;
++        tintR = shild->tintCh[ARGB_B(1)] * t;
++        tintG = shild->tintCh[ARGB_B(2)] * t;
++        tintB = shild->tintCh[ARGB_B(3)] * t;
+     } else {
+         tintB = 255.0f * t;
+@@ -1924,8 +1924,8 @@
+         tintA = tintB;
+     }
+-    ((u8*)&out)[3] = ((u8*)&in)[3] * rest + tintB;
+-    ((u8*)&out)[2] = ((u8*)&in)[2] * rest + tintG;
+-    ((u8*)&out)[1] = ((u8*)&in)[1] * rest + tintR;
+-    ((u8*)&out)[0] = keepAlpha ? ((u8*)&in)[0] : (u8)(((u8*)&in)[0] * rest + tintA);
++    ((u8*)&out)[ARGB_B(3)] = ((u8*)&in)[ARGB_B(3)] * rest + tintB;
++    ((u8*)&out)[ARGB_B(2)] = ((u8*)&in)[ARGB_B(2)] * rest + tintG;
++    ((u8*)&out)[ARGB_B(1)] = ((u8*)&in)[ARGB_B(1)] * rest + tintR;
++    ((u8*)&out)[ARGB_B(0)] = keepAlpha ? ((u8*)&in)[ARGB_B(0)] : (u8)(((u8*)&in)[ARGB_B(0)] * rest + tintA);
+     return out;
+ }
+@@ -2885,9 +2885,9 @@
+     /* 0x40 */ union {
+         u32 rgba;
+-        struct { u8 a, r, g, b; } c; /* tested/copied as the 0xAARRGGBB word */
++        struct { ARGB_FIELDS(a, r, g, b); } c; /* tested/copied as the 0xAARRGGBB word */
+     } col0;
+     /* 0x44 */ union {
+         u32 rgba;
+-        struct { u8 a, r, g, b; } c; /* tested/copied as the 0xAARRGGBB word */
++        struct { ARGB_FIELDS(a, r, g, b); } c; /* tested/copied as the 0xAARRGGBB word */
+     } col1;
+     /* 0x48 */ s32 texWait;

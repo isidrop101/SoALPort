@@ -1,0 +1,43 @@
+index 0a46f5f5007b5e48ac000582da7de48450750383
+--- a/src/game/io/akFIO.c
++++ b/src/game/io/akFIO.c
+@@ -175,10 +175,10 @@
+     }
+ 
+-    if (hdr.check != 0x7E3F5164) {
++    if (BE32(hdr.check) != 0x7E3F5164) {
+         isLz = 0;
+     } else if (hdr.magic[0] != 'A' || hdr.magic[1] != 'K' ||
+                hdr.magic[2] != 'L' || hdr.magic[3] != 'Z') {
+         isLz = 0;
+-    } else if (0.1f != hdr.ver) {
++    } else if (0.1f != BEF32(hdr.ver)) {
+         isLz = 0;
+     } else {
+@@ -194,5 +194,5 @@
+         f->buf = NULL;
+     } else {
+-        f->destSize = (hdr.rawSize + 0x1F) & ~0x1F;
++        f->destSize = (BE32(hdr.rawSize) + 0x1F) & ~0x1F;
+         f->readOffset = 0x10;
+         f->readStage = 5;
+@@ -267,10 +267,10 @@
+             if (done == 1) {
+                 hdr = (AkLzHeader*)f->buf;
+-                if (hdr->check != 0x7E3F5164) {
++                if (BE32(hdr->check) != 0x7E3F5164) {
+                     isLz = 0;
+                 } else if (hdr->magic[0] != 'A' || hdr->magic[1] != 'K' ||
+                            hdr->magic[2] != 'L' || hdr->magic[3] != 'Z') {
+                     isLz = 0;
+-                } else if (0.1f != hdr->ver) {
++                } else if (0.1f != BEF32(hdr->ver)) {
+                     isLz = 0;
+                 } else {
+@@ -286,5 +286,5 @@
+                     f->buf = NULL;
+                 } else {
+-                    f->destSize = (((AkLzHeader*)f->buf)->rawSize + 0x1F) & ~0x1F;
++                    f->destSize = (BE32(((AkLzHeader*)f->buf)->rawSize) + 0x1F) & ~0x1F;
+                     f->readOffset = 0x10;
+                     f->readStage = 5;

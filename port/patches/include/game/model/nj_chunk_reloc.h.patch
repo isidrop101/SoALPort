@@ -1,0 +1,23 @@
+index c7cd16604b87bd96cf5b8064968558fa2402b1c6
+--- a/include/game/model/nj_chunk_reloc.h
++++ b/include/game/model/nj_chunk_reloc.h
+@@ -10,5 +10,5 @@
+     /* 0x00 */ u32 magic; /* entry: the NJCM block, an offset from the entry until it is relocated */
+     /* 0x04 */ s32 size; /* entry: -1 once it is relocated */
+-    /* 0x08 */ u8* sub; /* GOBJ, GRND: a second tree, an offset from this field; entry: the NJTL block, then its texture names */
++    /* 0x08 */ NJPTR(u8) sub; /* GOBJ, GRND: a second tree, an offset from this field; entry: the NJTL block, then its texture names */
+     /* 0x0C */ u32 nbTexture; /* entry, once it is relocated: the number of names */
+ } NjChunk;
+@@ -16,10 +16,10 @@
+ /* A texture list, as NJS_TEXNAME and NJS_TEXLIST (nj_format.h). */
+ typedef struct NjRelocEntry {
+-    /* 0x0 */ u8* filename;
++    /* 0x0 */ NJPTR(u8) filename;
+     /* 0x4 */ u8 pad4[0x8];
+ } NjRelocEntry;
+ 
+ typedef struct NjRelocList {
+-    /* 0x0 */ NjRelocEntry* textures;
++    /* 0x0 */ NJPTR(NjRelocEntry) textures;
+     /* 0x4 */ s32 nbTexture;
+ } NjRelocList;

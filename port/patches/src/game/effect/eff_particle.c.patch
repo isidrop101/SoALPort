@@ -1,0 +1,27 @@
+index fa4d9711fe2b66822833c1fde2c00c2cb4a05b43
+--- a/src/game/effect/eff_particle.c
++++ b/src/game/effect/eff_particle.c
+@@ -179,5 +179,5 @@
+     u32 rgba;
+     struct {
+-        u8 a, r, g, b; /* gfxDrawLines reads it as one word, 0xAARRGGBB */
++        ARGB_FIELDS(a, r, g, b); /* gfxDrawLines reads it as one word, 0xAARRGGBB */
+     } c;
+ } EffCol;
+@@ -1893,5 +1893,5 @@
+             sprite->v[3].rgba[1] = sprite->v[3].rgba[2] = sprite->v[3].rgba[3] = 0xFF;
+         }
+-        vertexAlpha = 255.0f * (1.0f + ent->alpha); /* 255.0f into an s8: PPC wraps to 0xFF */
++        vertexAlpha = PPCF2B(255.0f * (1.0f + ent->alpha)); /* 255.0f into an s8: PPC wraps to 0xFF */
+         sprite->v[0].rgba[0] = sprite->v[1].rgba[0] = sprite->v[2].rgba[0] = sprite->v[3].rgba[0] = vertexAlpha;
+         for (i = 0; i < 4; i++) {
+@@ -3216,7 +3216,7 @@
+     case 0:
+         task->tag = 0xFB;
+-        mem = memCallocField(1, 32 + (ent->effLead + 1) * 0xC + (ent->effLead + 1) * 8);
++        mem = memCallocField(1, sizeof(EffLineBuf) + (ent->effLead + 1) * 0xC + (ent->effLead + 1) * 8);
+         newBuf = (EffLineBuf*)mem;
+-        newBuf->vtx = (EffLineVtx*)(mem + 0x10);
++        newBuf->vtx = &newBuf->arrays;
+         mem += sizeof(EffLineBuf);
+         newBuf->vtx->pos = (Vec*)mem;

@@ -1,0 +1,18 @@
+index 9e3c5901f10e4f7763164aee622803130af99583
+--- a/include/game/shipbattle/sb_camera.h
++++ b/include/game/shipbattle/sb_camera.h
+@@ -171,9 +171,9 @@
+ } SbCamBaseReq;
+ 
+-typedef char SbCamParm_size_check[(sizeof(SbCamParm) == 0x1F4) ? 1 : -1];
+-typedef char SbCamState_size_check[(sizeof(SbCamState) == 0x6C) ? 1 : -1];
+-typedef char SbCamBlendTbl_size_check[(sizeof(SbCamBlendTbl) == 0x260) ? 1 : -1];
+-typedef char SbCamHead_size_check[(sizeof(SbCamHead) == 0x1A14) ? 1 : -1];
+-typedef char SbCamRec_size_check[(sizeof(SbCamRec) == 0x214) ? 1 : -1];
++typedef char SbCamParm_size_check[(sizeof(void*) != 4 || sizeof(SbCamParm) == 0x1F4) ? 1 : -1];
++typedef char SbCamState_size_check[(sizeof(void*) != 4 || sizeof(SbCamState) == 0x6C) ? 1 : -1];
++typedef char SbCamBlendTbl_size_check[(sizeof(void*) != 4 || sizeof(SbCamBlendTbl) == 0x260) ? 1 : -1];
++typedef char SbCamHead_size_check[(sizeof(void*) != 4 || sizeof(SbCamHead) == 0x1A14) ? 1 : -1];
++typedef char SbCamRec_size_check[(sizeof(void*) != 4 || sizeof(SbCamRec) == 0x214) ? 1 : -1];
+ 
+ void sbCamExit(void);

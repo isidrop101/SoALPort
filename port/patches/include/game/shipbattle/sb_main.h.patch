@@ -1,0 +1,10 @@
+index ee87abb6784f2b92540ffd67d731575522ef7c5d
+--- a/include/game/shipbattle/sb_main.h
++++ b/include/game/shipbattle/sb_main.h
+@@ -97,5 +97,5 @@
+ /* The texture with the picture and the name of a ship: a `nametag` object of the map brings it. */
+ typedef struct SbNameTag {
+-    /* 0x0 */ ResList* tex;
++    /* 0x0 */ NJPTR(ResList) tex;
+     /* 0x4 */ u32 no; /* the ship's object */
+ } SbNameTag;

@@ -1,0 +1,30 @@
+index 7120cacc647f375e6d230a53ff439cf577cafa19
+--- a/src/ninja/fbfx/memCopy.c
++++ b/src/ninja/fbfx/memCopy.c
+@@ -6,4 +6,5 @@
+ 
+ 
++#ifdef __MWERKS__
+ asm void memCopy32(register f64* dst, register f64* src, register s32 n) {
+     nofralloc
+@@ -52,4 +53,20 @@
+     blr
+ }
++#else
++/* Host: the same contract -- n 32-byte blocks, nothing when n <= 0 or dst == src. */
++void memCopy32(f64* dst, f64* src, s32 n) {
++    if (n <= 0 || dst == src) {
++        return;
++    }
++    while (n-- > 0) {
++        dst[0] = src[0];
++        dst[1] = src[1];
++        dst[2] = src[2];
++        dst[3] = src[3];
++        dst += 4;
++        src += 4;
++    }
++}
++#endif
+ 
+ void sysCopyF32(void* dst, const void* src, u32 nwords) {

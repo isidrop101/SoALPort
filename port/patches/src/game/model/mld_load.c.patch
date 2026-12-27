@@ -1,0 +1,20 @@
+index fb443ce3f8ec814f12314ddd8a52e96eb2a56edf
+--- a/src/game/model/mld_load.c
++++ b/src/game/model/mld_load.c
+@@ -3,4 +3,5 @@
+ #include "game/model/mld_load.h"
+ #include "game/sys/libc.h"
++#include <stdio.h>
+ #include "game/sys/sys_memory.h"
+ #include "game/sys/main.h"
+@@ -237,4 +238,10 @@
+ 
+     f = fioReadFile(path);
++    /* PC: fioReadFile returns NULL for a path that is not on the disc (dvd_shadow.c has already logged it).
++     * The GC walks f->tableOff at a NULL base (low memory, garbage); on the host that faults.  Fail as a NULL image. */
++    if (f == NULL) {
++        fprintf(stderr, "soa: mldLoadFile: no image for \"%s\" -> NULL\n", path ? path : "(null)");
++        return NULL;
++    }
+     GXInvalidateTexAll();
+     i = 0;

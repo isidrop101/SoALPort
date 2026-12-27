@@ -1,0 +1,108 @@
+index 115c7e55c44d0f66464777cca0bcb2f46ffb6c57
+--- a/src/game/battle/effect/btl_effect_particle.c
++++ b/src/game/battle/effect/btl_effect_particle.c
+@@ -131,5 +131,5 @@
+ /* The matrix that an effect hangs on, by the low four bits of its kind: 2 = a joint of the fighter, 4 = the point where the
+  * fighter is touched, 5 = the same on its ground, 0 = its position. */
+-void btlEffAttachRelease(s32 kind, BtlActor* actor, s16 joint, void** mtxSlot) {
++void btlEffAttachRelease(s32 kind, BtlActor* actor, s16 joint, NJPTR(void)* mtxSlot) {
+     void* mtx = *mtxSlot;
+ 
+@@ -148,5 +148,5 @@
+ }
+ 
+-void btlEffAttachCreate(s32 kind, BtlActor* actor, s16 joint, void** mtxSlot) {
++void btlEffAttachCreate(s32 kind, BtlActor* actor, s16 joint, NJPTR(void)* mtxSlot) {
+     Vec3f actorPos;
+     Vec3f touch;
+@@ -236,5 +236,5 @@
+     /* loopLen is 0 for a window past the end of the table (docs/original_ub.md) */
+     tick -= end;
+-    tick = tick % loopLen;
++    tick = PPCMOD(tick, loopLen);
+     loopEnd = 0;
+     i = loopFrom;
+@@ -333,5 +333,5 @@
+             task->hdr.state = 2;
+             work->alpha = 0xFF;
+-            work->alphaStep = 0xFF / work->p.fadeOut;
++            work->alphaStep = PPCDIV(0xFF, work->p.fadeOut);
+             btlEffAttachCreate(work->p.kind, work->unit, work->p.mtxIdx, &work->mtx);
+             work->rot.x = 182.04445f * work->p.rotX;
+@@ -445,5 +445,5 @@
+         if (work->frame >= work->p->life + work->p->childLife) {
+             task->hdr.state = EFF_STATE_END;
+-        } else if ((work->tick % work->p->interval) == 0) {
++        } else if (PPCMOD(work->tick, work->p->interval) == 0) {
+             btlXformPoint(&work->p->org, &base, work->mtx);
+             btlActorTargetPos(work->unit, &target);
+@@ -640,5 +640,5 @@
+         if (work->frame >= work->p.life) {
+             task->hdr.state = EFF_STATE_END;
+-        } else if ((work->tick % work->p.interval) == 0) {
++        } else if (PPCMOD(work->tick, work->p.interval) == 0) {
+             btlXformPoint(&work->p.org, &base, work->mtx);
+             btlActorTargetPos(work->unit, &target);
+@@ -776,7 +776,7 @@
+             }
+             btlVecCopy(&work->p.scale0, &job->inst.scale);
+-            btlResGetMotion(job->inst.res->data, (void*)&job->inst.motion, 0, job->inst.block);
++            NJGETMOTION(job->inst.res->data, job->inst.motion, 0, job->inst.block);
+             if (work->p.uvU != 0 || work->p.uvV != 0) {
+-                btlNodeGetRootModel(job->inst.root, &work->uv);
++                NJROOTMODEL(job->inst.root, work->uv);
+                 njCnkDataOrTinyTexHead(job->inst.root, 0);
+             }
+@@ -1075,5 +1075,5 @@
+             work->alpha = work->alpha0;
+             work->rise = work->p->rise;
+-            work->alphaStep = work->alpha / work->p->fade;
++            work->alphaStep = PPCDIV(work->alpha, work->p->fade);
+             switch (work->p->kind & 0xF) {
+             case 1:
+@@ -1779,5 +1779,5 @@
+             task->hdr.state = 2;
+             work->alpha = 0xFF;
+-            work->alphaStep = 0xFF / work->p.fadeOut;
++            work->alphaStep = PPCDIV(0xFF, work->p.fadeOut);
+             work->idx = (job->inst.texList->count - 1) * (0.000030517578f * rand());
+             btlEffAttachCreate(work->p.kind, work->unit, work->p.mtxIdx, &work->mtx);
+@@ -1903,5 +1903,5 @@
+             task->hdr.state = 2;
+             work->alpha = 0xFF;
+-            work->alphaStep = 0xFF / work->p.fadeOut;
++            work->alphaStep = PPCDIV(0xFF, work->p.fadeOut);
+         }
+         break;
+@@ -2198,7 +2198,7 @@
+             }
+             btlVecCopy(&work->p.scale0, &job->inst.scale);
+-            btlResGetMotion(job->inst.res->data, (void*)&job->inst.motion, 0, job->inst.block);
++            NJGETMOTION(job->inst.res->data, job->inst.motion, 0, job->inst.block);
+             if (work->p.uvU != 0 || work->p.uvV != 0) {
+-                btlNodeGetRootModel(job->inst.root, &work->uv);
++                NJROOTMODEL(job->inst.root, work->uv);
+                 njCnkDataOrTinyTexHead(job->inst.root, 0);
+             }
+@@ -2443,7 +2443,7 @@
+             }
+             btlVecCopy(&work->p.scale0, &job->inst.scale);
+-            btlResGetMotion(job->inst.res->data, (void*)&job->inst.motion, 0, job->inst.block);
++            NJGETMOTION(job->inst.res->data, job->inst.motion, 0, job->inst.block);
+             if (work->p.uvU != 0 || work->p.uvV != 0) {
+-                btlNodeGetRootModel(job->inst.root, &work->uv);
++                NJROOTMODEL(job->inst.root, work->uv);
+                 njCnkDataOrTinyTexHead(job->inst.root, 0);
+             }
+@@ -2669,9 +2669,9 @@
+             work->scaleCount = work->p->scaleCount;
+             work->scale2Count = work->p->scale2Count;
+-            btlResGetMotion(job->inst.res->data, (void*)&job->inst.motion, 0, job->inst.block);
++            NJGETMOTION(job->inst.res->data, job->inst.motion, 0, job->inst.block);
+             work->anim.trk = job->inst.motion;
+             work->anim.step = work->p->frameStep;
+             if (work->p->uvU != 0 || work->p->uvV != 0) {
+-                btlNodeGetRootModel(job->inst.root, &work->uv);
++                NJROOTMODEL(job->inst.root, work->uv);
+                 njCnkDataOrTinyTexHead(job->inst.root, 0);
+             }

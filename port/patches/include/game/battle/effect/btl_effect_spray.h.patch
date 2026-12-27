@@ -1,0 +1,12 @@
+index 3a78d5c7bfbab1f6c33a7a683f3d46fd60218e4d
+--- a/include/game/battle/effect/btl_effect_spray.h
++++ b/include/game/battle/effect/btl_effect_spray.h
+@@ -77,6 +77,6 @@
+     /* 0x000 */ s16 frame;
+     /* 0x002 */ u8 pad002[0x2];
+-    /* 0x004 */ BtlActor* unit;
+-    /* 0x008 */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x004 */ NJPTR(BtlActor) unit;
++    /* 0x008 */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x00C */ Vec3f pos;
+     /* 0x018 */ Vec3f dir;

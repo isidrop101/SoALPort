@@ -1,0 +1,50 @@
+index c9090f09744c43a783f417a2581df3d1bb9b2896
+--- a/src/ninja/cnk/njCnkVtxVN_UF.c
++++ b/src/ninja/cnk/njCnkVtxVN_UF.c
+@@ -6,4 +6,5 @@
+  * of chunk. Assembly on purpose: C has no paired singles. */
+ 
++#ifdef __MWERKS__
+ asm void njCnkVtxVN_UF(s32 n, void* dst, u32* chunk) {
+     nofralloc
+@@ -251,2 +252,40 @@
+     blr
+ }
++#else
++/* PC: C equivalents of the paired-single bodies above. */
++static inline void vtxXf(const f32* m, const f32* v, f32* o) {
++    o[0] = m[0] * v[0] + m[1] * v[1] + m[2] * v[2] + m[3];
++    o[1] = m[4] * v[0] + m[5] * v[1] + m[6] * v[2] + m[7];
++    o[2] = m[8] * v[0] + m[9] * v[1] + m[10] * v[2] + m[11];
++}
++
++static inline void vtxXfN(const f32* m, const f32* v, f32* o) {
++    o[0] = m[0] * v[0] + m[1] * v[1] + m[2] * v[2];
++    o[1] = m[4] * v[0] + m[5] * v[1] + m[6] * v[2];
++    o[2] = m[8] * v[0] + m[9] * v[1] + m[10] * v[2];
++}
++
++void njCnkVtxVN_UF(s32 n, void* dst, u32* chunk) {
++    const f32* m = (const f32*)gXformCur;
++    u32* d = (u32*)dst;
++    u32* s = chunk;
++
++    for (; n > 0; n--, d += 7, s += 7) {
++        vtxXf(m, (const f32*)s, (f32*)d);
++        vtxXfN(m, (const f32*)s + 3, (f32*)d + 3);
++        d[6] = s[6];
++    }
++}
++
++void njCnkVtxVN_D8(s32 n, void* dst, u32* chunk) {
++    const f32* m = (const f32*)gXformCur;
++    u32* d = (u32*)dst;
++    u32* s = chunk;
++
++    for (; n > 0; n--, d += 7, s += 7) {
++        vtxXf(m, (const f32*)s, (f32*)d);
++        vtxXfN(m, (const f32*)s + 3, (f32*)d + 3);
++        d[6] = s[6];
++    }
++}
++#endif

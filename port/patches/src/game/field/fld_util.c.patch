@@ -1,0 +1,12 @@
+index 037f3102a83ff0c7185885c1ea7af2aed3879124
+--- a/src/game/field/fld_util.c
++++ b/src/game/field/fld_util.c
+@@ -19,6 +19,6 @@
+ /* a record the touch / wave spray tasks keep in their task payload (fldTouchSplashStep passes its payload + 4) */
+ typedef struct FldDrawObj {
+-    /* 0x00 */ void* bank;
+-    /* 0x04 */ void* obj;
++    /* 0x00 */ NJPTR(void) bank;
++    /* 0x04 */ NJPTR(void) obj;
+     /* 0x08 */ Vec pos;
+     /* 0x14 */ s32 ang[3];

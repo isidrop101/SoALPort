@@ -1,0 +1,10 @@
+index 8882ffa79ef8944e662b11180e43eb123d8177fd
+--- a/src/game/battle/stage/btl_jouchu.c
++++ b/src/game/battle/stage/btl_jouchu.c
+@@ -357,5 +357,5 @@
+     case 0:
+     case 1:
+-        memAllocClear(&((BtlJouchuWork*)task->work)->unk8C, 3, 0);
++        NJALLOCCLR(((BtlJouchuWork*)task->work)->unk8C, 3, 0);
+         break;
+     default:

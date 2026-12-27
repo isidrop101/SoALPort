@@ -1,0 +1,12 @@
+index ac8f2d1f648e661a4563cd3cb5afe48b8ea62097
+--- a/include/game/battle/effect/btl_effect_cmd_call.h
++++ b/include/game/battle/effect/btl_effect_cmd_call.h
+@@ -21,6 +21,6 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
+-    /* 0x08 */ CallEffectParam* param;
++    /* 0x04 */ NJPTR(BtlActor) actor;
++    /* 0x08 */ NJPTR(CallEffectParam) param;
+ } CallEffectWork;
+ 

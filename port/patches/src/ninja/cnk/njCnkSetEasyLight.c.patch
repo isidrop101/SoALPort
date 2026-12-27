@@ -1,0 +1,17 @@
+index 64c2fd43e05b46fe3e385e0433b2b76731c73639
+--- a/src/ninja/cnk/njCnkSetEasyLight.c
++++ b/src/ninja/cnk/njCnkSetEasyLight.c
+@@ -6,10 +6,11 @@
+  * other light. */
+ 
++#include "dolphin/gx.h"
+ void njCnkSetEasyLight(f32 x, f32 y, f32 z) {
+     njCnkEasyLightCtx.dir.x = x;
+     njCnkEasyLightCtx.dir.y = y;
+     njCnkEasyLightCtx.dir.z = z;
+-    GXInitLightPos(&njCnkEasyLightObj, 1048576.0f * -njCnkEasyLightCtx.dir.x,
+-                1048576.0f * -njCnkEasyLightCtx.dir.y, 1048576.0f * -njCnkEasyLightCtx.dir.z);
++    GXInitLightPos(&njCnkEasyLightObj, 1048576.0f * -(f32)x, 1048576.0f * -(f32)y,
++                1048576.0f * -(f32)z);
+     GXInitSpecularDir(&njCnkEasySpecLightObj, x, y, z);
+ }

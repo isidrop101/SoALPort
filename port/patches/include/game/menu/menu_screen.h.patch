@@ -1,0 +1,10 @@
+index f6bfa43e1d619286faac830801539583760f890c
+--- a/include/game/menu/menu_screen.h
++++ b/include/game/menu/menu_screen.h
+@@ -238,5 +238,5 @@
+     /* 0x02 */ u8 pad02[2];
+     /* 0x04 */ s32 itemId;
+-    /* 0x08 */ const char* name;
++    /* 0x08 */ NJPTR(const char) name;
+     /* 0x0C */ s32 slotMask;
+     /* 0x10 */ s32 stat[7];

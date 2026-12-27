@@ -1,0 +1,10 @@
+index 19d51aea7a1073d3a9d09befa6f3ef673bd6a3a0
+--- a/src/game/script/scpt_send.c
++++ b/src/game/script/scpt_send.c
+@@ -457,5 +457,5 @@
+     }
+     strcpy(scptPrintBuf, text);
+-    msg = memCallocField(1, 0xC);
++    msg = memCallocField(1, sizeof(ScptTextMsg));
+     if (msg == NULL) {
+         return 0;

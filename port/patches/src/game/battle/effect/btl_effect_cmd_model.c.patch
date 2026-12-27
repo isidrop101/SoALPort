@@ -1,0 +1,115 @@
+index 961d32df82184c53f694ab0ce187145c042cfd79
+--- a/src/game/battle/effect/btl_effect_cmd_model.c
++++ b/src/game/battle/effect/btl_effect_cmd_model.c
+@@ -644,5 +644,5 @@
+             cap.z = capWorld.z;
+         }
+-        if ((work->frame % work->p.interval) == 0) {
++        if (PPCMOD(work->frame, work->p.interval) == 0) {
+             /* how many history entries are still identical (the trail has
+              * not moved since they were pushed) */
+@@ -670,9 +670,9 @@
+         quad.w38 = 0;
+         for (i = 0, vtxBytes = (u8*)&quad; i < 4; vtxBytes += 4, i++) {
+-            vtxBytes[0x3c + 0] = work->p.a;
++            vtxBytes[0x3c + ARGB_B(0)] = work->p.a;
+             if (!(work->p.kind & 0x8000)) {
+-                vtxBytes[0x3c + 1] = work->p.r;
+-                vtxBytes[0x3c + 2] = work->p.g;
+-                vtxBytes[0x3c + 3] = work->p.b;
++                vtxBytes[0x3c + ARGB_B(1)] = work->p.r;
++                vtxBytes[0x3c + ARGB_B(2)] = work->p.g;
++                vtxBytes[0x3c + ARGB_B(3)] = work->p.b;
+             } else {
+                 btlWeaponTint(chr->weaponColor, 0, vtxBytes + 0x3c);
+@@ -719,15 +719,15 @@
+                     case 0:
+                     case 1:
+-                        quad.col[corner][0] = quad.col[2][0];
++                        quad.col[corner][ARGB_B(0)] = quad.col[2][ARGB_B(0)];
+                         break;
+                     case 2:
+-                        if (quad.col[corner][0] >= alphaStep) {
+-                            quad.col[corner][0] -= alphaStep;
++                        if (quad.col[corner][ARGB_B(0)] >= alphaStep) {
++                            quad.col[corner][ARGB_B(0)] -= alphaStep;
+                         } else {
+-                            quad.col[corner][0] = 0;
++                            quad.col[corner][ARGB_B(0)] = 0;
+                         }
+                         break;
+                     case 3:
+-                        quad.col[corner][0] = quad.col[2][0];
++                        quad.col[corner][ARGB_B(0)] = quad.col[2][ARGB_B(0)];
+                         break;
+                     }
+@@ -1152,5 +1152,5 @@
+         srcWork = src->job->work;
+         if (job->frame >= job->p.trailFrom && job->frame < job->p.trailTo &&
+-            job->p.trailFrom != job->p.trailTo && (job->frame % job->p.trailEvery) == 0) {
++            job->p.trailFrom != job->p.trailTo && PPCMOD(job->frame, job->p.trailEvery) == 0) {
+             life = job->p.trailLife;
+             param.head = srcWork->p.head;
+@@ -1234,5 +1234,5 @@
+     switch (task->hdr.state) {
+     case 0:
+-        if (btlFindMaNamedActor(&job->src.stage) != 0) {
++        if (NJFINDMA(job->src.stage) != 0) {
+             task->hdr.state = 1;
+             job->src.stage->work->chr->flagsF0 |= 0x80000000;
+@@ -1330,7 +1330,7 @@
+         job->inst.rot.z = 182.04445f * work->p.rot.z;
+         btlVecCopy(&work->p.scale, &job->inst.scale);
+-        btlResGetMotion(job->inst.res->data, (void*)&job->inst.motion, 0, job->inst.block);
++        NJGETMOTION(job->inst.res->data, job->inst.motion, 0, job->inst.block);
+         if (work->p.uvU != 0 || work->p.uvV != 0) {
+-            btlNodeGetRootModel(job->inst.root, &work->uv);
++            NJROOTMODEL(job->inst.root, work->uv);
+             njCnkDataOrTinyTexHead(job->inst.root, 0);
+         }
+@@ -1673,6 +1673,6 @@
+         task->job->drawFlags = -1;
+         if (work->p->kind & 0x8000) {
+-            memAllocClear(&work->copy, sizeof(TexScreenParam), 0);
+-            *work->copy = *work->p;
++            NJALLOCCLR(work->copy, sizeof(TexScreenParam), 0);
++            *NJP(TexScreenParam, work->copy) = *NJP(TexScreenParam, work->p);
+         }
+         task->hdr.state = 1;
+@@ -1898,6 +1898,6 @@
+     TrailWork* trail;
+     BtlEffJob* childJob;
+-    void* unit;
+-    void* mtx;
++    NJPTR(void) unit;
++    NJPTR(void) mtx;
+     s16 life;
+ 
+@@ -1939,8 +1939,8 @@
+     DraqmaHandParam* handParam;
+     DraqmaHandWork* handWork;
+-    void* unit;
++    NJPTR(void) unit;
+     s32 id;
+     TrailParam param;
+-    void* mtx;
++    NJPTR(void) mtx;
+     s16 life;
+     BtlEffJob* srcJob;
+@@ -2074,7 +2074,7 @@
+     }
+     chunk++;
+-    n = *(s16*)chunk++;
++    n = NJVL16S(chunk++);
+     chunkType = (u8)n;
+-    n = *(s16*)chunk++;
++    n = NJVL16S(chunk++);
+     chunk++;
+     vert = (f32*)chunk;
+@@ -2546,5 +2546,5 @@
+             alpha = alphaF;
+             for (corner = 0; corner < piece->n; corner++) {
+-                ((u8*)&piece->col[corner])[0] = alpha; /* the alpha byte of the 0xAARRGGBB word */
++                ((u8*)&piece->col[corner])[ARGB_B(0)] = alpha; /* the alpha byte of the 0xAARRGGBB word */
+             }
+             XformPushEx();

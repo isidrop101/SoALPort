@@ -1,0 +1,10 @@
+index 98daf9138699cfdcf752c25bbc87ce0422ba68f9
+--- a/src/game/battle/ui/btl_menu.c
++++ b/src/game/battle/ui/btl_menu.c
+@@ -400,5 +400,5 @@
+         btlMenuOpenMode = 1;
+         task->hdr.state = 2;
+-        menu = memAlloc(0x88);
++        menu = memAlloc(sizeof(BtlMenu));
+         task->rec = menu;
+         enemyListClear();

@@ -1,0 +1,19 @@
+index 0b1d680431148d815f5b2ae7317014b2e1eb6614
+--- a/src/game/collision/hit_object.c
++++ b/src/game/collision/hit_object.c
+@@ -187,6 +187,6 @@
+     primA = &a->prims;
+     i = 0;
+-    contact->userA = *(u32*)&a->mask;
+-    contact->userB = *(u32*)&b->mask;
++    contact->userA = HITKEY_GET(a);
++    contact->userB = HITKEY_GET(b);
+     for (i = 0; i < a->numPrims; i++) {
+         contact->primA = primA;
+@@ -280,5 +280,5 @@
+         }
+         hit->placeId = src->id;
+-        *(u32*)&hit->mask = id;
++        HITKEY_SET(hit, id);
+         hitObjUpdate(hit);
+         hitObjLink(hit);

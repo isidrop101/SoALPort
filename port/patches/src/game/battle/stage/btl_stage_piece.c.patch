@@ -1,0 +1,24 @@
+index ade5579075adfb40660df000c9cb749abcc9f39a
+--- a/src/game/battle/stage/btl_stage_piece.c
++++ b/src/game/battle/stage/btl_stage_piece.c
+@@ -316,5 +316,5 @@
+         p = t->piece;
+         p->inst.root = btlPartTreeNth(STAGE->insts[d->piece].root, d->node);
+-        memAllocClear(&p->arg, sizeof(StageUvScroll), 0);
++        NJALLOCCLR(p->arg, sizeof(StageUvScroll), 0);
+         ((StageUvScroll*)p->arg)->step[0] = d->step[0];
+         ((StageUvScroll*)p->arg)->step[1] = d->step[1];
+@@ -334,5 +334,5 @@
+         p = t->piece;
+         p->inst.root = btlPartTreeNth(STAGE->insts[d->piece].root, d->node);
+-        memAllocClear(&p->arg, sizeof(StageWave), 0);
++        NJALLOCCLR(p->arg, sizeof(StageWave), 0);
+         ((StageWave*)p->arg)->wave = d->wave;
+         ((StageWave*)p->arg)->unit = -1;
+@@ -662,5 +662,5 @@
+     STAGE->insts[idx] = p->inst;
+     if (type != PIECE_NONE) {
+-        memAllocClear(&p->arg, sizeof(BtlPieceDraw), 0);
++        NJALLOCCLR(p->arg, sizeof(BtlPieceDraw), 0);
+         njCnkDataSetTexBilinear(p->inst.root);
+         njCnkModelMaterialColorFill(p->inst.root, (void*)-1, 1);

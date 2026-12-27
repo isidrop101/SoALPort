@@ -1,0 +1,10 @@
+index 7ad1ea263ff9cafdf96dc9456577a93218f4d071
+--- a/include/game/data/menu.h
++++ b/include/game/data/menu.h
+@@ -283,5 +283,5 @@
+ 
+ typedef struct TexNameData {
+-    /* 0x00 */ char* filename;
++    /* 0x00 */ NJPTR(char) filename;
+     /* 0x04 */ u32 attr;
+     /* 0x08 */ u32 texaddr;

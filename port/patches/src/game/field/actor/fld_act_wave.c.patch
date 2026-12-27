@@ -1,0 +1,10 @@
+index 61fa766e3edb5149e1e8fd72f3f04f481f67bf84
+--- a/src/game/field/actor/fld_act_wave.c
++++ b/src/game/field/actor/fld_act_wave.c
+@@ -89,5 +89,5 @@
+ typedef struct FldSpray {
+     /* 0x00 */ u32 tex;
+-    /* 0x04 */ void* anim;
++    /* 0x04 */ NJPTR(void) anim;
+     /* 0x08 */ f32 x;
+     /* 0x0C */ f32 y;

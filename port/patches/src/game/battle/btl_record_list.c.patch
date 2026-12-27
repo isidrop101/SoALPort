@@ -1,0 +1,32 @@
+index 9fb367ab41dab8874c0a5baf0e3ea31b2d02b4d2
+--- a/src/game/battle/btl_record_list.c
++++ b/src/game/battle/btl_record_list.c
+@@ -212,8 +212,8 @@
+     old = *pList;
+     if (btlState.mlk != NULL) {
+-        buf = (u8*)btlState.mlk;
++        buf = BTL_LOAD_RECS((u8*)btlState.mlk, 1);
+         btlState.mlk = NULL;
+     } else {
+-        buf = btlLoadQFind(name);
++        buf = BTL_LOAD_RECS(btlLoadQFind(name), 1);
+     }
+     file = buf;
+@@ -232,7 +232,8 @@
+ 
+     fioRead(file, hdr, 0x10);
+-    buf = memAlloc(*(s32*)(hdr + 0xc));
+-    fioRead(file, buf, *(s32*)(hdr + 0xc));
++    buf = memAlloc(BE32(*(s32*)(hdr + 0xc)));
++    fioRead(file, buf, BE32(*(s32*)(hdr + 0xc)));
+     fioClose(file);
++    BTL_LOAD_RECS(buf, 0);
+     if (flag & 1) {
+         resReplace(pList, old, buf);
+@@ -511,5 +512,5 @@
+         return 0;
+     }
+-    memAllocClear(&rec->data, size, 0);
++    NJALLOCCLR(rec->data, size, 0);
+     rec->size = size;
+     return 1;

@@ -1,0 +1,42 @@
+index c669e6c560321e9fc1a1056f28269c2fc5ec1bea
+--- a/include/game/battle/effect/btl_effect_emitter.h
++++ b/include/game/battle/effect/btl_effect_emitter.h
+@@ -46,6 +46,6 @@
+     /* 0x02 */ s16 tick;
+     /* 0x04 */ u8 pad04[0x4];
+-    /* 0x08 */ BtlActor* unit;
+-    /* 0x0C */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x08 */ NJPTR(BtlActor) unit;
++    /* 0x0C */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x10 */ TrailEmitParam p;
+ } TrailEmitWork;
+@@ -88,10 +88,10 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 tick;
+-    /* 0x04 */ BtlActor* unit;
+-    /* 0x08 */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
+-    /* 0x0C */ void* motMtx; /* a native motion matrix (memAlloc) */
++    /* 0x04 */ NJPTR(BtlActor) unit;
++    /* 0x08 */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x0C */ NJPTR(void) motMtx; /* a native motion matrix (memAlloc) */
+     /* 0x10 */ f32 alpha;
+     /* 0x14 */ f32 frameIdx;
+-    /* 0x18 */ NJS_OBJECT* uv; /* from btlNodeGetRootModel */
++    /* 0x18 */ NJPTR(NJS_OBJECT) uv; /* from btlNodeGetRootModel */
+     /* 0x1C */ TrailEffParam p;
+ } TrailEffWork;
+@@ -140,11 +140,11 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 tick;
+-    /* 0x04 */ BtlActor* unit;
+-    /* 0x08 */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x04 */ NJPTR(BtlActor) unit;
++    /* 0x08 */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x0C */ f32 alpha;
+     /* 0x10 */ s16 idx;
+     /* 0x12 */ u8 pad12[0x2];
+     /* 0x14 */ f32 frameIdx;
+-    /* 0x18 */ NJS_OBJECT* uv; /* from btlNodeGetRootModel */
++    /* 0x18 */ NJPTR(NJS_OBJECT) uv; /* from btlNodeGetRootModel */
+     /* 0x1C */ HitEffParam p;
+     /* 0x1BC */ s32 hit;

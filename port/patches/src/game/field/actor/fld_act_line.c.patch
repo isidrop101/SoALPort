@@ -1,0 +1,12 @@
+index 265ab5df6e840308eed907977fbfc491acfe1c38
+--- a/src/game/field/actor/fld_act_line.c
++++ b/src/game/field/actor/fld_act_line.c
+@@ -328,4 +328,8 @@
+     switch (kind) {
+     case 1:
++        /* PC: on the GC case 1 jumps straight to the epilogue and returns r3 = `e`
++         * (`result` is not set in src/, original UB); fldManRunCmds only tests it != 0
++         * to keep running the record list, so 1 is the same answer. */
++        result = 1;
+         break;
+     case 4:

@@ -1,0 +1,71 @@
+diff --git a/src/game/sys/sys_os_heap.c b/src/game/sys/sys_os_heap.c
+index 9dfc00c5..d24b4b3e 100644
+--- a/src/game/sys/sys_os_heap.c
++++ b/src/game/sys/sys_os_heap.c
+@@ -194,7 +194,9 @@ OSHeapHandle OSSetCurrentHeap(OSHeapHandle heap) {
+     return old;
+ }
+ 
++extern unsigned soa_hc_pad(void);extern void soa_hc_on_alloc(void*,unsigned);
+ void* OSResizeFromHeap(OSHeapHandle heap, void* ptr, u32 newSize) {
++    u32 hcuser = newSize;
+     HeapDesc* hd;
+     Cell* cell;
+     Cell* rest;
+@@ -202,15 +204,17 @@ void* OSResizeFromHeap(OSHeapHandle heap, void* ptr, u32 newSize) {
+ 
+     cell = (Cell*)((char*)ptr - HEADERSIZE);
+     hd = &HeapArray[heap];
+-    newSize = ROUNDUP32(newSize + HEADERSIZE);
++    newSize = ROUNDUP32(newSize + soa_hc_pad() + HEADERSIZE);
+     leftover = cell->size - newSize;
+ 
+     if (leftover < 0) {
+         return NULL;
+     }
+     if (leftover < (u32)(MINOBJSIZE + HEADERSIZE)) {
++        soa_hc_on_alloc(cell, hcuser);
+         return ptr;
+     }
++    soa_hc_on_alloc(cell, hcuser);
+     cell->size = newSize;
+     rest = (Cell*)((char*)cell + newSize);
+     rest->size = leftover;
+diff --git a/src/game/sys/sys_os_heap.c b/src/game/sys/sys_os_heap.c
+index 4f3563bb..4df9fa4a 100644
+--- a/src/game/sys/sys_os_heap.c
++++ b/src/game/sys/sys_os_heap.c
+@@ -63,8 +63,11 @@ void* OSAllocClearFromHeap(OSHeapHandle heap, u32 size) {
+     return ptr;
+ }
+ 
++extern unsigned soa_hc_pad(void);extern void soa_hc_on_alloc(void*,unsigned);extern void soa_hc_scan(void*,const char*);
+ void* OSAllocFromHeap(OSHeapHandle heap, u32 size) {
+     HeapDesc* hd = &HeapArray[heap];
++    u32 hcuser = size;
++    soa_hc_scan(hd->allocated, "alloc"); size += soa_hc_pad();
+     Cell* cell;
+     s32 sizeAligned = ROUNDUP32(size + HEADERSIZE);
+     Cell* newcell;
+@@ -115,6 +118,7 @@ void* OSAllocFromHeap(OSHeapHandle heap, u32 size) {
+     }
+ 
+     hd->allocated = DLAddFront(hd->allocated, cell);
++    soa_hc_on_alloc(cell, hcuser);
+     return (u8*)cell + ALIGNMENT;
+ }
+ 
+diff --git a/src/game/sys/sys_os_heap.c b/src/game/sys/sys_os_heap.c
+index b50a8ee7..7a97d2e4 100644
+--- a/src/game/sys/sys_os_heap.c
++++ b/src/game/sys/sys_os_heap.c
+@@ -32,7 +32,9 @@ static Cell* DLExtract(Cell* list, Cell* cell) {
+     return list;
+ }
+ 
++extern void soa_hc_on_free(void*);
+ void OSFreeToHeap(OSHeapHandle heap, void* ptr) {
++    soa_hc_on_free(ptr);
+     HeapDesc* hd = &HeapArray[heap];
+     Cell* cell = (Cell*)((u8*)ptr - HEADERSIZE);
+ 

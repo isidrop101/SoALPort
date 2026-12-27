@@ -1,0 +1,10 @@
+index 89ffdba4342f999afef9d27642e984df8a797e00
+--- a/src/game/battle/btl_preload.c
++++ b/src/game/battle/btl_preload.c
+@@ -407,5 +407,5 @@
+              * NULL, and of more than three calls the rest is lost. */
+             second = first->next;
+-            third = second->next;
++            third = second != NULL ? second->next : NULL; /* PC: with one waiting call the original reads address 4 */
+             if (second != NULL && third != NULL) {
+             btlState.pending = first;

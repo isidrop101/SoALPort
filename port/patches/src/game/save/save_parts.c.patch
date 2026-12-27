@@ -1,0 +1,95 @@
+index e167b3b225597571b79300b4d938b49019052e46
+--- a/src/game/save/save_parts.c
++++ b/src/game/save/save_parts.c
+@@ -46,31 +46,51 @@
+ 
+ /* The sprites, and the icons of the Dreamcast's memory card: what the columns are is in game/data/menu.h. */
+-const UiSpriteData saveSpriteTable[2] = {
++/* PC: the code walks from saveSpriteTable over the lists behind it (SaveSprTbl), so they stay one object. */
++/* The label NAME inside WHOLE: the code may say it by its name or by its distance from the first one. */
++#define PART(type, member, name, at) \
++    _Static_assert(__builtin_offsetof(type, member) == at, #name); \
++    __asm__(".globl " #name "\n.set " #name ", whole + " #at)
++
++typedef struct Whole {
++    UiSpriteData m0[2];
++    UiSpriteData m1[7];
++    UiSpriteData m2[1];
++    UiSpriteData m3[2];
++    UiSpriteData m4[1];
++    UiSpriteData m5[2];
++    UiSpriteSetData m6[2][2];
++} Whole;
++
++__attribute__((used)) static const Whole whole = {
++    {
+ #include "saveSpriteTable.inc"
+-};
+-
+-const UiSpriteData savePartTitleSprList[7] = {
++    },
++    {
+ #include "savePartTitleSprList.inc"
+-};
+-
+-const UiSpriteData saveSlotAOffSprList[1] = {
++    },
++    {
+ #include "saveSlotAOffSprList.inc"
+-};
+-
+-const UiSpriteData saveSlotAOnSprList[2] = {
++    },
++    {
+ #include "saveSlotAOnSprList.inc"
+-};
+-
+-const UiSpriteData saveSlotBOffSprList[1] = {
++    },
++    {
+ #include "saveSlotBOffSprList.inc"
+-};
+-
+-const UiSpriteData saveSlotBOnSprList[2] = {
++    },
++    {
+ #include "saveSlotBOnSprList.inc"
+-};
+-
+-const UiSpriteSetData saveSlotBtnSets[2][2] = {
++    },
++    {
+ #include "saveSlotBtnSets.inc"
+-};
++    },
++};
++
++PART(Whole, m0, saveSpriteTable, 0x0);
++PART(Whole, m1, savePartTitleSprList, 0x28);
++PART(Whole, m2, saveSlotAOffSprList, 0xB4);
++PART(Whole, m3, saveSlotAOnSprList, 0xC8);
++PART(Whole, m4, saveSlotBOffSprList, 0xF0);
++PART(Whole, m5, saveSlotBOnSprList, 0x104);
++PART(Whole, m6, saveSlotBtnSets, 0x130);
+ 
+ const UiSpriteData savePartYesNoSprList[3] = {
+@@ -507,4 +527,10 @@
+     return p;
+ }
++
++/* the whole GC table the span (port/data/types.tsv, 0x802B4A00) covers */
++typedef struct SaveSprTbl {
++    UiSprite spr[15];
++    UiSpriteSet sets[4];
++} SaveSprTbl;
+ 
+ void savePartPanelTick(SavePart* p) {
+@@ -860,5 +886,7 @@
+             }
+             fx2 = p->fx;
+-            sets = (UiSpriteSet(*)[2])(tbl + 15);
++            /* PC: the four {list,count} sets follow the 15 UiSprites of the table; with host
++             * 16-byte sets they sit at the (8-aligned) member offset of the data2c span, not at tbl + 15 */
++            sets = (UiSpriteSet(*)[2])((SaveSprTbl*)saveSpriteTable)->sets;
+             list = sets[fx2->page][sel].list;
+             count = sets[fx2->page][sel].count;

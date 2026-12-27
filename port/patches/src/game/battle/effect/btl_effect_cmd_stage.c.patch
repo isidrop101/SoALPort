@@ -1,0 +1,38 @@
+index 58865d3ac63d02ea109ec47fd268bf447d088034
+--- a/src/game/battle/effect/btl_effect_cmd_stage.c
++++ b/src/game/battle/effect/btl_effect_cmd_stage.c
+@@ -370,6 +370,6 @@
+         st->savedTexList = st->actor->work->inst.texList;
+         st->savedDrawMode = st->actor->work->inst.drawMode;
+-        njObjectClone(job->inst.root, &st->clone);
+-        btlNodeSwapMesh(st->clone, chr->object, 0, &st->savedMesh);
++        NJOBJCLONE(job->inst.root, st->clone);
++        NJSWAPMESH(st->clone, chr->object, 0, st->savedMesh);
+         st->actor->work->inst.texList = job->inst.texList;
+         st->actor->work->inst.drawMode = 4;
+@@ -394,5 +394,5 @@
+         btlSetFaceTex(st->actor, -1);
+         st->actor->work->inst.drawMode = st->savedDrawMode;
+-        btlNodeSwapMesh(st->clone, chr->object, 2, &st->savedMesh);
++        NJSWAPMESH(st->clone, chr->object, 2, st->savedMesh);
+         memFree(st->savedMesh);
+         memFree(st->clone);
+@@ -473,9 +473,9 @@
+             w->scaleCount = w->param->scaleCount;
+             w->scale2Count = w->param->scale2Count;
+-            btlResGetMotion(job->inst.res->data, (void*)&job->inst.motion, 0, job->inst.block);
++            NJGETMOTION(job->inst.res->data, job->inst.motion, 0, job->inst.block);
+             w->anim.trk = job->inst.motion;
+             w->anim.step = w->param->frameStep;
+             if (w->param->uvU != 0 || w->param->uvV != 0) {
+-                btlNodeGetRootModel(job->inst.root, &w->uv);
++                NJROOTMODEL(job->inst.root, w->uv);
+                 njCnkDataOrTinyTexHead(job->inst.root, 0);
+             }
+@@ -731,5 +731,5 @@
+         w->scale = w->cmd->scale;
+         btlVecCopy(&w->cmd->trans, &chr->trans2);
+-        njObjectClone(w->actor->work->inst.root, &w->clone);
++        NJOBJCLONE(w->actor->work->inst.root, w->clone);
+         chr->clone = w->clone;
+         btlNodeCopyVisMask(w->actor->work->inst.root, w->clone, w->actor->work->inst.nodes, w->cmd->nodeMask, 0x1E0);

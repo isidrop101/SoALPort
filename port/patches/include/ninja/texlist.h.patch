@@ -1,0 +1,21 @@
+index 1c3c37d8b1bc786b2fb51453c86b782afc0a167c
+--- a/include/ninja/texlist.h
++++ b/include/ninja/texlist.h
+@@ -9,14 +9,14 @@
+  * the disc. */
+ typedef struct ResEnt {
+-    /* 0x0 */ void* data; /* texture name / image / descriptor              */
++    /* 0x0 */ NJPTR(void) data; /* texture name / image / descriptor              */
+     /* 0x4 */ u32 flags;        /* bits 0x5C000000 pick the loader; 0x200000 bound */
+     /* 0x8 */ union {
+         s32 id;                         /* in a file: the size of the image */
+-        struct ResMgrEnt* rec;    /* once bound (resListBindSlot, recGroupBind) */
++        NJPTR(struct ResMgrEnt) rec;    /* once bound (resListBindSlot, recGroupBind) */
+     };
+ } ResEnt; /* 0xC */
+ 
+ typedef struct ResList {
+-    /* 0x0 */ ResEnt* ent;
++    /* 0x0 */ NJPTR(ResEnt) ent;
+     /* 0x4 */ u32 count;
+ } ResList;

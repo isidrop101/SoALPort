@@ -1,0 +1,10 @@
+index 37b5534b976144ebcb92e1ceca6f259b71f5ad31
+--- a/include/game/shipbattle/ui/sb_ui_status.h
++++ b/include/game/shipbattle/ui/sb_ui_status.h
+@@ -16,5 +16,5 @@
+ /* what sbStsGaugeAdd takes */
+ typedef struct SbStsInit {
+-    /* 0x00 */ ResList* tagTex; /* the ship's picture and name; NULL = a general picture */
++    /* 0x00 */ NJPTR(ResList) tagTex; /* the ship's picture and name; NULL = a general picture */
+     /* 0x04 */ s32 tagNo;             /* which texture of the list */
+     /* 0x08 */ s16 slot;

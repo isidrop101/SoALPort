@@ -1,0 +1,24 @@
+index 5c93fa4510dc65fad151214cedce1c49015bff35
+--- a/include/game/shop/wshop.h
++++ b/include/game/shop/wshop.h
+@@ -13,5 +13,5 @@
+ /* One selectable party member on the equip screen: the record and a copy of what the pages show. */
+ typedef struct WshopEntry {
+-    /* 0x00 */ PartyMember* chara;
++    /* 0x00 */ NJPTR(PartyMember) chara;
+     /* 0x04 */ s8 charNo; /* index into gCharaWork, -1 = empty */
+     /* 0x05 */ s8 level;
+@@ -63,5 +63,5 @@
+     /* 0x037 */ u8 shipParts; /* the ship's rows are 0 = its guns, 1 = its parts */
+     /* 0x038 */ WshopEntry entry[4];
+-    /* 0x0C8 */ const char* shipName;
++    /* 0x0C8 */ NJPTR(const char) shipName;
+     /* 0x0CC */ u8 shipId;
+     /* 0x0CD */ u8 pad0CD;
+@@ -83,5 +83,5 @@
+     /* 0x12C */ u8 unk12C; /* set to 0, never read */
+     /* 0x130 */ u8 pad130[0xC4];
+-    /* 0x1F4 */ struct ShopPart* bg;
++    /* 0x1F4 */ NJPTR(struct ShopPart) bg;
+     /* 0x1F8 */ struct ShopPart* parts[20]; /* WshopPart; 19 are used */
+     /* 0x248 */ u8 pad248[0x78];

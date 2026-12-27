@@ -1,0 +1,34 @@
+index 53fd9868168bca009cc55b46228926d848849802
+--- a/src/game/gfx/gfx_sprite_bank.c
++++ b/src/game/gfx/gfx_sprite_bank.c
+@@ -162,4 +162,9 @@
+     SprBank* p = bank;
+ 
++    /* PC: the save screen's backdrop part draws one more frame after uiBankFree (slot NULL); on
++     * the GameCube that read the zero page, on the host it faults.  NULL list = nothing drawn. */
++    if (p == NULL) {
++        return NULL;
++    }
+     return p->payload + p->offsets[i];
+ }
+@@ -210,5 +215,5 @@
+ 
+ void sprBankBind(SprBank* p, u32* blob) {
+-    p->blob = blob;
++    p->blob = SPR_BANK_BIND(blob);
+     p->count = p->blob[0];
+     p->payload = (u8*)p->blob + (p->count + 1) * 4;
+@@ -221,5 +226,5 @@
+ 
+ void sprResLoadArq(SprBank* p, s32 id) {
+-    p->blob = arqFetch(id);
++    p->blob = SPR_BANK_LOAD(arqFetch(id));
+     p->count = p->blob[0];
+     p->payload = (u8*)p->blob + (p->count + 1) * 4;
+@@ -232,5 +237,5 @@
+ 
+ void sprResLoadFile(SprBank* p, const char* path) {
+-    p->blob = fioReadFile(path);
++    p->blob = SPR_BANK_LOAD(fioReadFile(path));
+     p->count = p->blob[0];
+     p->payload = (u8*)p->blob + (p->count + 1) * 4;

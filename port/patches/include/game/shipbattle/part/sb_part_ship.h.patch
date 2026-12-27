@@ -1,0 +1,10 @@
+index 7ae3ac611ed5bdf08ba37938b7a9a4ff0f1057bc
+--- a/include/game/shipbattle/part/sb_part_ship.h
++++ b/include/game/shipbattle/part/sb_part_ship.h
+@@ -63,5 +63,5 @@
+ #define SBSHIPWORK_OFS(m) ((s32)(long)&((SbShipWork*)0)->m)
+ 
+-typedef char SbShipWork_size_check[(sizeof(SbShipWork) == 0xC14) ? 1 : -1];
++typedef char SbShipWork_size_check[(sizeof(void*) != 4 || sizeof(SbShipWork) == 0xC14) ? 1 : -1];
+ 
+ #endif

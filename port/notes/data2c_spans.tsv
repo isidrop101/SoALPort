@@ -1,0 +1,47 @@
+# port/tools/data2c.py check --write: SPANS -- a C declaration larger than its label that covers the
+# following labels is emitted as ONE object (span, d2c_span_<ADDR>) of the declared type; each covered
+# label is an assembler alias (.set) at its member's offset (gc_off on GC, pc_off on PC).  C code keeps
+# using the label names.  BLOCKED rows: the candidate and why it stays separate objects.  No values.
+head_addr	span	label	status	gc_off	pc_off	label_size	member	span_gc_size	span_pc_size	view_type
+0x802B1410	d2c_span_802B1410	fldA099aMldName	alias	0x0	0x0	0xC	(start)	0x1C	0x1C	[16]char
+0x802B1410	d2c_span_802B1410	fldTileMldFmt	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0xC	0xC	0x10	[12]	0x1C	0x1C	[16]char
+0x802D98B8	d2c_span_802D98B8	mcardNoCardMsg	alias	0x0	0x0	0x24	(start)	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D98DC	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x24	0x24	0x54	[36]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9930	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x78	0x78	0x54	[120]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9984	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0xCC	0xCC	0x44	[204]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D99C8	alias	0x110	0x110	0x44	[272]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9A0C	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x154	0x154	0x50	[340]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9A5C	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x1A4	0x1A4	0x50	[420]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9AAC	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x1F4	0x1F4	0x40	[500]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9AEC	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x234	0x234	0x40	[564]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9B2C	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x274	0x274	0x60	[628]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9B8C	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x2D4	0x2D4	0x60	[724]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9BEC	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x334	0x334	0x48	[820]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9C34	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x37C	0x37C	0x60	[892]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9C94	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x3DC	0x3DC	0x5C	[988]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9CF0	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x438	0x438	0x30	[1080]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9D20	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x468	0x468	0x44	[1128]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9D64	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x4AC	0x4AC	0x30	[1196]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9D94	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x4DC	0x4DC	0x2C	[1244]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9DC0	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x508	0x508	0x2C	[1288]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9DEC	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x534	0x534	0x3C	[1332]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9E28	alias	0x570	0x570	0x34	[1392]	0x6E4	0x6E4	[1760]char
+0x802D98B8	d2c_span_802D98B8	lbl_802D9E5C	alias,MISALIGNED(pc_off not 16-aligned under a real view member: x86-64 clang assumes 16-aligned arrays >= 16 B -- give it an aligned slot or keep its C declarations non-array)	0x5A4	0x5A4	0x140	[1444]	0x6E4	0x6E4	[1760]char
+0x80303438	d2c_span_80303438	effRotAxesYxz	alias	0x0	0x0	0xC	(start)	0x18	0x18	{a:{x:f32,y:f32,z:f32},b:{x:f32,y:f32,z:f32}}
+0x80303438	d2c_span_80303438	lbl_80303444	alias	0xC	0xC	0xC	.b	0x18	0x18	{a:{x:f32,y:f32,z:f32},b:{x:f32,y:f32,z:f32}}
+0x80303450	d2c_span_80303450	effRotAxesXyz	alias	0x0	0x0	0xC	(start)	0x18	0x18	{a:{x:f32,y:f32,z:f32},b:{x:f32,y:f32,z:f32}}
+0x80303450	d2c_span_80303450	lbl_8030345C	alias	0xC	0xC	0xC	.b	0x18	0x18	{a:{x:f32,y:f32,z:f32},b:{x:f32,y:f32,z:f32}}
+0x8030E830	d2c_span_8030E830	sysLights	alias	0x0	0x0	0x1E0	(start)	0x1EC	0x1F0	{pad00:[8]u8,cams:[12]{pos:{x:f32,y:f32,z:f32},unk0C:f32,unk10:f32,rot:{x:f32,y:f32,z:f32},pad20:[8]u8}}
+0x8030E830	d2c_span_8030E830	fldCamLock	alias	0x1E0	0x1E0	0xC	.cams[11].pad20	0x1EC	0x1F0	{pad00:[8]u8,cams:[12]{pos:{x:f32,y:f32,z:f32},unk0C:f32,unk10:f32,rot:{x:f32,y:f32,z:f32},pad20:[8]u8}}
+0x80311A14	d2c_span_80311A14	padHoldFrames	alias	0x0	0x0	0x30	(start)	0x4C	0x50	[6]{rep:[12]s8}
+0x80311A14	d2c_span_80311A14	padRecActiveCopy	alias	0x30	0x30	0x1C	[4]	0x4C	0x50	[6]{rep:[12]s8}
+0x80311AC0	d2c_span_80311AC0	fldAreaCur	alias	0x0	0x0	0x14	(start)	0x40	0x6C	{unk0:s32,id:s32,pad08:[24]u8}
+0x80311AC0	d2c_span_80311AC0	gGameState	alias	0x14	0x20	0x2C	.pad08[12]	0x40	0x6C	{unk0:s32,id:s32,pad08:[24]u8}
+0x80346C00	d2c_span_80346C00	btlMenuAllyList	alias	0x0	0x0	0x1	(start)	0x4	0x4	[4]s8
+0x80346C00	d2c_span_80346C00	gap_08_80346C01_sbss	alias	0x1	0x1	0x3	[1]	0x4	0x4	[4]s8
+0x80347148	d2c_span_80347148	menuOptValues	alias	0x0	0x0	0x1	(start)	0x4	0x4	[4]s8
+0x80347148	d2c_span_80347148	gap_08_80347149_sbss	alias	0x1	0x1	0x3	[1]	0x4	0x4	[4]s8
+0x8034717C	d2c_span_8034717C	memdrvChanState	alias	0x0	0x0	0x1	(start)	0x4	0x6	[2]u8
+0x8034717C	d2c_span_8034717C	gap_08_8034717D_sbss	alias	0x1	0x1	0x3	[1]	0x4	0x6	[2]u8
+0x803474AC	d2c_span_803474AC	fldSavedGndNoTbl	alias	0x0	0x0	0x2	(start)	0x4	0x4	[2]s16
+0x803474AC	d2c_span_803474AC	gap_08_803474AE_sbss	alias	0x2	0x2	0x2	[1]	0x4	0x4	[2]s16

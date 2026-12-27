@@ -1,0 +1,13 @@
+index bb05b8e22bd56b44e773b7687f5a7be47d28f328
+--- a/include/game/battle/effect/btl_effect_cmd_offset_move.h
++++ b/include/game/battle/effect/btl_effect_cmd_offset_move.h
+@@ -18,7 +18,7 @@
+     /* 0x00 */ u16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ Vec3f home;
+-    /* 0x14 */ OffsetMoveParam* param;
++    /* 0x14 */ NJPTR(OffsetMoveParam) param;
+ } OffsetMoveWork;
+ 

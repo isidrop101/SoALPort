@@ -1,0 +1,189 @@
+index 3dcc1d1ed519f76ee905ef06059a2512b218da9f
+--- a/src/game/model/nj_chunk_edit.c
++++ b/src/game/model/nj_chunk_edit.c
+@@ -263,9 +263,9 @@
+                     *(u8**)&chunk += 4;
+                     if (force == 0) {
+-                        if (*(u32*)chunk != skip) {
+-                            *(u32*)chunk = color;
++                        if (*(u32*)chunk != CNKCOL32(skip)) {
++                            *(u32*)chunk = CNKCOL32(color);
+                         }
+                     } else {
+-                        *(u32*)chunk = color;
++                        *(u32*)chunk = CNKCOL32(color);
+                     }
+                     break;
+@@ -279,9 +279,9 @@
+                     *(u8**)&chunk += 8;
+                     if (force == 0) {
+-                        if (*(u32*)chunk != skip) {
+-                            *(u32*)chunk = color;
++                        if (*(u32*)chunk != CNKCOL32(skip)) {
++                            *(u32*)chunk = CNKCOL32(color);
+                         }
+                     } else {
+-                        *(u32*)chunk = color;
++                        *(u32*)chunk = CNKCOL32(color);
+                     }
+                     break;
+@@ -290,9 +290,9 @@
+                     *(u8**)&chunk += 4;
+                     if (force == 0) {
+-                        if (*(u32*)chunk != skip) {
+-                            *(u32*)chunk = color;
++                        if (*(u32*)chunk != CNKCOL32(skip)) {
++                            *(u32*)chunk = CNKCOL32(color);
+                         }
+                     } else {
+-                        *(u32*)chunk = color;
++                        *(u32*)chunk = CNKCOL32(color);
+                     }
+                     break;
+@@ -305,9 +305,9 @@
+                     *(u8**)&chunk += 0xC;
+                     if (force == 0) {
+-                        if (*(u32*)chunk != skip) {
+-                            *(u32*)chunk = color;
++                        if (*(u32*)chunk != CNKCOL32(skip)) {
++                            *(u32*)chunk = CNKCOL32(color);
+                         }
+                     } else {
+-                        *(u32*)chunk = color;
++                        *(u32*)chunk = CNKCOL32(color);
+                     }
+                     break;
+@@ -315,9 +315,9 @@
+                     *(u8**)&chunk += 4;
+                     if (force == 0) {
+-                        if (*(u32*)chunk != skip) {
+-                            *(u32*)chunk = color;
++                        if (*(u32*)chunk != CNKCOL32(skip)) {
++                            *(u32*)chunk = CNKCOL32(color);
+                         }
+                     } else {
+-                        *(u32*)chunk = color;
++                        *(u32*)chunk = CNKCOL32(color);
+                     }
+                     break;
+@@ -326,9 +326,9 @@
+                     *(u8**)&chunk += 8;
+                     if (force == 0) {
+-                        if (*(u32*)chunk != skip) {
+-                            *(u32*)chunk = color;
++                        if (*(u32*)chunk != CNKCOL32(skip)) {
++                            *(u32*)chunk = CNKCOL32(color);
+                         }
+                     } else {
+-                        *(u32*)chunk = color;
++                        *(u32*)chunk = CNKCOL32(color);
+                     }
+                     break;
+@@ -376,5 +376,5 @@
+     }
+     if (isVtx != 0) {
+-        head = *(s16*)(cur + 1);
++        head = NJVL16S(cur + 1);
+     } else {
+         head = cur[0];
+@@ -382,6 +382,6 @@
+     while ((s32)(u8)head != NJD_CE) {
+         if (isVtx != 0) {
+-            size = (u16)*(s16*)cur;
+-            head = *(s16*)(cur + 1);
++            size = (u16)NJVL16S(cur);
++            head = NJVL16S(cur + 1);
+             cur += 2;
+         } else {
+@@ -429,5 +429,5 @@
+ void njCnkDataOrTinyTexHead(void* data, void* flags) {
+     if ((*(u32*)data & 0x80000000) == 0) {
+-        if (strncmp((const char*)data, "NJCM", 4) == 0) {
++        if (NJ_MAGIC_NCMP((const char*)data, "NJCM") == 0) {
+             data = (u8*)data + 8;
+         } else {
+@@ -481,5 +481,5 @@
+ void njCnkDataMaterialColorFill(void* data, void* color, u8 which) {
+     if ((*(u32*)data & 0x80000000) == 0) {
+-        if (strncmp((const char*)data, "NJCM", 4) == 0) {
++        if (NJ_MAGIC_NCMP((const char*)data, "NJCM") == 0) {
+             data = (u8*)data + 8;
+         } else {
+@@ -595,5 +595,5 @@
+ void njCnkDataOrTinyTexId(void* data, u32 flags) {
+     if ((*(u32*)data & 0x80000000) == 0) {
+-        if (strncmp((const char*)data, "NJCM", 4) == 0) {
++        if (NJ_MAGIC_NCMP((const char*)data, "NJCM") == 0) {
+             data = (u8*)data + 8;
+         } else {
+@@ -788,7 +788,7 @@
+         return 0;
+     }
+-    out->size = *(s16*)chunk++;
+-    out->head = *(s16*)chunk++;
+-    out->count = *(s16*)chunk++;
++    out->size = NJVL16S(chunk++);
++    out->head = NJVL16S(chunk++);
++    out->count = NJVL16S(chunk++);
+     chunk++;
+     out->data = (f32*)chunk;
+@@ -820,6 +820,6 @@
+         }
+         chunk++;
+-        head = *(s16*)chunk++;
+-        count = *(s16*)chunk++;
++        head = NJVL16S(chunk++);
++        count = NJVL16S(chunk++);
+         chunk++;
+         wave->base = (Vec*)memAlloc(count * 0xC);
+@@ -873,6 +873,6 @@
+         }
+         chunk++;
+-        head = *(s16*)chunk++;
+-        count = *(s16*)chunk++;
++        head = NJVL16S(chunk++);
++        count = NJVL16S(chunk++);
+         chunk++;
+         rec->dist = (f32*)memAlloc(count * 4);
+@@ -932,7 +932,7 @@
+ 
+     obj = (NJS_OBJECT*)data;
+-    if (strncmp((const char*)data, "NJCM", 4) == 0) {
++    if (NJ_MAGIC_NCMP((const char*)data, "NJCM") == 0) {
+         obj = (NJS_OBJECT*)((u8*)data + 8);
+-    } else if (strncmp((const char*)data, "NJBM", 4) == 0) {
++    } else if (NJ_MAGIC_NCMP((const char*)data, "NJBM") == 0) {
+         return chunk;
+     }
+@@ -1114,5 +1114,5 @@
+   if (isVtx != 0)
+   {
+-    head = *(u16*)(cur + 1);
++    head = NJVL16(cur + 1);
+   }
+   else
+@@ -1124,6 +1124,6 @@
+     if (isVtx != 0)
+     {
+-      size = *(u16*)cur;
+-      head = *(u16*)(cur + 1);
++      size = NJVL16(cur);
++      head = NJVL16(cur + 1);
+       cur += 2;
+     }
+@@ -1203,5 +1203,5 @@
+     }
+     if (isVtx != 0) {
+-        head = *(s16*)(cur + 1);
++        head = NJVL16S(cur + 1);
+     } else {
+         head = cur[0];
+@@ -1209,6 +1209,6 @@
+     while ((s32)(u8)head != NJD_CE) {
+         if (isVtx != 0) {
+-            size = (u16)*(s16*)cur;
+-            head = *(s16*)(cur + 1);
++            size = (u16)NJVL16S(cur);
++            head = NJVL16S(cur + 1);
+             cur += 2;
+         } else {

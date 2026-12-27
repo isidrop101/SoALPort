@@ -1,0 +1,12 @@
+index c340386e0132502be13dc803962dfbe7190d862c
+--- a/src/ninja/motion/SceneStreamAdvance.c
++++ b/src/ninja/motion/SceneStreamAdvance.c
+@@ -8,6 +8,6 @@
+ 
+     p += gSceneStream->span2;
+-    gSceneStream->base = (void**)p;
+-    gSceneStream->items = (void**)p;
++    gSceneStream->base = (NJPTR(void)*)p;
++    gSceneStream->items = (NJPTR(void)*)p;
+     gSceneStream->args = (u32*)(p + gSceneStream->span);
+     gSceneStream->idx = 0;

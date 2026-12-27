@@ -1,0 +1,12 @@
+index 93754f75affcb28785e60256024d3cd52cc19131
+--- a/src/game/field/fld_path_slot.c
++++ b/src/game/field/fld_path_slot.c
+@@ -137,5 +137,7 @@
+         /* fallthrough */
+     case 1:
+-        if (n == 0) {
++        /* PC: the original reads an uninitialised `n`, which on the GC is r3 =
++         * `task` (never 0), so state 1 never advances here (docs/original_ub.md). */
++        if (0) {
+             task->hdr.state = 2;
+         }

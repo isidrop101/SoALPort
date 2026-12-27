@@ -1,0 +1,24 @@
+index 06c59a592514ad23919c555f900f1e797b67b02e
+--- a/src/game/battle/effect/btl_effect_draw.c
++++ b/src/game/battle/effect/btl_effect_draw.c
+@@ -41,5 +41,5 @@
+     u32 argb;
+     struct {
+-        u8 a, r, g, b;
++        ARGB_FIELDS(a, r, g, b);
+     } c;
+ } ScrCol;
+@@ -1029,5 +1029,5 @@
+ 
+     resMgrSetList(&resCtx);
+-    resMgrBind(0x1869E);
++    CAPTURE_BIND(0x1869E);
+     z = sysPrioToZ(prio);
+     vtx[0].x = quad->pos[0].x;
+@@ -1100,5 +1100,5 @@
+             texOut++;
+         }
+-        resMgrBind(0x1869E);
++        CAPTURE_BIND(0x1869E);
+         XformPushEx();
+         njCnkSetEasyMultiLightMatrices();

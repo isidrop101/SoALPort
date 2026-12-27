@@ -1,0 +1,13 @@
+index 72b2f22abd82bde76e9351247062ce3ad1cd0eb1
+--- a/src/game/battle/effect/btl_effect_cmd_tex_change.c
++++ b/src/game/battle/effect/btl_effect_cmd_tex_change.c
+@@ -37,7 +37,7 @@
+             break;
+         }
+-        memAllocClear(&cmd->texList, sizeof(ResList), 0);
++        NJALLOCCLR(cmd->texList, sizeof(ResList), 0);
+         *cmd->texList = *blk->inst.texList;
+-        memAllocClear(&cmd->texList->ent, blk->inst.texList->count * sizeof(ResEnt), 0);
++        NJALLOCCLR(cmd->texList->ent, blk->inst.texList->count * sizeof(ResEnt), 0);
+         memcpy(cmd->texList->ent, blk->inst.texList->ent, blk->inst.texList->count * sizeof(ResEnt));
+         for (i = 0, off = 0; i < blk->inst.texList->count; i++, off += sizeof(ResEnt)) {

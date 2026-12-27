@@ -1,0 +1,64 @@
+index 9ae0d96c80dd4e7973ca13b3652a20b6d148f911
+--- a/src/game/sys/main.c
++++ b/src/game/sys/main.c
+@@ -122,5 +122,5 @@
+ #define LINE_RESET 0x6FE
+ #define ALT_HEAP_SIZE 0x640000
+-#define SOT_HEAP_SIZE 0x22500
++#define SOT_HEAP_SIZE (0x22500 + 0x4000) /* PC: the directory (SotList) and the heap's own records are larger with pointers of 8 bytes */
+ 
+ s32 sysLanguage = LANG_ENGLISH;
+@@ -134,9 +134,19 @@
+ char sotErrorText[] = "SOT ERROR";
+ 
+-#define SWAP16(x) (u16)((((x) & 0xFF) << 8) | (((x) >> 8) & 0xFF))
++/* PC: the language file is little-endian, like the host: nothing to swap.  Its records hold an offset of 4 bytes where SotList has a pointer. */
++#define SWAP16(x) (x)
++
++typedef struct SotFileList {
++    char name[0x20];
++    u32 text;
++    u16 unk24;
++    u16 unk26;
++    u16 count;
++    u16 unk2A;
++    u32 unk2C;
++} SotFileList; /* 0x30 */
+ 
+ static inline u32 sotSwap32(u32 x)
+ {
+-    x = ((x << 24) & 0xFF000000) | ((x << 8) & 0xFF0000) | ((x >> 8) & 0xFF00) | ((x >> 24) & 0xFF);
+     return x;
+ }
+@@ -284,5 +294,5 @@
+ {
+     SotHead* head = (SotHead*)sotFile;
+-    SotList* list;
++    SotFileList* list;
+     OSHeapHandle old;
+     s32 size;
+@@ -297,8 +307,8 @@
+     OSSetCurrentHeap(old);
+     if (sotDir != NULL) {
+-        list = (SotList*)(sotFile + sizeof(SotHead));
++        list = (SotFileList*)(sotFile + sizeof(SotHead));
+         for (i = 0; i < sotHead.count; i++) {
+             strcpy(sotDir[i].name, list->name);
+-            sotDir[i].text = (char*)(sotFile + sotSwap32((u32)list->text));
++            sotDir[i].text = (char*)(sotFile + sotSwap32(list->text));
+             sotDir[i].unk24 = SWAP16(list->unk24);
+             sotDir[i].unk26 = SWAP16(list->unk26);
+@@ -853,4 +863,5 @@
+         VIInit();
+         CARDInit();
++#ifdef __MWERKS__
+         asm {
+             li r3, 0x4
+@@ -867,4 +878,7 @@
+             mtspr GQR5, r3
+         }
++#else
++        /* Sets how packed values are read and written: u8, u16, s8 and s16, not scaled. */
++#endif
+         sysBootArenaLo = (uptr)OSGetArenaLo();
+         sysBootArenaHi = (uptr)OSGetArenaHi();

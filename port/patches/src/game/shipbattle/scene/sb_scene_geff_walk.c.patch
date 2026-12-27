@@ -1,0 +1,19 @@
+index 3cd8dc078276cb8713f8ca26b9cfe50c3bc974ab
+--- a/src/game/shipbattle/scene/sb_scene_geff_walk.c
++++ b/src/game/shipbattle/scene/sb_scene_geff_walk.c
+@@ -688,12 +688,12 @@
+                 switch ((u8)chunk->head) {
+                 case 0x14:
+-                    nodeColor = NjSwap24(*(u32*)&chunk->w[0]);
++                    nodeColor = NjSwap24(NJ_PL32(&chunk->w[0]));
+                     break;
+                 case 0x15:
+                 case 0x16:
+-                    nodeColor = NjSwap24(*(u32*)&chunk->w[1]);
++                    nodeColor = NjSwap24(NJ_PL32(&chunk->w[1]));
+                     break;
+                 case 0x17:
+-                    nodeColor = NjSwap24(*(u32*)&chunk->w[2]);
++                    nodeColor = NjSwap24(NJ_PL32(&chunk->w[2]));
+                     break;
+                 }

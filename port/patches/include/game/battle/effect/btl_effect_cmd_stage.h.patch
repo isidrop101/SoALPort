@@ -1,0 +1,155 @@
+index 1ef9f4cf64b9c609b532712c1241a86a57900c2b
+--- a/include/game/battle/effect/btl_effect_cmd_stage.h
++++ b/include/game/battle/effect/btl_effect_cmd_stage.h
+@@ -29,5 +29,5 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ s8 count;
+     /* 0x09 */ s8 ids[8];
+@@ -37,5 +37,5 @@
+     /* 0x80 */ s32 savedRot[8];
+     /* 0xA0 */ u8 padA0[0x4];
+-    /* 0xA4 */ MagicHaichi2Param* cmd;
++    /* 0xA4 */ NJPTR(MagicHaichi2Param) cmd;
+ } MagicHaichi2Work;
+ 
+@@ -63,5 +63,5 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 tick;
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ f32 colorStep[3];
+     /* 0x14 */ f32 ambientStep[3];
+@@ -79,5 +79,5 @@
+     /* 0xE8 */ s32 held;
+     /* 0xEC */ u32 savedHeld;
+-    /* 0xF0 */ StageLight2Param* cmd;
++    /* 0xF0 */ NJPTR(StageLight2Param) cmd;
+ } StageLight2Work;
+ 
+@@ -92,9 +92,9 @@
+     /* 0x02 */ u8 savedDrawMode;
+     /* 0x03 */ u8 pad03;
+-    /* 0x04 */ void* savedMesh;
+-    /* 0x08 */ NJS_OBJECT* clone;
+-    /* 0x0C */ ResList* savedTexList;
+-    /* 0x10 */ BtlActor* actor;
+-    /* 0x14 */ DupliMotionParam* cmd;
++    /* 0x04 */ NJPTR(void) savedMesh;
++    /* 0x08 */ NJPTR(NJS_OBJECT) clone;
++    /* 0x0C */ NJPTR(ResList) savedTexList;
++    /* 0x10 */ NJPTR(BtlActor) actor;
++    /* 0x14 */ NJPTR(DupliMotionParam) cmd;
+ } DupliMotionWork;
+ 
+@@ -132,6 +132,6 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 tick;
+-    /* 0x04 */ BtlActor* unit;
+-    /* 0x08 */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x04 */ NJPTR(BtlActor) unit;
++    /* 0x08 */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x0C */ f32 alpha;
+     /* 0x10 */ s16 tex;
+@@ -141,10 +141,10 @@
+     /* 0x1A */ s16 scale2Count;
+     /* 0x1C */ Vec3f org;
+-    /* 0x28 */ NJS_OBJECT* uv;
++    /* 0x28 */ NJPTR(NJS_OBJECT) uv;
+     /* 0x2C */ BtlKeyAnim anim;
+     /* 0x54 */ Vec3f saved;
+     /* 0x60 */ u8 pad60[0x4];
+     /* 0x64 */ s32 owned;
+-    /* 0x68 */ PutModelMinusParam* param;
++    /* 0x68 */ NJPTR(PutModelMinusParam) param;
+     /* 0x6C */ s32 savedTex;
+ } PutModelMinusWork;
+@@ -170,6 +170,6 @@
+     /* 0x02 */ u8 pad02[0x2];
+     /* 0x04 */ f32 scale;
+-    /* 0x08 */ BtlActor* actor;
+-    /* 0x0C */ void* attach[2]; /* the attach matrices (btlEffAttachCreate) */
++    /* 0x08 */ NJPTR(BtlActor) actor;
++    /* 0x0C */ NJPTR(void) attach[2]; /* the attach matrices (btlEffAttachCreate) */
+     /* 0x14 */ u8 unit;
+     /* 0x15 */ u8 pad15[0x3];
+@@ -178,6 +178,6 @@
+     /* 0x30 */ s16 mode;
+     /* 0x32 */ u8 pad32[0x2];
+-    /* 0x34 */ NJS_OBJECT* clone;
+-    /* 0x38 */ HighShdParam* cmd;
++    /* 0x34 */ NJPTR(NJS_OBJECT) clone;
++    /* 0x38 */ NJPTR(HighShdParam) cmd;
+ } HighShdWork;
+ 
+@@ -204,5 +204,5 @@
+     /* 0x00 */ s16 step;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ s16 timer;
+     /* 0x0A */ u8 pad0A[0x2];
+@@ -213,5 +213,5 @@
+     /* 0x2C */ f32 pos;
+     /* 0x30 */ BtlVibRec vib;
+-    /* 0x38 */ PulPackParam* cmd;
++    /* 0x38 */ NJPTR(PulPackParam) cmd;
+ } PulPackWork;
+ 
+@@ -242,8 +242,8 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ u8 pad08[0x8];
+     /* 0x10 */ BtlScreenTint box;
+-    /* 0x3C */ ScreenEffParam* cmd;
++    /* 0x3C */ NJPTR(ScreenEffParam) cmd;
+ } ScreenEffWork;
+ 
+@@ -265,5 +265,5 @@
+ /* The record btlPendingAppend hands to the draw callback. */
+ typedef struct ExtCharaDraw {
+-    /* 0x00 */ BtlActor* actor; /* the record sits inside the ExtCharaWork */
++    /* 0x00 */ NJPTR(BtlActor) actor; /* the record sits inside the ExtCharaWork */
+     /* 0x04 */ s8 drawMode;
+     /* 0x05 */ u8 blend;
+@@ -278,7 +278,7 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ ExtCharaDraw draw;
+-    /* 0x20 */ ExtCharaParam* cmd;
++    /* 0x20 */ NJPTR(ExtCharaParam) cmd;
+ } ExtCharaWork;
+ 
+@@ -313,6 +313,6 @@
+     /* 0x74 */ s8 pick; /* mode 0: which of the three places */
+     /* 0x75 */ u8 pad75[0x3];
+-    /* 0x78 */ BtlActor* actor;
+-    /* 0x7C */ void* xform; /* matrix the look-at point is carried by */
++    /* 0x78 */ NJPTR(BtlActor) actor;
++    /* 0x7C */ NJPTR(void) xform; /* matrix the look-at point is carried by */
+     /* 0x80 */ f32 dist0;   /* from here on: mode 1 */
+     /* 0x84 */ f32 dist1;
+@@ -325,5 +325,5 @@
+     /* 0xAC */ f32 atStep;
+     /* 0xB0 */ u8 padB0[0x4];
+-    /* 0xB4 */ SysCamera2Param* cmd;
++    /* 0xB4 */ NJPTR(SysCamera2Param) cmd;
+ } SysCamera2Work;
+ 
+@@ -337,8 +337,8 @@
+ /* btlEffCmdAllFadeOut has the same */
+ typedef struct ReviveStopWork {
+-    /* 0x0 */ BtlActor* actor;
++    /* 0x0 */ NJPTR(BtlActor) actor;
+     /* 0x4 */ s16 frame;
+     /* 0x6 */ u8 pad6[0x2];
+-    /* 0x8 */ ReviveStopParam* cmd;
++    /* 0x8 */ NJPTR(ReviveStopParam) cmd;
+ } ReviveStopWork;
+ 

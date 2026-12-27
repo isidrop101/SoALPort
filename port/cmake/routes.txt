@@ -1,0 +1,8 @@
+# Hooked functions whose callers sit in the same file.  The linker's --wrap only catches calls from other files, so the PC build
+# compiles a generated copy of the file in which these calls name the hook (port/tools/wraproute.py; list hits: wrapcheck.py).
+# file                                   function               what the hook is
+game/field/object/fld_obj_registry.c     fldObjFindNoInFile     gameview/fldobjguard.c: the crash guard of B034
+game/field/player/fld_player_main.c      fldPlUpdate            qol/game/movespeed.c: walking speed
+game/sys/sys_memory.c                    memFreeBlock           gameview/mempoison.c: SOA_MEM_POISON
+game/effect/eff_render.c                 effWaveDraw            sdk/widescreen.c: the underwater wave over the whole width (B046)
+game/battle/model/btl_chara_draw.c        btlGridRestamp         gameview/btlgridguard.c: a fighter off the battle grid (B099)

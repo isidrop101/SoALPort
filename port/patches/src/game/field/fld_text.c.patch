@@ -1,0 +1,17 @@
+index 5cbd5fae95bdcbaaf4d80615184776ddd3108b46
+--- a/src/game/field/fld_text.c
++++ b/src/game/field/fld_text.c
+@@ -974,5 +974,5 @@
+     if (1.0f > fade) {
+         if (0.0f < fade) {
+-            ((u8*)&col)[0] = (f32)((u8*)&col)[0] * fade;
++            ((u8*)&col)[ARGB_B(0)] = (f32)((u8*)&col)[ARGB_B(0)] * fade;
+         } else {
+             return;
+@@ -1010,5 +1010,5 @@
+         text->attr.param.z = -1.02f;
+         text->attr.color = 0xFFC0C0C0;
+-        ((u8*)&text->attr.color)[0] = 255.0f * fade;
++        ((u8*)&text->attr.color)[ARGB_B(0)] = 255.0f * fade;
+     }
+ }

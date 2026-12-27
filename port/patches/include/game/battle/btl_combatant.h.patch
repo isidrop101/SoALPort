@@ -1,0 +1,16 @@
+index f80ebfb7b500d996409b9d0e66242eb981e00884
+--- a/include/game/battle/btl_combatant.h
++++ b/include/game/battle/btl_combatant.h
+@@ -102,10 +102,10 @@
+     /* 0x02 */ s16 modelId;   /* the model its actor is made from (BtlChar.species) */
+     /* 0x04 */ u32 flags;     /* enum BtlActFlag */
+-    /* 0x08 */ BtlUnit* unit;
++    /* 0x08 */ NJPTR(BtlUnit) unit;
+     /* 0x0C */ u8 col;
+     /* 0x0D */ u8 row;
+     /* 0x0E */ s8 prevCol;    /* 0 = none */
+     /* 0x0F */ s8 prevRow;
+-    /* 0x10 */ void* resume; /* the step function to go on with after a reaction */
++    /* 0x10 */ NJPTR(void) resume; /* the step function to go on with after a reaction */
+     /* 0x14 */ s8 stepCost;   /* of the cell the mover chose */
+     /* 0x15 */ s8 pathPos;    /* position in path[] */

@@ -1,0 +1,20 @@
+index 5ca8b4dbe0ae6e3e0cd14c8a98d918e64039b6b1
+--- a/include/game/shipbattle/effect/sb_shot_work.h
++++ b/include/game/shipbattle/effect/sb_shot_work.h
+@@ -41,7 +41,7 @@
+ /* the original's blocks have 0x84 bytes (tama01) and 0x7C (tama00) */
+ #define SBTAMA_SIZE01 sizeof(SbTama)
+-#define SBTAMA_SIZE00 0x7C
++#define SBTAMA_SIZE00 HOSTSZ(0x7C, SbTama)
+ 
+-typedef char SbTama_size_check[(sizeof(SbTama) == 0x84) ? 1 : -1];
++typedef char SbTama_size_check[(sizeof(void*) != 4 || sizeof(SbTama) == 0x84) ? 1 : -1];
+ 
+ /* The block of sb_tama01 (sb_fx_shot01.c): the same 0x84 bytes, its own layout. */
+@@ -81,5 +81,5 @@
+ 
+ #define SBHIT_SIZE sizeof(SbHit)
+-typedef char SbHit_size_check[(sizeof(SbHit) == 0x84) ? 1 : -1];
++typedef char SbHit_size_check[(sizeof(void*) != 4 || sizeof(SbHit) == 0x84) ? 1 : -1];
+ 
+ #endif

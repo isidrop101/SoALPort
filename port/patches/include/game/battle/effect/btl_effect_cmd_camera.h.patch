@@ -1,0 +1,65 @@
+index 14e93d61b390d22fbd21061c865d8bc7e039d92b
+--- a/include/game/battle/effect/btl_effect_cmd_camera.h
++++ b/include/game/battle/effect/btl_effect_cmd_camera.h
+@@ -32,7 +32,7 @@
+     /* 0x14 */ s8 targetId;
+     /* 0x15 */ u8 pad15[0x3];
+-    /* 0x18 */ BtlActor* actor;
++    /* 0x18 */ NJPTR(BtlActor) actor;
+     /* 0x1C */ u8 pad1C[0x4];
+-    /* 0x20 */ RangeHitParam* param;
++    /* 0x20 */ NJPTR(RangeHitParam) param;
+ } RangeHitWork;
+ 
+@@ -51,9 +51,9 @@
+ typedef struct CharaShadowWork {
+     /* 0x00 */ f32 fade;
+-    /* 0x04 */ BtlActor* actor;
+-    /* 0x08 */ void* attach[3]; /* the attach matrices (btlEffAttachCreate) */
++    /* 0x04 */ NJPTR(BtlActor) actor;
++    /* 0x08 */ NJPTR(void) attach[3]; /* the attach matrices (btlEffAttachCreate) */
+     /* 0x14 */ u8 id;
+     /* 0x15 */ u8 pad15[0x3];
+-    /* 0x18 */ CharaShadowParam* param;
++    /* 0x18 */ NJPTR(CharaShadowParam) param;
+ } CharaShadowWork;
+ 
+@@ -69,8 +69,8 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 last;
+-    /* 0x04 */ BtlActor* owner;
+-    /* 0x08 */ BtlActor* partner;
+-    /* 0x0C */ BtlChar* partnerChr;
+-    /* 0x10 */ SetPauseExParam* param;
++    /* 0x04 */ NJPTR(BtlActor) owner;
++    /* 0x08 */ NJPTR(BtlActor) partner;
++    /* 0x0C */ NJPTR(BtlChar) partnerChr;
++    /* 0x10 */ NJPTR(SetPauseExParam) param;
+ } SetPauseExWork;
+ 
+@@ -85,8 +85,8 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 last;
+-    /* 0x04 */ BtlActor* owner;
+-    /* 0x08 */ BtlActor* partner;
+-    /* 0x0C */ BtlChar* partnerChr;
+-    /* 0x10 */ SetPauseParam* param;
++    /* 0x04 */ NJPTR(BtlActor) owner;
++    /* 0x08 */ NJPTR(BtlActor) partner;
++    /* 0x0C */ NJPTR(BtlChar) partnerChr;
++    /* 0x10 */ NJPTR(SetPauseParam) param;
+ } SetPauseWork;
+ 
+@@ -103,10 +103,10 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
++    /* 0x04 */ NJPTR(BtlActor) actor;
+     /* 0x08 */ f32 fade;
+     /* 0x0C */ f32 step;
+     /* 0x10 */ u8 id;
+     /* 0x11 */ u8 pad11[0x3];
+-    /* 0x14 */ CharaBreakParam* param;
++    /* 0x14 */ NJPTR(CharaBreakParam) param;
+ } CharaBreakWork;
+ 

@@ -1,0 +1,31 @@
+index 34e2863e215689474a8d6f31b76a4fb82fb154ba
+--- a/src/game/shipbattle/scene/sb_scene_geff_verbs.c
++++ b/src/game/shipbattle/scene/sb_scene_geff_verbs.c
+@@ -679,5 +679,5 @@
+     }
+     if (g->faceTex == NULL) {
+-        g->faceTex = mdlTexByName(m, (char**)((ResList*)m->place->texList)->ent);
++        g->faceTex = mdlTexByName(m, (NJPTR(char)*)((ResList*)m->place->texList)->ent);
+     }
+     if (i == 0) {
+@@ -702,5 +702,5 @@
+     g->normalFaceNo = c->arg;
+     if (((ResEnt*)g->normalFace)->data == 0) {
+-        ResEnt* p = mdlTexByName(m, (char**)((ResList*)m->place->texList)->ent);
++        ResEnt* p = mdlTexByName(m, (NJPTR(char)*)((ResList*)m->place->texList)->ent);
+ 
+         if (p != NULL) {
+@@ -756,5 +756,5 @@
+                 *dst = pa->ent[g->normalFaceNo];
+             } else {
+-                g->faceTex = mdlTexByName(m, (char**)pa->ent);
++                g->faceTex = mdlTexByName(m, (NJPTR(char)*)pa->ent);
+                 dst = g->faceTex;
+                 if (dst != NULL) {
+@@ -1331,5 +1331,5 @@
+     g->red.on = g->green.on = g->blue.on = 0;
+     if (((ResEnt*)g->normalFace)->data != 0 && g->faceTex != NULL) {
+-        rec = mdlTexByName(m, (char**)g->faceTex);
++        rec = mdlTexByName(m, (NJPTR(char)*)g->faceTex);
+         *rec = *(ResEnt*)g->normalFace;
+     }

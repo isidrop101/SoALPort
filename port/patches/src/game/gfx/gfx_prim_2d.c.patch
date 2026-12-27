@@ -1,0 +1,26 @@
+index 52f9adc5cc421a06ccc723f446d87316b3c3254b
+--- a/src/game/gfx/gfx_prim_2d.c
++++ b/src/game/gfx/gfx_prim_2d.c
+@@ -14,5 +14,9 @@
+ static inline f32 primS16_A(register s16* p) {
+     register f32 x;
++#ifdef __MWERKS__
+     asm { psq_l x, 0(p), 1, 5 }
++#else
++    x = (f32)*(const s16*)p; /* GQR5: s16 */
++#endif
+     return x;
+ }
+@@ -23,8 +27,12 @@
+     register f32* p = &tmp;
+     register u32 out;
++#ifdef __MWERKS__
+     asm volatile {
+         psq_st x, 0(p), 1, 2
+         lbz out, 0(p)
+     }
++#else
++    out = gqrStU8(x); /* GQR2: u8 */
++#endif
+     return out;
+ }

@@ -1,0 +1,15 @@
+index a2080da6f4200907b5c24ef398887203faaaeaa7
+--- a/src/game/battle/btl_record.c
++++ b/src/game/battle/btl_record.c
+@@ -673,9 +673,9 @@
+     u8* p;
+ 
+-    q = (p = arqFetch(5));
++    q = (p = BTL_LOAD_RECS(arqFetch(5), 1));
+     btlState.recsA = btlRecTableRebuild(btlState.recsA, (BtlRec*)(p + 0x10), q);
+     btlState.markA = (struct BtlRecWindow*)((s32)btlRecordPickList(btlState.recsA));
+ 
+-    q = (p = arqFetch(6));
++    q = (p = BTL_LOAD_RECS(arqFetch(6), 1));
+     btlState.recsB = btlRecTableRebuild(btlState.recsB, (BtlRec*)(p + 0x10), q);
+     btlState.markB = (struct BtlRecWindow*)((s32)btlRecordPickList(btlState.recsB));

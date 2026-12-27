@@ -1,0 +1,12 @@
+index a9737ad5b3a836c927e71fe1df03ed47b5b0855e
+--- a/include/game/battle/effect/btl_effect_afterimage.h
++++ b/include/game/battle/effect/btl_effect_afterimage.h
+@@ -30,6 +30,6 @@
+     /* 0x06 */ u8 pad06[0x2];
+     /* 0x08 */ f32 fadeStep;
+-    /* 0x0C */ void* unit; /* the parent's unit record */
+-    /* 0x10 */ void* mtx;  /* memAlloc(0x40) copy of the parent's matrix, or 0 */
++    /* 0x0C */ NJPTR(void) unit; /* the parent's unit record */
++    /* 0x10 */ NJPTR(void) mtx;  /* memAlloc(0x40) copy of the parent's matrix, or 0 */
+     /* 0x14 */ s32 mldId;
+     /* 0x18 */ TrailParam p;

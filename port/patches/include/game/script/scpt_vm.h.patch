@@ -1,0 +1,43 @@
+index 10464896ebea2edd07bb9a506b5501be4e9e8b73
+--- a/include/game/script/scpt_vm.h
++++ b/include/game/script/scpt_vm.h
+@@ -99,15 +99,15 @@
+ /* The script VM's state, the .bss object gScpt. */
+ typedef struct ScptVM {
+-    /* 0x0000 */ u8* base;
+-    /* 0x0004 */ u8* pc;
++    /* 0x0000 */ NJPTR(u8) base;
++    /* 0x0004 */ NJPTR(u8) pc;
+     /* 0x0008 */ s16 seq;       /* number of the next message, one up per post */
+     /* 0x000A */ s16 taskCount;
+     /* 0x000C */ s32 taskMax;
+-    /* 0x0010 */ ScptTask* tasks;
+-    /* 0x0014 */ ScptEnterEnt* enters;
++    /* 0x0010 */ NJPTR(ScptTask) tasks;
++    /* 0x0014 */ NJPTR(ScptEnterEnt) enters;
+     /* 0x0018 */ ScptSlot slots[0x100];
+     /* 0x0818 */ s32 endCode;   /* a script of one END opcode, run while none is loaded */
+     /* 0x081C */ u8 pad081C[0x4];
+-    /* 0x0820 */ u8* labels;
++    /* 0x0820 */ NJPTR(u8) labels;
+     /* 0x0824 */ u32 labelCount;
+     /* 0x0828 */ ScptVib vib;
+@@ -185,5 +185,5 @@
+     /* 0x18FC */ Vec3f camPos;   /* scptCamSplineStep's output */
+     /* 0x1908 */ Vec3i camAng;
+-    /* 0x1914 */ CamSpline* spline; /* the active spline path of the camera */
++    /* 0x1914 */ NJPTR(CamSpline) spline; /* the active spline path of the camera */
+     /* 0x1918 */ s32 splineFrame;
+     /* 0x191C */ s32 unk191C;
+@@ -202,9 +202,9 @@
+     /* 0x18 */ u16 id;
+     /* 0x1A */ u16 part; /* of the model */
+-    /* 0x1C */ union { u32 arg; f32 x; struct FxWork* burst; }; /* burst: SCPT_VERB_QUAD_BURST, the memory the effect works in */
++    /* 0x1C */ union { u32 arg; f32 x; NJPTR(struct FxWork) burst; }; /* burst: SCPT_VERB_QUAD_BURST, the memory the effect works in */
+     /* 0x20 */ union { u32 newPart; f32 y; };
+     /* 0x24 */ f32 z;
+     /* 0x28 */ union { u32 frames; f32 rx; };
+-    /* 0x2C */ union { f32 ry; struct NJS_OBJECT* node; }; /* node: SCPT_VERB_PARTS_SCALE keeps the one it scales */
++    /* 0x2C */ union { f32 ry; NJPTR(struct NJS_OBJECT) node; }; /* node: SCPT_VERB_PARTS_SCALE keeps the one it scales */
+     /* 0x30 */ f32 rz;
+     /* 0x34 */ s32 ground; /* the part of the ground to put it on */

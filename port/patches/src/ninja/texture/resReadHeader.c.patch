@@ -1,0 +1,54 @@
+index 8c90b79041f854d3efc2313226ceefb74471d363
+--- a/src/ninja/texture/resReadHeader.c
++++ b/src/ninja/texture/resReadHeader.c
+@@ -21,15 +21,18 @@
+     do {
+         tag = *(u32*)p;
+-        tag = SWAP32(tag);
++        tag = LE32(tag);
+         switch (tag) {
+         case 0x54525650:
+             memCopyBytes(hdr, p + 8, 8);
+             p += 0x10;
+-            hdr->fmt = SWAP32(hdr->fmt); /* PVRT fields are little-endian */
+-            hdr->width = SWAP16(hdr->width);
+-            hdr->height = SWAP16(hdr->height);
++            hdr->fmt = LE32(hdr->fmt); /* PVRT fields are little-endian */
++            hdr->width = LE16(hdr->width);
++            hdr->height = LE16(hdr->height);
+             break;
+         case 0x54525647:
+             memCopyBytes(hdr, p + 8, 8);
++            BE_FIX32(hdr->fmt); /* GVRT fields are big-endian */
++            BE_FIX16(hdr->width);
++            BE_FIX16(hdr->height);
+             p += 0x10;
+             break;
+@@ -37,8 +40,8 @@
+             len = ((u32*)p)[1];
+             p += 8;
+-            len = SWAP32(len);
++            len = LE32(len);
+             if (gbix != NULL) {
+                 v = *(u32*)p;
+-                v = SWAP32(v);
++                v = LE32(v);
+                 *gbix = v;
+             }
+@@ -48,5 +51,5 @@
+             len = ((u32*)p)[1];
+             p += 8;
+-            len = SWAP32(len);
++            len = LE32(len);
+             if (gbix != NULL) {
+                 *gbix = *(u32*)p;
+@@ -57,7 +60,7 @@
+             p += 8; /* past the chunk header, and back: the whole chunk is swapped */
+             start = p = p - 8;
+-            n = (((u32*)p)[5] + 0x18) >> 2;
++            n = (BE32(((u32*)p)[5]) + 0x18) >> 2;
+             for (i = 0; i < n; i++) {
+-                *(u32*)p = SWAP32(*(u32*)p);
++                *(u32*)p = LE32(*(u32*)p);
+                 p += 4;
+             }

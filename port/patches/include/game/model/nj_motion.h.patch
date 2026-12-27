@@ -1,0 +1,22 @@
+index eefee3bb4ecefd4f89a34e8086d9a8857280d353
+--- a/include/game/model/nj_motion.h
++++ b/include/game/model/nj_motion.h
+@@ -12,13 +12,13 @@
+  * NJS_MDATAn is what a node has of `mdata`: n pointers to keys, then n numbers of keys. */
+ 
+-typedef struct NJS_MDATA1 { void* p[1]; u32 nb[1]; } NJS_MDATA1; /* 0x08 */
+-typedef struct NJS_MDATA2 { void* p[2]; u32 nb[2]; } NJS_MDATA2; /* 0x10 */
+-typedef struct NJS_MDATA3 { void* p[3]; u32 nb[3]; } NJS_MDATA3; /* 0x18 */
+-typedef struct NJS_MDATA4 { void* p[4]; u32 nb[4]; } NJS_MDATA4; /* 0x20 */
++typedef struct NJS_MDATA1 { NJPTR(void) p[1]; u32 nb[1]; } NJS_MDATA1; /* 0x08 */
++typedef struct NJS_MDATA2 { NJPTR(void) p[2]; u32 nb[2]; } NJS_MDATA2; /* 0x10 */
++typedef struct NJS_MDATA3 { NJPTR(void) p[3]; u32 nb[3]; } NJS_MDATA3; /* 0x18 */
++typedef struct NJS_MDATA4 { NJPTR(void) p[4]; u32 nb[4]; } NJS_MDATA4; /* 0x20 */
+ 
+ /* The single global "motion being played" work block (`gNjMotionWork`). */
+ typedef struct NJS_MOTION_WORK {
+     /* 0x00 */ void* mdata;  /* cursor: the CURRENT node's NJS_MDATAn        */
+-    /* 0x04 */ void** p; /* that node's key-array slots */
++    /* 0x04 */ NJPTR(void)* p; /* that node's key-array slots */
+     /* 0x08 */ u32* nb;      /* that node's key counts                       */
+     /* 0x0C */ f32 frame;

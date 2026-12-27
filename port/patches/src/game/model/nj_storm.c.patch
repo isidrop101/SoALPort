@@ -1,0 +1,31 @@
+index 9ef6d91a2f264daf2498f647de5a2fe404077a09
+--- a/src/game/model/nj_storm.c
++++ b/src/game/model/nj_storm.c
+@@ -267,15 +267,27 @@
+ /* u8 <-> f32 with the quantised load / store of GQR2.  The registers depend on `x` being an inline parameter. */
+ static inline f32 LoadU8_0(register const u8* p, register f32 x) {
++#ifdef __MWERKS__
+     asm { psq_l x, 0(p), 1, 2 }
++#else
++    x = (f32)p[0]; /* GQR2: u8 */
++#endif
+     return x;
+ }
+ 
+ static inline f32 LoadU8_1(register const u8* p, register f32 x) {
++#ifdef __MWERKS__
+     asm { psq_l x, 1(p), 1, 2 }
++#else
++    x = (f32)p[1]; /* GQR2: u8 */
++#endif
+     return x;
+ }
+ 
+ static inline f32 LoadU8_2(register const u8* p, register f32 x) {
++#ifdef __MWERKS__
+     asm { psq_l x, 2(p), 1, 2 }
++#else
++    x = (f32)p[2]; /* GQR2: u8 */
++#endif
+     return x;
+ }

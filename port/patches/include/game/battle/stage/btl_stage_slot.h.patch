@@ -1,0 +1,14 @@
+index 5643106c42dd7e9e2f525b20cae11767722c139b
+--- a/include/game/battle/stage/btl_stage_slot.h
++++ b/include/game/battle/stage/btl_stage_slot.h
+@@ -13,8 +13,8 @@
+     /* 0x00 */ BtlResInst* insts; /* its pieces, copied from the stage file */
+     /* 0x04 */ BtlRes* res;       /* the file with the models */
+-    /* 0x08 */ struct BtlPiece** pieces; /* the records of the tasks that draw them */
++    /* 0x08 */ NJPTR(struct BtlPiece)* pieces; /* the records of the tasks that draw them */
+     /* 0x0C */ u8 count;
+     /* 0x0D */ u8 pad0D[0x3];
+-    /* 0x10 */ struct BtlPieceDraw* lastDraw; /* BtlPiece.arg of the last piece */
++    /* 0x10 */ NJPTR(struct BtlPieceDraw) lastDraw; /* BtlPiece.arg of the last piece */
+ } BtlStageDef; /* 0x14 */
+ 

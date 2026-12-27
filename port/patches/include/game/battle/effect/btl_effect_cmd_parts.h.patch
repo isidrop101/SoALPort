@@ -1,0 +1,16 @@
+index d3403f8aa3a6c305e8204ca2dbd17eb51ac4f0e3
+--- a/include/game/battle/effect/btl_effect_cmd_parts.h
++++ b/include/game/battle/effect/btl_effect_cmd_parts.h
+@@ -18,9 +18,9 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* actor;
+-    /* 0x08 */ u32* save;
++    /* 0x04 */ NJPTR(BtlActor) actor;
++    /* 0x08 */ NJPTR(u32) save;
+     /* 0x0C */ s16 n0;
+     /* 0x0E */ s16 n1;
+-    /* 0x10 */ PartsSwitchParam* cmd;
++    /* 0x10 */ NJPTR(PartsSwitchParam) cmd;
+ } PartsSwitchWork;
+ 

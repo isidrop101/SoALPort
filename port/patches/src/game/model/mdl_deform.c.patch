@@ -1,0 +1,76 @@
+index eab16831a913ce397cd23079cf3608f9b463c63c
+--- a/src/game/model/mdl_deform.c
++++ b/src/game/model/mdl_deform.c
+@@ -114,11 +114,11 @@
+             vtx = draw->verts;
+             do {
+-                type = *(u16*)(cur + 2) & 0xFF;
++                type = NJVL16(cur + 2) & 0xFF;
+                 data = cur + 4;
+-                skip = *(u16*)cur;
++                skip = NJVL16(cur);
+                 cur = data;
+                 stride = njCnkVtxStride(type);
+                 if (stride >= 0) {
+-                    vtxLeft = *(u16*)data;
++                    vtxLeft = NJVL16(data);
+                     data += 4;
+                 } else {
+@@ -168,11 +168,11 @@
+             vtx = draw->verts;
+             do {
+-                type = *(u16*)(cur + 2) & 0xFF;
++                type = NJVL16(cur + 2) & 0xFF;
+                 data = cur + 4;
+-                skip = *(u16*)cur;
++                skip = NJVL16(cur);
+                 cur = data;
+                 stride = njCnkVtxStride(type);
+                 if (stride >= 0) {
+-                    vtxLeft = *(u16*)data;
++                    vtxLeft = NJVL16(data);
+                     data += 4;
+                 } else {
+@@ -227,11 +227,11 @@
+             vtx = draw->verts;
+             do {
+-                type = *(u16*)(cur + 2) & 0xFF;
++                type = NJVL16(cur + 2) & 0xFF;
+                 data = cur + 4;
+-                skip = *(u16*)cur;
++                skip = NJVL16(cur);
+                 cur = data;
+                 stride = njCnkVtxStride(type);
+                 if (stride >= 0) {
+-                    vtxLeft = *(u16*)data;
++                    vtxLeft = NJVL16(data);
+                     data += 4;
+                 } else {
+@@ -463,10 +463,10 @@
+             draw->count = 0;
+             do {
+-                type = *(u16*)(cur + 2) & 0xFF;
++                type = NJVL16(cur + 2) & 0xFF;
+                 data = cur + 4;
+-                skip = *(u16*)cur;
++                skip = NJVL16(cur);
+                 stride = njCnkVtxStride(type);
+                 if (stride >= 0) {
+-                    vtxLeft = *(u16*)data;
++                    vtxLeft = NJVL16(data);
+                 }
+                 zero = 0;
+@@ -611,10 +611,10 @@
+             draw->count = 0;
+             do {
+-                type = *(u16*)(cur + 2) & 0xFF;
++                type = NJVL16(cur + 2) & 0xFF;
+                 data = cur + 4;
+-                skip = *(u16*)cur;
++                skip = NJVL16(cur);
+                 stride = njCnkVtxStride(type);
+                 if (stride >= 0) {
+-                    vtxLeft = *(u16*)data;
++                    vtxLeft = NJVL16(data);
+                 }
+                 zero = 0;

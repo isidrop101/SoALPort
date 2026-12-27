@@ -1,0 +1,33 @@
+index 5e6f658b7a3cae47bd535b383158bf5173efd7e6
+--- a/include/game/model/nj_format.h
++++ b/include/game/model/nj_format.h
+@@ -82,10 +82,10 @@
+ typedef struct NJS_OBJECT {
+     /* 0x00 */ u32 evalflags;     /* NJD_EVAL_*; ninja/scene.h has three more bits */
+-    /* 0x04 */ struct NJS_CNK_MODEL* model;
++    /* 0x04 */ NJPTR(struct NJS_CNK_MODEL) model;
+     /* 0x08 */ Vec pos;
+     /* 0x14 */ s32 ang[3];        /* BAMS */
+     /* 0x20 */ Vec scl;
+-    /* 0x2C */ struct NJS_OBJECT* child;
+-    /* 0x30 */ struct NJS_OBJECT* sibling;
++    /* 0x2C */ NJPTR(struct NJS_OBJECT) child;
++    /* 0x30 */ NJPTR(struct NJS_OBJECT) sibling;
+ } NJS_OBJECT;                     /* 0x34 */
+ 
+@@ -98,6 +98,6 @@
+ 
+ typedef struct NJS_CNK_MODEL {
+-    /* 0x00 */ u32* vlist;  /* vertex chunk stream, NULL if none          */
+-    /* 0x04 */ s16* plist;  /* polygon chunk stream, NULL if none         */
++    /* 0x00 */ NJPTR(u32) vlist;  /* vertex chunk stream, NULL if none          */
++    /* 0x04 */ NJPTR(s16) plist;  /* polygon chunk stream, NULL if none         */
+     /* 0x08 */ Vec center;
+     /* 0x14 */ f32 r;
+@@ -185,5 +185,5 @@
+  * model, btlResGetMotion the n-th motion. */
+ typedef struct NJS_MOTION {
+-    /* 0x00 */ void* mdata; /* the header is 12 bytes */
++    /* 0x00 */ NJPTR(void) mdata; /* the header is 12 bytes */
+     /* 0x04 */ u32 nbFrame;
+     /* 0x08 */ u16 type;          /* channel mask: 1 pos, 2 rot, 4 scl          */

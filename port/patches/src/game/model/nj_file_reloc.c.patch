@@ -1,0 +1,16 @@
+index fecd248fd0f14717fa37c842db09892501443b42
+--- a/src/game/model/nj_file_reloc.c
++++ b/src/game/model/nj_file_reloc.c
+@@ -48,4 +48,5 @@
+     s32 t;
+ 
++    NJ_LOAD_BLOCK(file);
+     slot = (u8*)file + 8;
+     base = slot;
+@@ -133,5 +134,5 @@
+ 
+ /* The same on the pointer in place; 1 when there was a header. */
+-s32 njChunkAdvancePastHeader(void** pp) {
++s32 njChunkAdvancePastHeader(NJPTR(void)* pp) {
+     u32 c;
+     s32 i;

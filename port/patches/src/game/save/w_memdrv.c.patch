@@ -1,0 +1,42 @@
+index 9a60147e3fcdd224abbfd6fa7097d460d2420a50
+--- a/src/game/save/w_memdrv.c
++++ b/src/game/save/w_memdrv.c
+@@ -51,10 +51,10 @@
+ typedef struct TplImgRef {
+     u8 pad00[0x8];
+-    void* data;
++    NJPTR(void) data;
+ } TplImgRef;
+ 
+ typedef struct TplDescRef {
+-    TplImgRef* img;
+-    TplImgRef* pal;
++    NJPTR(TplImgRef) img;
++    NJPTR(TplImgRef) pal;
+ } TplDescRef;
+ 
+@@ -253,9 +253,9 @@
+             sprintf(title, "%s #%02d.", TXT_CARD_TITLE, task->work->file + 1);
+             strcpy((char*)buf, title);
+-            memcpy((char*)buf + 0x20, savePlaceNames[*(u16*)(buf + 0x4628)], 0x20);
++            memcpy((char*)buf + 0x20, savePlaceNames[BE16(*(u16*)(buf + 0x4628))], 0x20);
+         }
+ #else
+         strcpy((char*)buf, TXT_CARD_TITLE);
+-        saveMakeFileRow(task->work->file + 1, *(u16*)(buf + 0x4628), (char*)buf + 0x20, 0x20);
++        saveMakeFileRow(task->work->file + 1, BE16(*(u16*)(buf + 0x4628)), (char*)buf + 0x20, 0x20);
+ #endif
+         if (memdrvBannerTpl != NULL) {
+@@ -407,5 +407,5 @@
+             break;
+         case 0:
+-            if (*(u32*)memdrvStat.gameName == SAVE_GAME_CODE && *(u16*)memdrvStat.company == 0x3850 &&
++            if (BE32(*(u32*)memdrvStat.gameName) == SAVE_GAME_CODE && BE16(*(u16*)memdrvStat.company) == 0x3850 &&
+                 strstr((const char*)&memdrvStat, id) != NULL) {
+                 if (incompleteOut != NULL) {
+@@ -707,4 +707,5 @@
+             owner->work->files[task->req->idx].kind = 4;
+         } else {
++            SAVE_BLOB_FROM_BE(save);
+ #ifndef VERSION_GEAJ8P
+             owner->work->files[task->req->idx].kind = 1;

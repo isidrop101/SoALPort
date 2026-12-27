@@ -1,0 +1,10 @@
+index e34655a51886b2f861622183633a39011c34a8b5
+--- a/src/game/collision/ground.c
++++ b/src/game/collision/ground.c
+@@ -313,5 +313,5 @@
+ s32 gndBuildSet(u16 key, GndSrcSet* tab) {
+     GndPartList* list;
+-    s32** slot;
++    NJPTR(s32)* slot;
+     s32 j;
+     s32 nSkip; /* special chunks: counted by the first pass, the record index in the second */

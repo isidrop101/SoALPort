@@ -1,0 +1,10 @@
+index 91c366bf2955c0a33688a3211b1ff62e65fbedef
+--- a/include/ninja/gfx_state.h
++++ b/include/ninja/gfx_state.h
+@@ -32,5 +32,5 @@
+     /* 0x3C */ f32 scissorX1;
+     /* 0x40 */ f32 scissorY1;
+-    /* 0x44 */ struct ResList* list; /* the list every draw takes its textures from (resMgrSetList) */
++    /* 0x44 */ NJPTR(struct ResList) list; /* the list every draw takes its textures from (resMgrSetList) */
+     /* 0x48 */ s32 curId;     /* the texture last bound; -1 = bind again    */
+     /* 0x4C */ s32 curKey;    /* its palette key; default -1               */

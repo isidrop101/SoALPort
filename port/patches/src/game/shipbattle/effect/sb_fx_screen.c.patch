@@ -1,0 +1,17 @@
+index 4ba0f76f65ab508059079e7c04ccaa6c7b7b733a
+--- a/src/game/shipbattle/effect/sb_fx_screen.c
++++ b/src/game/shipbattle/effect/sb_fx_screen.c
+@@ -232,5 +232,5 @@
+ 
+         gfxSetTexFilter(0);
+-        resMgrBind(99998);
++        CAPTURE_BIND(99998);
+         gfxDrawTexture2D((const GfxVtx2DTex*)q, 4, 0);
+         gfxSetTexFilter(0x2000);
+@@ -276,5 +276,5 @@
+     f32 x;
+     u32 argb;
+-    u32 px; /* argb in a register; uninitialised in the grey path */
++    u32 px = 0; /* PC: the original leaves it uninitialised in the grey path (one garbage grey); fixed to black */
+     s32 i;
+     s32 j;

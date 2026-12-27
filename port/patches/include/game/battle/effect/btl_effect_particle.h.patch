@@ -1,0 +1,92 @@
+index 5b0035387c07f9af480c0c902f287d07ac4bab38
+--- a/include/game/battle/effect/btl_effect_particle.h
++++ b/include/game/battle/effect/btl_effect_particle.h
+@@ -49,6 +49,6 @@
+     /* 0x004 */ s16 frame;
+     /* 0x006 */ s16 tick;
+-    /* 0x008 */ BtlActor* unit;
+-    /* 0x00C */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x008 */ NJPTR(BtlActor) unit;
++    /* 0x00C */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x010 */ f32 angle;
+     /* 0x014 */ u8 alpha;
+@@ -87,6 +87,6 @@
+     /* 0x000 */ s16 frame;
+     /* 0x002 */ u8 pad002[0x2];
+-    /* 0x004 */ BtlActor* unit;
+-    /* 0x008 */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x004 */ NJPTR(BtlActor) unit;
++    /* 0x008 */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x00C */ f32 angle;
+     /* 0x010 */ u8 alpha;
+@@ -120,5 +120,5 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* unit;
++    /* 0x04 */ NJPTR(BtlActor) unit;
+     /* 0x08 */ f32 angle;
+     /* 0x0C */ u8 alpha;
+@@ -152,6 +152,6 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ u8 pad02[0x2];
+-    /* 0x04 */ BtlActor* unit;
+-    /* 0x08 */ void* motMtx; /* a native motion matrix (memAlloc) */
++    /* 0x04 */ NJPTR(BtlActor) unit;
++    /* 0x08 */ NJPTR(void) motMtx; /* a native motion matrix (memAlloc) */
+     /* 0x0C */ u8 alpha;
+     /* 0x0D */ u8 alphaStep;
+@@ -203,11 +203,11 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 tick;
+-    /* 0x04 */ BtlActor* unit;
+-    /* 0x08 */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x04 */ NJPTR(BtlActor) unit;
++    /* 0x08 */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x0C */ f32 alpha;
+     /* 0x10 */ s16 idx;
+     /* 0x12 */ u8 pad12[0x2];
+     /* 0x14 */ f32 frameIdx;
+-    /* 0x18 */ NJS_OBJECT* uv; /* from btlNodeGetRootModel */
++    /* 0x18 */ NJPTR(NJS_OBJECT) uv; /* from btlNodeGetRootModel */
+     /* 0x1C */ PutModelExParam p;
+ } PutModelExWork;
+@@ -249,6 +249,6 @@
+     /* 0x00 */ s16 frame;
+     /* 0x02 */ s16 tick;
+-    /* 0x04 */ BtlActor* unit;
+-    /* 0x08 */ void* mtx; /* the attach matrix (btlEffAttachCreate) */
++    /* 0x04 */ NJPTR(BtlActor) unit;
++    /* 0x08 */ NJPTR(void) mtx; /* the attach matrix (btlEffAttachCreate) */
+     /* 0x0C */ f32 alpha;
+     /* 0x10 */ s16 idx;
+@@ -258,10 +258,10 @@
+     /* 0x1A */ s16 scale2Count;
+     /* 0x1C */ Vec3f org;
+-    /* 0x28 */ NJS_OBJECT* uv; /* from btlNodeGetRootModel */
++    /* 0x28 */ NJPTR(NJS_OBJECT) uv; /* from btlNodeGetRootModel */
+     /* 0x2C */ BtlKeyAnim anim;
+     /* 0x54 */ Vec3f saved;
+     /* 0x60 */ u8 pad60[0x4];
+     /* 0x64 */ s32 owned;
+-    /* 0x68 */ PutModelParam* p;
++    /* 0x68 */ NJPTR(PutModelParam) p;
+ } PutModelWork;
+ 
+@@ -279,6 +279,6 @@
+     /* 0x04 */ s16 actionArg;
+     /* 0x06 */ s16 target;
+-    /* 0x08 */ BtlActor* unit;
+-    /* 0x0C */ BtlActor* partner;
++    /* 0x08 */ NJPTR(BtlActor) unit;
++    /* 0x0C */ NJPTR(BtlActor) partner;
+     /* 0x10 */ SetCommandParam p;
+ } SetCommandWork;
+@@ -286,6 +286,6 @@
+ s8 btlEffFlagsToDrawMode(u32 flags);
+ void btlEffDrawParamSet(RenderState* state, f32 alpha, u32 flags, u8* mode);
+-void btlEffAttachRelease(s32 kind, BtlActor* actor, s16 joint, void** mtxSlot);
+-void btlEffAttachCreate(s32 kind, BtlActor* actor, s16 joint, void** mtxSlot);
++void btlEffAttachRelease(s32 kind, BtlActor* actor, s16 joint, NJPTR(void)* mtxSlot);
++void btlEffAttachCreate(s32 kind, BtlActor* actor, s16 joint, NJPTR(void)* mtxSlot);
+ void btlEffMotMatRelease(void* root, s32 joint, void** mtxSlot);
+ void btlEffMotMatCreate(void* root, s32 joint, void** mtxSlot);

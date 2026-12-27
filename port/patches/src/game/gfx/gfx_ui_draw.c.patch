@@ -1,0 +1,63 @@
+index edd27857c44d0272fb54dd42c94d3f3561fbd83a
+--- a/src/game/gfx/gfx_ui_draw.c
++++ b/src/game/gfx/gfx_ui_draw.c
+@@ -2,4 +2,6 @@
+ #include "game/sys/vec.h"
+ #include "game/sys/sys_task.h"
++#include "ninja/texlist.h"
++#include "ninja/texture.h"
+ #include "game/gfx/gfx_sprite_list.h"
+ #include "game/data/menu.h"
+@@ -52,11 +54,32 @@
+ };
+ 
+-TexNameData uiBankTexName = {
++/* PC: the binder reads these two records through 32-bit pointer slots (NJPTR), which the host cannot fill at compile time: the rows go
++ * into copies with real pointers, and a constructor stores the handles. */
++static const struct {
++    char* filename;
++    u32 attr;
++    u32 texaddr;
++} uiBankTexNameRow = {
+ #include "uiBankTexName.inc"
+ };
+ 
+-TexListData uiBankTexList = {
++TexNameData uiBankTexName;
++
++static const struct {
++    void* textures;
++    u32 nbTexture;
++} uiBankTexListRow = {
+ #include "uiBankTexList.inc"
+ };
++
++TexListData uiBankTexList;
++
++__attribute__((constructor)) static void uiBankTexInit(void) {
++    uiBankTexName.filename = uiBankTexNameRow.filename;
++    uiBankTexName.attr = uiBankTexNameRow.attr;
++    uiBankTexName.texaddr = uiBankTexNameRow.texaddr;
++    uiBankTexList.textures = uiBankTexListRow.textures;
++    uiBankTexList.nbTexture = uiBankTexListRow.nbTexture;
++}
+ 
+ #ifndef VERSION_GEAP8P
+@@ -1776,4 +1799,5 @@
+         return list->count;
+     }
++    return 0; /* PC: ORIGINAL fell off the end (r3 still held the NULL list) */
+ }
+ 
+@@ -1822,4 +1846,5 @@
+         return list->count;
+     }
++    return 0; /* PC: ORIGINAL fell off the end (r3 still held the NULL list) */
+ }
+ 
+@@ -1868,4 +1893,5 @@
+         return w->list->count;
+     }
++    return 0; /* PC: ORIGINAL fell off the end (r3 still held the NULL list) */
+ }
+ 

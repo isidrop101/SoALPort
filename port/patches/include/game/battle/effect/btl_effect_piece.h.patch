@@ -1,0 +1,21 @@
+index cb7ca4a4bc7e8ce508ec9c9d97ba0ffb951625d8
+--- a/include/game/battle/effect/btl_effect_piece.h
++++ b/include/game/battle/effect/btl_effect_piece.h
+@@ -16,7 +16,7 @@
+ /* One model piece (a textured or flat polygon with its own transform). */
+ typedef struct Piece {
+-    /* 0x00 */ Vec3f* v;
+-    /* 0x04 */ u32* col;
+-    /* 0x08 */ UV16* uv;    /* NULL = untextured */
++    /* 0x00 */ NJPTR(Vec3f) v;
++    /* 0x04 */ NJPTR(u32) col;
++    /* 0x08 */ NJPTR(UV16) uv;    /* NULL = untextured */
+     /* 0x0C */ u32 n;             /* vertex count, 0 = hidden */
+     /* 0x10 */ s32 tex;
+@@ -29,5 +29,5 @@
+ typedef struct PieceList {
+     /* 0x0 */ u32 n;
+-    /* 0x4 */ Piece* p;
++    /* 0x4 */ NJPTR(Piece) p;
+ } PieceList;
+ 

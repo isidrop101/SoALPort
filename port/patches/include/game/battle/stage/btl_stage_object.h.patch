@@ -1,0 +1,61 @@
+index c5568ff8e63c778d9193083f55dba40a6f2b69db
+--- a/include/game/battle/stage/btl_stage_object.h
++++ b/include/game/battle/stage/btl_stage_object.h
+@@ -81,5 +81,5 @@
+ typedef struct BtlPiece {
+     /* 0x00 */ BtlResInst inst;  /* of a task that moves a node: only `root`, the node */
+-    /* 0x4C */ void* arg;
++    /* 0x4C */ NJPTR(void) arg;
+     /* 0x50 */ u8 pad50[0x8];
+ } BtlPiece; /* 0x58 */
+@@ -103,5 +103,5 @@
+     /* 0x0C */ f32 unused0C;         /* 0 at the start */
+     /* 0x10 */ BtlDrawParam param;
+-    /* 0x4C */ BtlAlphaNode* vtxAlpha;
++    /* 0x4C */ NJPTR(BtlAlphaNode) vtxAlpha;
+     /* 0x50 */ u32 flags;            /* PIECE_DRAW_... */
+ } BtlPieceDraw; /* 0x54 */
+@@ -152,5 +152,5 @@
+     /* 0x0C */ s32 back;
+     /* 0x10 */ f32 seconds[3];
+-    /* 0x1C */ BtlPiece* piece;
++    /* 0x1C */ NJPTR(BtlPiece) piece;
+ } StageSpin; /* 0x20 */
+ 
+@@ -168,5 +168,5 @@
+     /* 0x4 */ s16 on;
+     /* 0x6 */ u8 pad06[0x2];
+-    /* 0x8 */ BtlPiece* piece;
++    /* 0x8 */ NJPTR(BtlPiece) piece;
+ } StageTremble; /* 0xC */
+ 
+@@ -184,5 +184,5 @@
+     /* 0x4 */ f32 step;
+     /* 0x8 */ f32 angle;
+-    /* 0xC */ BtlPiece* piece;
++    /* 0xC */ NJPTR(BtlPiece) piece;
+ } StageBob; /* 0x10 */
+ 
+@@ -219,5 +219,5 @@
+ 
+ typedef struct StageBillboard {
+-    /* 0x0 */ BtlPiece* piece;
++    /* 0x0 */ NJPTR(BtlPiece) piece;
+     /* 0x4 */ s16 quarter;      /* which side of it: the camera's yaw + 180, 90, 0 or -90 degrees */
+     /* 0x6 */ u8 pad06[0x2];
+@@ -242,5 +242,5 @@
+ typedef struct StageAmbient {
+     /* 0x00 */ u8 pad00[0x4];
+-    /* 0x04 */ BtlLight* light;
++    /* 0x04 */ NJPTR(BtlLight) light;
+     /* 0x08 */ s32 mode;
+     /* 0x0C */ f32 to[3];
+@@ -272,6 +272,6 @@
+ 
+ typedef struct StageTravel {
+-    /* 0x00 */ BtlPiece* piece;
+-    /* 0x04 */ BtlPieceDraw* draw;
++    /* 0x00 */ NJPTR(BtlPiece) piece;
++    /* 0x04 */ NJPTR(BtlPieceDraw) draw;
+     /* 0x08 */ StageLine line;
+     /* 0x2C */ f32 step[3];

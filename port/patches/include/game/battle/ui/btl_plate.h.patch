@@ -1,0 +1,10 @@
+index f98778bd2ab9c927dac3b66f8efb85837291b326
+--- a/include/game/battle/ui/btl_plate.h
++++ b/include/game/battle/ui/btl_plate.h
+@@ -87,5 +87,5 @@
+ 
+ /* 0x204 bytes */
+-typedef char BtlEffSlot_size_check[(sizeof(BtlEffSlot) == 0x204) ? 1 : -1];
++typedef char BtlEffSlot_size_check[(sizeof(void*) != 4 || sizeof(BtlEffSlot) == 0x204) ? 1 : -1];
+ 
+ int btlPlateHasIcon(s16 i, u16 mask);

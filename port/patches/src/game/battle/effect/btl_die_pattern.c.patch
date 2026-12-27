@@ -1,0 +1,43 @@
+index 139c73f8fd15afe42d94d7797379b8ff6ca5f173
+--- a/src/game/battle/effect/btl_die_pattern.c
++++ b/src/game/battle/effect/btl_die_pattern.c
+@@ -57,6 +57,6 @@
+ 
+ typedef struct DiePatternWork {
+-    /* 0x000 */ BtlActor* obj;
+-    /* 0x004 */ DiePatternParam* sub;
++    /* 0x000 */ NJPTR(BtlActor) obj;
++    /* 0x004 */ NJPTR(DiePatternParam) sub;
+     /* 0x008 */ BtlResInst draw;
+     /* 0x054 */ u8 mot[0x40];
+@@ -69,6 +69,6 @@
+ 
+ typedef struct PartsBreakWork {
+-    /* 0x000 */ BtlActor* obj;
+-    /* 0x004 */ PartsBreakParam* sub;
++    /* 0x000 */ NJPTR(BtlActor) obj;
++    /* 0x004 */ NJPTR(PartsBreakParam) sub;
+     /* 0x008 */ BtlResInst draw;
+     /* 0x054 */ u8 mot[0x40];
+@@ -82,11 +82,11 @@
+ 
+ typedef struct MovingFarAtcWork {
+-    /* 0x00 */ BtlActor* obj;
+-    /* 0x04 */ MovingFarAtcParam* sub;
++    /* 0x00 */ NJPTR(BtlActor) obj;
++    /* 0x04 */ NJPTR(MovingFarAtcParam) sub;
+     /* 0x08 */ Vec3f home;
+     /* 0x14 */ Vec3f targetPos;
+     /* 0x20 */ s16 timer;
+     /* 0x22 */ u8 pad22[0x2];
+-    /* 0x24 */ void* xform;
++    /* 0x24 */ NJPTR(void) xform;
+ } MovingFarAtcWork;
+ 
+@@ -94,5 +94,5 @@
+ typedef struct BtlCmdRec {
+     /* 0x0 */ u8 pad0[0xC];
+-    /* 0xC */ void* sub;
++    /* 0xC */ NJPTR(void) sub;
+ } BtlCmdRec;
+ 

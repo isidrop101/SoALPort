@@ -1,0 +1,12 @@
+index 388ae045c6cedb4000345b6922ffd762ec8c5903
+--- a/src/game/sound/snd_emitter.c
++++ b/src/game/sound/snd_emitter.c
+@@ -93,5 +93,7 @@
+     SndEmit* p;
+ 
+-    if ((t->hdr.flags & TASK_END_TREE) || (w->link->hdr.flags & TASK_FREE)) {
++    /* PC: `link` is NULL for an effect whose manager was never spawned (efA->man1, sbSeDefPlay's `arg`); the GC reads the
++     * flags word at address 0x18 and gets 0, the host faults.  Same behaviour with the NULL test. */
++    if ((t->hdr.flags & TASK_END_TREE) || (w->link != NULL && (w->link->hdr.flags & TASK_FREE))) {
+         t->hdr.state = TASK_STATE_END;
+     }

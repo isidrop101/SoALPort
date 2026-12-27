@@ -1,0 +1,20 @@
+index 59e5bfc5fa99cedfaecc0a833dcb1b1533592296
+--- a/src/game/field/map/fld_map_sonar.c
++++ b/src/game/field/map/fld_map_sonar.c
+@@ -14,4 +14,6 @@
+ #include "game/menu/menu_screen.h"
+ #include "game/sys/main.h"
++
++extern struct FldFxRec* fldFxList; /* NULL once the field is torn down */
+ 
+ /* The search of the deep on the world map: a map of 8 x 9 cells round the ship. B sends one of the pings that are left, which
+@@ -330,5 +332,8 @@
+     sonarState.pos = fldPlayerEnt->y;
+     sonarState.pos = fldPlayerEnt->z;
+-    sonarDraw(&sonarState, fldPlayerEnt);
++    /* fldLeave frees the field's textures, then runs the tasks for three more frames */
++    if (fldFxList != NULL) {
++        sonarDraw(&sonarState, fldPlayerEnt);
++    }
+     if (sonarWork->pingTime > 0) {
+         sonarWork->pingTime--;

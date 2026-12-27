@@ -1,0 +1,49 @@
+index 93a06dd6cc4f557b2027b1f5d8ad8f6353262215
+--- a/src/game/battle/model/btl_weapon.c
++++ b/src/game/battle/model/btl_weapon.c
+@@ -43,5 +43,5 @@
+ 
+ /* The task of the actor's first or second weapon. */
+-static inline s32 weaponTaskGet(BtlActor* actor, BtlModelTask** out, s16 sel) {
++static inline s32 weaponTaskGet(BtlActor* actor, NJPTR(BtlModelTask)* out, s16 sel) {
+     BtlChar* c = actor->work->chr;
+ 
+@@ -65,5 +65,5 @@
+ /* The first or second weapon of an actor. */
+ s32 btlWeaponObjGet(BtlActor* a, s16 kind, BtlEffJob** out) {
+-    BtlModelTask* t;
++    NJPTR(BtlModelTask) t;
+ 
+     if (weaponTaskGet(a, &t, kind)) {
+@@ -133,5 +133,5 @@
+             w->flags |= 0x20000000;
+         }
+-        btlResGetMotion(o->inst.res->data, (void*)&o->inst.motion, 0, o->inst.block);
++        NJGETMOTION(o->inst.res->data, o->inst.motion, 0, o->inst.block);
+         t->hdr.state = 2;
+         break;
+@@ -214,5 +214,5 @@
+             o->inst.rot.y = 182.04445f * w->p.rot.y;
+             o->inst.rot.z = 182.04445f * w->p.rot.z;
+-            btlResGetMotion(o->inst.res->data, (void*)&o->inst.motion, 0, o->inst.block);
++            NJGETMOTION(o->inst.res->data, o->inst.motion, 0, o->inst.block);
+             w->model = k;
+             u->weaponModel = k;
+@@ -254,5 +254,5 @@
+ }
+ 
+-s32 btlWeaponTaskGet(BtlActor* actor, BtlModelTask** out, s16 sel) {
++s32 btlWeaponTaskGet(BtlActor* actor, NJPTR(BtlModelTask)* out, s16 sel) {
+     return weaponTaskGet(actor, out, sel);
+ }
+@@ -377,7 +377,7 @@
+     }
+     if (out != NULL) {
+-        out[1] = r;
+-        out[2] = g;
+-        out[3] = bl;
++        out[ARGB_B(1)] = r;
++        out[ARGB_B(2)] = g;
++        out[ARGB_B(3)] = bl;
+     }
+     return ((u32)(u8)bl << 24) | ((u32)(u8)g << 16) | ((u32)(u8)r << 8) | (u8)al;

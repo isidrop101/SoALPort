@@ -1,0 +1,12 @@
+index fb8f0d1d6a62de595de4ceebfe6d5440f53550b4
+--- a/include/ninja/motion.h
++++ b/include/ninja/motion.h
+@@ -9,6 +9,6 @@
+ 
+ typedef struct NjMotionPair {
+-    /* 0x0 */ NJS_MOTION* mot0;
+-    /* 0x4 */ NJS_MOTION* mot1;
++    /* 0x0 */ NJPTR(NJS_MOTION) mot0;
++    /* 0x4 */ NJPTR(NJS_MOTION) mot1;
+     /* 0x8 */ f32 frame0;
+     /* 0xC */ f32 frame1;

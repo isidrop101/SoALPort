@@ -1,0 +1,35 @@
+index 4c96cb98fdd0c3c80575966a4c9a27cc37304c2f
+--- a/include/game/battle/effect/btl_effect_draw.h
++++ b/include/game/battle/effect/btl_effect_draw.h
+@@ -41,7 +41,7 @@
+ /* A model drawn on the whole screen (btlEffScreenCaptureDraw); without one, a picture of the screen itself. */
+ typedef struct BtlScreenCapture {
+-    /* 0x00 */ BtlResInst* src;
+-    /* 0x04 */ void* motion;
+-    /* 0x08 */ void* shape;
++    /* 0x00 */ NJPTR(BtlResInst) src;
++    /* 0x04 */ NJPTR(void) motion;
++    /* 0x08 */ NJPTR(void) shape;
+     /* 0x0C */ f32 frame;
+     /* 0x10 */ f32 alpha; /* -1..0 */
+@@ -74,5 +74,5 @@
+     /* 0x3C */ u8 col[4][4]; /* a, r, g, b per vertex */
+     /* 0x4C */ s16 uv[4][2]; /* 0..255 */
+-    /* 0x5C */ ResList* tex;
++    /* 0x5C */ NJPTR(ResList) tex;
+ } BtlWorldQuad;
+ 
+@@ -84,5 +84,5 @@
+     /* 0x10 */ u8 col[4][4];
+     /* 0x20 */ s16 uv[4][2];
+-    /* 0x30 */ ResList* tex; /* NULL = none */
++    /* 0x30 */ NJPTR(ResList) tex; /* NULL = none */
+ } BtlQuad;
+ 
+@@ -118,5 +118,5 @@
+ /* a colour of btlDrawLine3D, which reads it as one ARGB u32, hence the byte order */
+ typedef struct BtlRGBA {
+-    /* 0x0 */ u8 r, g, b, a;
++    /* 0x0 */ ARGB_FIELDS(r, g, b, a);
+ } BtlRGBA;
+ 

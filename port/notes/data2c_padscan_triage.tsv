@@ -1,0 +1,32 @@
+# port/tools/data2c.py padscan: HAND triage of .reports/data2c_padscan.tsv (kept by hand; padscan --write only reads it).
+# key = label | label+0xOFF | *grade/type_source (a rule for every row of that grade and type source; the most specific wins).
+# verdict: fixed (was a real big-endian-on-PC bug, typed since) | read (read by PC code, needs a fix: lead) |
+#   unread (no PC code reads the range) | ok (the declared widths are right: the DOL kind is dtk's guess) | n/a (not on the PC) |
+#   lead (unclear, see note) | unreviewed (weak grade, nobody looked at this label).
+label	verdict	note
+sbGeffQuadBurstKeys	fixed	B012: the times of a spline, read as f32 by sbFxQuadScatter through FxWork.tex
+sCrewMenuIds	fixed	B012: numbers, once declared as bytes
+effPutModelVecConst	unread	pad000 holds floats that no C code reads; .zero, .one and .samplePos are typed
+effSmoke3PuffTaskOrgInit	unread	only the first Vec3f is read, not the floats at +0x54
+sbRotZero	unread	the matrix is never read; the label is only a base for the messages behind it
+saveSlotPos	unread	pad08 holds a second (x,y) pair; savePartRowNew reads x,y,z,alpha only
+fldQmenuRes	fixed	B020: the texture positions of the START menu's sprite lists, typed FldMenuUv[75] (fld_quick_menu.c)
+camHoldParm	ok	a pair of s16 at +0, not a float; the f32 at +0x2C is typed
+lbl_8034C6C4	ok	two characters, not a float
+mcmdAuxAFXSelectMask	n/a	engine/musyx is replaced by AxioDL musyx on the PC
+mcmdAuxBFXSelectMask	n/a	engine/musyx is replaced by AxioDL musyx on the PC
+gMagicTable	ok	byte fields; every C view reads bytes
+gArmorTable	ok	byte fields
+gAccessoryTable	ok	byte fields
+gItemTable	ok	byte fields
+gShipWeaponTable	ok	byte fields
+ShopBlinkMarkerSetTbl	unread	nobody reads pad08, only .list and .blink
+*weak/hand	ok	hand type written by someone who read the C; dtk's .4byte over byte/half fields is only its alignment guess
+*weak/byte-view	ok	every C view of the label reads bytes
+*weak/src-merge	ok	widths merged from the C declarations' own reads
+*weak/src-decl	unreviewed	pad/unk-named fields over non-text were looked at (ShopBlinkMarkerSetTbl, fldPlaceNameTbl, menuTsRecs, shopStockTable, gKeyItemTable, gCharaLevelCurve: unread or bytes); the rest were not
+*weak/asm-directive	ok	a string (SJIS / ASCII) typed char[] by the text heuristic over dtk's .4byte words
+*weak/asm-directive/span	ok	untyped label inside a span: the span view's widths win and nothing in C names the label
+*weak/sym-hint	ok	symbols.txt data: hint (string / byte table) over dtk's .4byte words
+*weak/sym-hint/span	ok	symbols.txt hint inside a span; the span view (typed s16 table) is authoritative
+fldScrCmds	ok	{s16 cmd, s16 nWords, void* fn}[3]: fldActRunCmds reads the first two as halves

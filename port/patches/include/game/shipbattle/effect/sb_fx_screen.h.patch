@@ -1,0 +1,10 @@
+index 809fce10953da499dff5e37ed8bab6edd825fcc3
+--- a/include/game/shipbattle/effect/sb_fx_screen.h
++++ b/include/game/shipbattle/effect/sb_fx_screen.h
+@@ -190,5 +190,5 @@
+ /* the colour, written as four bytes and read as one word */
+ typedef struct FxCol {
+-    u8 b, g, r, a;
++    ARGB_FIELDS(b, g, r, a);
+ } FxCol;
+ 

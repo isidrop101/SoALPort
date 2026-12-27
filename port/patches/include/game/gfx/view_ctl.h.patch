@@ -1,0 +1,10 @@
+index 8f8ad920e5f24bf41b9a55dd1f1a87267d26ad30
+--- a/include/game/gfx/view_ctl.h
++++ b/include/game/gfx/view_ctl.h
+@@ -54,5 +54,5 @@
+     /* 0x34 */ s32 unused34;
+     /* 0x38 */ f32 unused38;
+-    /* 0x3C */ struct ViewParm* next; /* the field of view goes over to that one's by the distance. */
++    /* 0x3C */ NJPTR(struct ViewParm) next; /* the field of view goes over to that one's by the distance. */
+ } ViewParm; /* 0x40 */
+ 

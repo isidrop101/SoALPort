@@ -1,0 +1,195 @@
+index cd8093beb2d717c719d51ab96814f1d0ddc951f0
+--- a/src/game/effect/eff_core.c
++++ b/src/game/effect/eff_core.c
+@@ -243,6 +243,6 @@
+ typedef struct EffMdl {
+     /* 0x00 */ u8 pad00[0x44];
+-    /* 0x44 */ void* tex;
+-    /* 0x48 */ void* pal;
++    /* 0x44 */ NJPTR(void) tex;
++    /* 0x48 */ NJPTR(void) pal;
+ } EffMdl;
+ 
+@@ -250,5 +250,5 @@
+ void effEntUpdateTexBits(FldEnt* ent) {
+     EffMdl* mdl = (EffMdl*)ent->place->args;
+-    void** palSlot;
++    NJPTR(void)* palSlot;
+ 
+     ent->effBits = 0;
+@@ -815,14 +815,14 @@
+                 switch ((u8)chunk->cmd) {
+                 case 0x14:
+-                    word = *(u32*)&chunk->color0;
++                    word = NJ_PL32(&chunk->color0);
+                     tag = ((word >> 24) | ((word >> 8) & 0xFF00) | ((word << 8) & 0xFF0000) | (word << 24)) & 0xFFFFFF;
+                     break;
+                 case 0x15:
+                 case 0x16:
+-                    word = *(u32*)&chunk->color1;
++                    word = NJ_PL32(&chunk->color1);
+                     tag = ((word >> 24) | ((word >> 8) & 0xFF00) | ((word << 8) & 0xFF0000) | (word << 24)) & 0xFFFFFF;
+                     break;
+                 case 0x17:
+-                    word = *(u32*)&chunk->color2;
++                    word = NJ_PL32(&chunk->color2);
+                     tag = ((word >> 24) | ((word >> 8) & 0xFF00) | ((word << 8) & 0xFF0000) | (word << 24)) & 0xFFFFFF;
+                     break;
+@@ -2017,6 +2017,6 @@
+         poly->pos[i * 2 + 1] = spr->v[i].y;
+         /* v[i].rgba is a, r, g, b in memory; col[i] is read as a native ARGB u32 */
+-        *(u32*)poly->col[i] = *(u32*)spr->v[i].rgba;
+-        poly->col[i][0] = 0.003921569f * (spr->alpha * poly->col[i][0]);
++        *(u32*)poly->col[i] = BE32(*(u32*)spr->v[i].rgba);
++        poly->col[i][ARGB_B(0)] = 0.003921569f * (spr->alpha * poly->col[i][ARGB_B(0)]);
+     }
+     if (spr->tex != NULL) {
+@@ -2094,23 +2094,23 @@
+             alpha = 0;
+         }
+-        poly->col[i][0] = alpha;
++        poly->col[i][ARGB_B(0)] = alpha;
+         if (quad->tinted) {
+             if (i == 0 || i == 3) {
+-                poly->col[i][1] = quad->rgba0[1];
+-                poly->col[i][2] = quad->rgba0[2];
+-                poly->col[i][3] = quad->rgba0[3];
++                poly->col[i][ARGB_B(1)] = quad->rgba0[1];
++                poly->col[i][ARGB_B(2)] = quad->rgba0[2];
++                poly->col[i][ARGB_B(3)] = quad->rgba0[3];
+             } else {
+-                poly->col[i][1] = quad->rgba1[1];
+-                poly->col[i][2] = quad->rgba1[2];
+-                poly->col[i][3] = quad->rgba1[3];
++                poly->col[i][ARGB_B(1)] = quad->rgba1[1];
++                poly->col[i][ARGB_B(2)] = quad->rgba1[2];
++                poly->col[i][ARGB_B(3)] = quad->rgba1[3];
+             }
+         } else {
+-            poly->col[i][1] = poly->col[i][2] = poly->col[i][3] = 0xFF;
++            poly->col[i][ARGB_B(1)] = poly->col[i][ARGB_B(2)] = poly->col[i][ARGB_B(3)] = 0xFF;
+         }
+         if (quad->additive) {
+             scale = 0.003921569f * alpha;
+-            poly->col[i][1] = scale * poly->col[i][1];
+-            poly->col[i][2] = scale * poly->col[i][2];
+-            poly->col[i][3] = scale * poly->col[i][3];
++            poly->col[i][ARGB_B(1)] = scale * poly->col[i][ARGB_B(1)];
++            poly->col[i][ARGB_B(2)] = scale * poly->col[i][ARGB_B(2)];
++            poly->col[i][ARGB_B(3)] = scale * poly->col[i][ARGB_B(3)];
+         }
+     }
+@@ -2187,23 +2187,23 @@
+             alpha = 0;
+         }
+-        poly->col[i][0] = alpha;
++        poly->col[i][ARGB_B(0)] = alpha;
+         if (quad->tinted == 1) {
+             if (i == 0 || i == 3) {
+-                poly->col[i][1] = quad->rgba0[1];
+-                poly->col[i][2] = quad->rgba0[2];
+-                poly->col[i][3] = quad->rgba0[3];
++                poly->col[i][ARGB_B(1)] = quad->rgba0[1];
++                poly->col[i][ARGB_B(2)] = quad->rgba0[2];
++                poly->col[i][ARGB_B(3)] = quad->rgba0[3];
+             } else {
+-                poly->col[i][1] = quad->rgba1[1];
+-                poly->col[i][2] = quad->rgba1[2];
+-                poly->col[i][3] = quad->rgba1[3];
++                poly->col[i][ARGB_B(1)] = quad->rgba1[1];
++                poly->col[i][ARGB_B(2)] = quad->rgba1[2];
++                poly->col[i][ARGB_B(3)] = quad->rgba1[3];
+             }
+         } else {
+-            poly->col[i][1] = poly->col[i][2] = poly->col[i][3] = 0xFF;
++            poly->col[i][ARGB_B(1)] = poly->col[i][ARGB_B(2)] = poly->col[i][ARGB_B(3)] = 0xFF;
+         }
+         if (quad->additive == 1) {
+             scale = 0.003921569f * alpha;
+-            poly->col[i][1] = scale * poly->col[i][1];
+-            poly->col[i][2] = scale * poly->col[i][2];
+-            poly->col[i][3] = scale * poly->col[i][3];
++            poly->col[i][ARGB_B(1)] = scale * poly->col[i][ARGB_B(1)];
++            poly->col[i][ARGB_B(2)] = scale * poly->col[i][ARGB_B(2)];
++            poly->col[i][ARGB_B(3)] = scale * poly->col[i][ARGB_B(3)];
+         }
+     }
+@@ -2261,17 +2261,17 @@
+     /* col is the packed ARGB the drawer reads as one u32 */
+     alpha = bill->alpha;
+-    col[0] = alpha;
++    col[ARGB_B(0)] = alpha;
+     if (bill->tinted) {
+-        col[1] = bill->red;
+-        col[2] = bill->green;
+-        col[3] = bill->blue;
+-    } else {
+-        col[1] = col[2] = col[3] = 0xFF;
++        col[ARGB_B(1)] = bill->red;
++        col[ARGB_B(2)] = bill->green;
++        col[ARGB_B(3)] = bill->blue;
++    } else {
++        col[ARGB_B(1)] = col[ARGB_B(2)] = col[ARGB_B(3)] = 0xFF;
+     }
+     if (bill->additive) {
+         scale = 0.003921569f * alpha;
+-        col[1] = col[1] * scale;
+-        col[2] = col[2] * scale;
+-        col[3] = col[3] * scale;
++        col[ARGB_B(1)] = col[ARGB_B(1)] * scale;
++        col[ARGB_B(2)] = col[ARGB_B(2)] * scale;
++        col[ARGB_B(3)] = col[ARGB_B(3)] * scale;
+     }
+     XformPushEx();
+@@ -2316,17 +2316,17 @@
+     /* col is the packed ARGB the drawer reads as one u32 */
+     alpha = bill->alpha;
+-    col[0] = alpha;
++    col[ARGB_B(0)] = alpha;
+     if (bill->tinted == 1) {
+-        col[1] = bill->red;
+-        col[2] = bill->green;
+-        col[3] = bill->blue;
+-    } else {
+-        col[1] = col[2] = col[3] = 0xFF;
++        col[ARGB_B(1)] = bill->red;
++        col[ARGB_B(2)] = bill->green;
++        col[ARGB_B(3)] = bill->blue;
++    } else {
++        col[ARGB_B(1)] = col[ARGB_B(2)] = col[ARGB_B(3)] = 0xFF;
+     }
+     if (bill->additive) {
+         scale = 0.003921569f * alpha;
+-        col[1] = col[1] * scale;
+-        col[2] = col[2] * scale;
+-        col[3] = col[3] * scale;
++        col[ARGB_B(1)] = col[ARGB_B(1)] * scale;
++        col[ARGB_B(2)] = col[ARGB_B(2)] * scale;
++        col[ARGB_B(3)] = col[ARGB_B(3)] * scale;
+     }
+     XformPushEx();
+@@ -2504,16 +2504,16 @@
+ #define EFF_SCR_COL(ip, b)                                                   \
+     for (i = 0; i < 4; i++) {                                                \
+-        ip->col[i][0] = b->alpha;                                          \
++        ip->col[i][ARGB_B(0)] = b->alpha;                                          \
+         if (b->tinted == 1) {                                                \
+-            ip->col[i][1] = b->red;                                      \
+-            ip->col[i][2] = b->green;                                      \
+-            ip->col[i][3] = b->blue;                                      \
++            ip->col[i][ARGB_B(1)] = b->red;                                      \
++            ip->col[i][ARGB_B(2)] = b->green;                                      \
++            ip->col[i][ARGB_B(3)] = b->blue;                                      \
+         } else {                                                             \
+-            ip->col[i][1] = ip->col[i][2] = ip->col[i][3] = 0xFF;            \
++            ip->col[i][ARGB_B(1)] = ip->col[i][ARGB_B(2)] = ip->col[i][ARGB_B(3)] = 0xFF;            \
+         }                                                                    \
+         if (b->additive == 1) {                                              \
+-            ip->col[i][1] = 0.003921569f * (b->alpha * ip->col[i][1]);     \
+-            ip->col[i][2] = 0.003921569f * (b->alpha * ip->col[i][2]);     \
+-            ip->col[i][3] = 0.003921569f * (b->alpha * ip->col[i][3]);     \
++            ip->col[i][ARGB_B(1)] = 0.003921569f * (b->alpha * ip->col[i][ARGB_B(1)]);     \
++            ip->col[i][ARGB_B(2)] = 0.003921569f * (b->alpha * ip->col[i][ARGB_B(2)]);     \
++            ip->col[i][ARGB_B(3)] = 0.003921569f * (b->alpha * ip->col[i][ARGB_B(3)]);     \
+         }                                                                    \
+     }

@@ -1,0 +1,28 @@
+index 4294a8fd361d21d7f0b394399c8a66a96a5b3853
+--- a/include/game/model/nj_chunk_edit.h
++++ b/include/game/model/nj_chunk_edit.h
+@@ -32,8 +32,8 @@
+     /* 0x0C */ f32 freq;
+     /* 0x10 */ f32 amp;
+-    /* 0x14 */ f32* dist; /* per-vertex phase distance */
++    /* 0x14 */ NJPTR(f32) dist; /* per-vertex phase distance */
+     /* 0x18 */ f32 distLo;
+     /* 0x1C */ f32 distHi;
+-    /* 0x20 */ Vec* base; /* rest positions */
++    /* 0x20 */ NJPTR(Vec) base; /* rest positions */
+     /* 0x24 */ u8 pad24;
+     /* 0x25 */ s8 axis;        /* 0 = y, 1 = x, 2 = z */
+@@ -53,5 +53,5 @@
+     /* 0x08 */ f32 z;
+     /* 0x0C */ u8 pad0C[0x14 - 0x0C];
+-    /* 0x14 */ f32* dist;
++    /* 0x14 */ NJPTR(f32) dist;
+     /* 0x18 */ u8 pad18[0x24 - 0x18];
+     /* 0x24 */ s8 axis;
+@@ -65,5 +65,5 @@
+     /* 0x18 */ f32 lo;
+     /* 0x1C */ f32 hi;
+-    /* 0x20 */ Vec* pts;
++    /* 0x20 */ NJPTR(Vec) pts;
+     /* 0x24 */ u8 pad24[0x30 - 0x24];
+     /* 0x30 */ f32 yLo;

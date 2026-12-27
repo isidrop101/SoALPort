@@ -1,0 +1,19 @@
+index 70298d82515d9c2bb2c26ce203643bd479c5fa63
+--- a/include/game/battle/model/btl_weapon.h
++++ b/include/game/battle/model/btl_weapon.h
+@@ -20,6 +20,6 @@
+     /* 0x02 */ u8 pad02[0x2];
+     /* 0x04 */ u32 flags;
+-    /* 0x08 */ BtlActor* owner;
+-    /* 0x0C */ void* mat;
++    /* 0x08 */ NJPTR(BtlActor) owner;
++    /* 0x0C */ NJPTR(void) mat;
+     /* 0x10 */ f32 alpha;
+     /* 0x14 */ s16 unk14;
+@@ -35,5 +35,5 @@
+ void btlWeaponTask(BtlModelTask* t);
+ void btlActorFlagAttachments(BtlActor* p);
+-s32 btlWeaponTaskGet(BtlActor* actor, BtlModelTask** out, s16 sel);
++s32 btlWeaponTaskGet(BtlActor* actor, NJPTR(BtlModelTask)* out, s16 sel);
+ s8 btlWeaponModelNo(s8 id);
+ s8 btlWeaponAddModels(void* dst, const char* who, s32 unused, s32 kind, s32 arg);

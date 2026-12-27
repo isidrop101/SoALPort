@@ -1,0 +1,33 @@
+index 8e81a8b483f7ef40bbe74fcd41ddb1d75039843d
+--- a/src/game/model/mll_archive.c
++++ b/src/game/model/mll_archive.c
+@@ -5,5 +5,5 @@
+ 
+ static inline s32 mllSizeOf(MllEntry* e) {
+-    return e->size;
++    return BE32(e->size);
+ }
+ 
+@@ -14,18 +14,18 @@
+     s32 size;
+ 
+-    for (i = 0; i < a->count; i++) {
++    for (i = 0; i < BE16(a->count); i++) {
+         size = mllSizeOf((MllEntry*)((u32)a->entry + i * sizeof(MllEntry)));
+         total += size;
+     }
+-    total += a->count * sizeof(MllEntry) + 8;
++    total += BE16(a->count) * sizeof(MllEntry) + 8;
+     return total;
+ }
+ 
+ u32 mllEntrySize(MllArchive* a, s32 i) {
+-    return a->entry[i].size;
++    return BE32(a->entry[i].size);
+ }
+ 
+ u8* mllEntryData(MllArchive* a, s32 i) {
+-    u32 offset = a->entry[i].offset;
++    u32 offset = BE32(a->entry[i].offset);
+ 
+     return (u8*)(offset + (u32)a);

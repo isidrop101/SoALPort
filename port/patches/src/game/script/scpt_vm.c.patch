@@ -1,0 +1,52 @@
+index 9829116629e4918dcfa9b835226dd7317b09ff57
+--- a/src/game/script/scpt_vm.c
++++ b/src/game/script/scpt_vm.c
+@@ -197,8 +197,10 @@
+     ScptOpData* e;
+ 
+-    /* ORIGINAL UB (docs/original_ub.md): `e` is read for the call and moved in its last argument, in no defined order.  The
+-     * GameCube compiler does the arguments first and calls the entry of `op`. */
++    /* PC: src/ reproduces the original's unsequenced `e->handler(.., e += op)`
++     * (mwcc evaluates the arguments before the callee); clang loads the callee
++     * first and would call entry 0.  The defined order mwcc produced: */
+     e = scptOpTable;
+-    if (e->handler(SCPT_END, &SCPT_TASKS[id], e += SCPT_TASKS[id].op) == 1) {
++    e += SCPT_TASKS[id].op;
++    if (e->handler(SCPT_END, &SCPT_TASKS[id], e) == 1) {
+         if (SCPT_TASKS[id].posted == 1 && ent != NULL) {
+             work = ent->geff;
+@@ -374,5 +376,5 @@
+ }
+ 
+-s32 scptOpExec(u8** pcp, s32 once) {
++s32 scptOpExec(NJPTR(u8)* pcp, s32 once) {
+     ScptTask task;
+     u32 v;
+@@ -399,5 +401,5 @@
+     v = *(u32*)pc;
+     if (v > 0x10000) {
+-        __stwbrx(v, pc, 0);
++        SCPT_STWBRX(v, pc);
+     }
+     op = *(u32*)*pcp;
+@@ -765,5 +767,5 @@
+ 
+ /* The next command of the main script, unless a task of this command still runs. */
+-static inline void scptMainStep(u8** pcp) {
++static inline void scptMainStep(NJPTR(u8)* pcp) {
+     ScptTask* t = SCPT_TASKS;
+     s32 i;
+@@ -785,5 +787,5 @@
+         if (e->pc != 0) {
+             if (e->delay == 0) {
+-                scptOpExec((u8**)&e->pc, 1);
++                scptOpExec((NJPTR(u8)*)&e->pc, 1);
+                 SCPT_ENTERS[i].pc = 0;
+             }
+@@ -800,5 +802,5 @@
+     u8 n;
+     s32 big;
+-    u8** pcp;
++    NJPTR(u8)* pcp;
+ 
+     if (menuOpenFlag == 1 || saveScreenReq == 1 || sysResetPending == 1) {

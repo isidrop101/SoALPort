@@ -1,0 +1,32 @@
+# Never commit game data
+*.dol
+*.iso
+*.rvz
+*.gcm
+*.gci
+*.wav
+*.ciso
+*.glb
+*.gltf
+
+# The decomp with port/patches/ on it (port/tools/patches.py)
+/.patched/
+
+# This computer's paths (local.env.example), work files, generated reports
+/local.env
+/CLAUDE.local.md
+/work/
+/.reports/
+
+# Build output
+build*/
+*.o
+*.elf
+.ninja_*
+compile_commands.json
+
+# Caches, editors
+__pycache__/
+.cache/
+.idea/
+.vs/

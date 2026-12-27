@@ -1,0 +1,23 @@
+index 100808501b01e41bd5067983d538126e9782ca70
+--- a/src/game/model/nj_chunk_reloc.c
++++ b/src/game/model/nj_chunk_reloc.c
+@@ -54,4 +54,5 @@
+     NjChunk* texBlock; /* the NJTL */
+ 
++    NJ_LOAD_REF(c);
+     id = njChunkType(&c->magic);
+     if (id >= 0) {
+@@ -63,5 +64,5 @@
+                 njGroundNodeRelocate((NJS_OBJECT*)c->sub);
+             }
+-            *(u8*)c = 'g';
++            NJ_MARK_G(c);
+             break;
+         case NJ_CHUNK_GRND_DONE: /* already relocated */
+@@ -73,5 +74,5 @@
+                 njGroundNodeRelocate((NJS_OBJECT*)c->sub);
+             }
+-            *(u8*)c = 'g';
++            NJ_MARK_G(c);
+             break;
+         }

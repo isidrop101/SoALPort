@@ -1,0 +1,27 @@
+index d783b6ed91acb8e7d0c25d99f6e339a43198fe62
+--- a/src/game/shipbattle/sb_main.c
++++ b/src/game/shipbattle/sb_main.c
+@@ -524,5 +524,5 @@
+         s = sbShipFind(sbPlayerShipNo);
+         est = sbGetWork();
+-        hp = (s->hp * 100) / s->hpMax;
++        hp = PPCDIV(s->hp * 100, s->hpMax);
+         if (hp == 0 && (s->hp != 0 || est->ship.hp != 0)) {
+             hp = 1;
+@@ -531,5 +531,5 @@
+         s = sbShipFind(sbPartShipNo);
+         sst = sbGetEnemyWork();
+-        hp = (s->hp * 100) / s->hpMax;
++        hp = PPCDIV(s->hp * 100, s->hpMax);
+         if (hp == 0 && (s->hp != 0 || sst[s->kind].hp != 0)) {
+             hp = 1;
+@@ -590,7 +590,7 @@
+ }
+ 
+-static inline ResList* sbNameTagTex(u16 no) {
++static inline NJPTR(ResList) sbNameTagTex(u16 no) {
+     s32 k;
+-    ResList* tex;
++    NJPTR(ResList) tex;
+ 
+     tex = 0;

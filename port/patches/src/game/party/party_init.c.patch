@@ -1,0 +1,10 @@
+index 63510d57487aaddc3cbe284952f79442d1dac5ad
+--- a/src/game/party/party_init.c
++++ b/src/game/party/party_init.c
+@@ -54,5 +54,5 @@
+     s32 i;
+ 
+-    buf = fioReadFile("/battle/first.lmt");
++    buf = BTL_LOAD_LMT(fioReadFile("/battle/first.lmt"));
+     sysMemCopy(&gPartyTablesBuf, buf, sizeof(PartyTables));
+     gPartyTables = &gPartyTablesBuf;

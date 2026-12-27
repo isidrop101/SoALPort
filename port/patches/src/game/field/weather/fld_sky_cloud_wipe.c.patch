@@ -1,0 +1,118 @@
+index f2d5dd7bed6248d144d4304c61d3af7b2a3aaf0b
+--- a/src/game/field/weather/fld_sky_cloud_wipe.c
++++ b/src/game/field/weather/fld_sky_cloud_wipe.c
+@@ -42,6 +42,6 @@
+     /* 0x00 */ s16 alive;
+     /* 0x02 */ s16 delay;
+-    /* 0x04 */ void* src;
+-    /* 0x08 */ FldCloudPt* pts;
++    /* 0x04 */ NJPTR(void) src;
++    /* 0x08 */ NJPTR(FldCloudPt) pts;
+     /* 0x0C */ FldCloudChan chan[8];
+     /* 0x8C */ f32 v[8]; /* the values the channels move: 0-2 position, 3-5 angles, 6 scale - 1, 7 alpha */
+@@ -70,6 +70,6 @@
+ /* an NJS_CNK_MODEL (ninja/simple_light.h) the engine draws */
+ typedef struct FldCloudMdl {
+-    FldCloudVList* vl;
+-    FldCloudPList* pl;
++    NJPTR(FldCloudVList) vl;
++    NJPTR(FldCloudPList) pl;
+     u8 pad08[0x10];
+ } FldCloudMdl;
+@@ -78,5 +78,5 @@
+ typedef struct FldCloudObj {
+     u8 pad00[4];
+-    FldCloudMdl* mdl;
++    NJPTR(FldCloudMdl) mdl;
+     u8 pad08[0x2C];
+ } FldCloudObj;
+@@ -89,13 +89,13 @@
+     /* 0x0004 */ FldCloudObj obj;
+     /* 0x0038 */ FldCloudMdl mdl;
+-    /* 0x0050 */ FldCloudVList* vl;
+-    /* 0x0054 */ FldCloudPList* pl;
++    /* 0x0050 */ NJPTR(FldCloudVList) vl;
++    /* 0x0054 */ NJPTR(FldCloudPList) pl;
+     /* 0x0058 */ u8 vbuf[0x94C0];
+     /* 0x9518 */ u8 pbuf[0x25F0];
+     /* 0xBB08 */ s32 n;
+-    /* 0xBB0C */ FldCloudPart* parts;
++    /* 0xBB0C */ NJPTR(FldCloudPart) parts;
+     /* 0xBB10 */ s32 ptMode; /* how fldCloudPtsLift moves the points */
+     /* 0xBB14 */ s32 nPts;
+-    /* 0xBB18 */ FldCloudPart* ptParts;
++    /* 0xBB18 */ NJPTR(FldCloudPart) ptParts;
+ } FldCloudSys;
+ 
+@@ -104,6 +104,6 @@
+     FldCloudObj obj;
+     FldCloudMdl mdl;
+-    FldCloudVList* vl;
+-    FldCloudPList* pl;
++    NJPTR(FldCloudVList) vl;
++    NJPTR(FldCloudPList) pl;
+     u8 vbuf[0xA0];
+     u8 pbuf[0x88];
+@@ -196,6 +196,6 @@
+ /* FldCloudMdl seen by the strip builder */
+ typedef struct FldCloudMesh {
+-    FldVtxHdr* vtx;
+-    FldStripHdr* strip;
++    NJPTR(FldVtxHdr) vtx;
++    NJPTR(FldStripHdr) strip;
+ } FldCloudMesh;
+ 
+@@ -203,5 +203,5 @@
+ typedef struct FldCloudSrcDef {
+     u8 pad00[4];
+-    FldCloudMesh* mesh;
++    NJPTR(FldCloudMesh) mesh;
+ } FldCloudSrcDef;
+ 
+@@ -210,11 +210,11 @@
+     /* 0x000 */ s32 active;
+     /* 0x004 */ u8 pad004[0x4C];
+-    /* 0x050 */ FldVtxHdr* vtx;
+-    /* 0x054 */ FldStripHdr* strip;
++    /* 0x050 */ NJPTR(FldVtxHdr) vtx;
++    /* 0x054 */ NJPTR(FldStripHdr) strip;
+     /* 0x058 */ u8 pad058[0x100];
+-    /* 0x158 */ s32* vcur;
+-    /* 0x15C */ s32* vbase;
+-    /* 0x160 */ u16* hdr;
+-    /* 0x164 */ u16* icur;
++    /* 0x158 */ NJPTR(s32) vcur;
++    /* 0x15C */ NJPTR(s32) vbase;
++    /* 0x160 */ NJPTR(u16) hdr;
++    /* 0x164 */ NJPTR(u16) icur;
+     /* 0x168 */ s32 nv;
+     /* 0x16C */ s32 nStrip;
+@@ -539,5 +539,5 @@
+         sys->mdl.vl = sys->vl;
+         sys->mdl.pl = sys->pl;
+-        vtxSize = *(u16*)&CLOUD_VL(obj)->n * 4;
++        vtxSize = NJVL16(&CLOUD_VL(obj)->n) * 4;
+         memcpy(sys->vl->v, CLOUD_VL(obj)->v, vtxSize);
+         DCStoreRange(sys->vl->v, vtxSize);
+@@ -887,4 +887,5 @@
+     }
+     resMgrSetList(&resCtx);
++    CAPTURE_SCOPE_BEGIN(0x1869E);
+     if (sys->pl != NULL && (sys->pl->flags & 0x800)) {
+         argb[0] = self->v[7];
+@@ -926,4 +927,5 @@
+         }
+     }
++    CAPTURE_SCOPE_END();
+     XformPopEx();
+ }
+@@ -1106,7 +1108,7 @@
+                 *out->hdr = signedLen;
+             }
+-            *(s16*)&out->vtx->nv = out->nv;
++            NJVL16S(&out->vtx->nv) = out->nv;
+             *out->vcur = 0xFF;
+-            *(s16*)&out->vtx->n = out->nv * 6 + 1;
++            NJVL16S(&out->vtx->n) = out->nv * 6 + 1;
+             if ((uptr)out->icur & 2) {
+                 *out->icur++ = 0;

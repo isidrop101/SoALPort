@@ -1,0 +1,10 @@
+index 9784f2edcc9d7ba88cad8d7aa5c5ad4335db9903
+--- a/src/game/battle/stage/btl_stage_anim.c
++++ b/src/game/battle/stage/btl_stage_anim.c
+@@ -195,5 +195,5 @@
+ s32 btlMdlHasVtxColor(NJS_OBJECT* obj) {
+     if (obj->model != 0 && (s16)bCountModelTexChunks(obj) != 0) {
+-        switch (*(s16*)(s16*)MODEL(obj)->vlist & 0xFF) {
++        switch (NJ_VL16((s16*)MODEL(obj)->vlist) & 0xFF) {
+         case 42:
+             return 1;

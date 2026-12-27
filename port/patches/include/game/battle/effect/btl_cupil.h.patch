@@ -1,0 +1,68 @@
+index 05e4f54a37bef8edb88e894020bb39289a42d17b
+--- a/include/game/battle/effect/btl_cupil.h
++++ b/include/game/battle/effect/btl_cupil.h
+@@ -13,5 +13,5 @@
+  * place, a height and three angles of its own. The commands of its file (btl_cupil_cmd.c) move, turn, tilt, fade and swing it. */
+ typedef struct Cupil {
+-    /* 0x00 */ BtlActor* task;
++    /* 0x00 */ NJPTR(BtlActor) task;
+     /* 0x04 */ s32 active;
+     /* 0x08 */ f32 pos[3];    /* offset from `base` */
+@@ -109,6 +109,6 @@
+ /* What the tasks of the commands work with. `action`: they end when the fighter leaves it. */
+ typedef struct CupilFadeRec {
+-    /* 0x00 */ BtlActor* actor;
+-    /* 0x04 */ CupilCmd* cmd;
++    /* 0x00 */ NJPTR(BtlActor) actor;
++    /* 0x04 */ NJPTR(CupilCmd) cmd;
+     /* 0x08 */ f32 step;
+     /* 0x0C */ s16 timer;
+@@ -125,5 +125,5 @@
+ 
+ typedef struct CupilNomDamageRec {
+-    /* 0x0 */ BtlActor* actor;
++    /* 0x0 */ NJPTR(BtlActor) actor;
+     /* 0x4 */ s16 action;
+ } CupilNomDamageRec;
+@@ -150,5 +150,5 @@
+ 
+ typedef struct CupilDamageRec {
+-    /* 0x00 */ BtlActor* actor;
++    /* 0x00 */ NJPTR(BtlActor) actor;
+     /* 0x04 */ f32 down;
+     /* 0x08 */ f32 up;
+@@ -159,5 +159,5 @@
+ 
+ typedef struct CupilWaitRec {
+-    /* 0x00 */ BtlActor* actor;
++    /* 0x00 */ NJPTR(BtlActor) actor;
+     /* 0x04 */ s16 action;
+     /* 0x06 */ s16 ail;
+@@ -165,5 +165,5 @@
+ 
+ typedef struct CupilFloatRec {
+-    /* 0x00 */ BtlActor* actor;
++    /* 0x00 */ NJPTR(BtlActor) actor;
+     /* 0x04 */ f32 step;
+     /* 0x08 */ s16 frames;
+@@ -171,5 +171,5 @@
+ 
+ typedef struct CupilDropRec {
+-    /* 0x00 */ BtlActor* actor;
++    /* 0x00 */ NJPTR(BtlActor) actor;
+     /* 0x04 */ f32 step;
+     /* 0x08 */ f32 yaw;
+@@ -182,5 +182,5 @@
+ 
+ typedef struct CupilAttackRec {
+-    /* 0x00 */ BtlActor* actor;
++    /* 0x00 */ NJPTR(BtlActor) actor;
+     /* 0x04 */ f32 start[3];   /* the actor's position on entry */
+     /* 0x10 */ f32 goal[3];    /* where it lands */
+@@ -200,5 +200,5 @@
+     /* 0x84 */ s16 kind;
+     /* 0x86 */ s16 frame;
+-    /* 0x88 */ void* xform;    /* kind 5: 0x40-byte transform */
++    /* 0x88 */ NJPTR(void) xform;    /* kind 5: 0x40-byte transform */
+     /* 0x8C */ Vec3i xrot;
+     /* 0x98 */ s16 animA;

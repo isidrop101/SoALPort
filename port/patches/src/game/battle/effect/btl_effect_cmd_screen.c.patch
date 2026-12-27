@@ -1,0 +1,62 @@
+index 288acaf4ed1c010b4345e7ba34ecf196dfcd4c66
+--- a/src/game/battle/effect/btl_effect_cmd_screen.c
++++ b/src/game/battle/effect/btl_effect_cmd_screen.c
+@@ -374,5 +374,5 @@
+         }
+         w->alpha = w->param->alpha;
+-        w->outStep = w->alpha / w->param->fadeOut;
++        w->outStep = PPCDIV(w->alpha, w->param->fadeOut);
+         if (w->param->fadeIn != 0) {
+             w->inStep = w->alpha / w->param->fadeIn;
+@@ -545,5 +545,5 @@
+         }
+         btlState.flags |= 0x40000000;
+-        btlResGetMotion(job->inst.res->data, (void*)&job->inst.motion, 0, job->inst.block);
++        NJGETMOTION(job->inst.res->data, job->inst.motion, 0, job->inst.block);
+         job->anim = job->param->frame0;
+         if (!overlayReady()) {
+@@ -569,5 +569,5 @@
+             }
+             job->capture.motion = job->inst.motion;
+-            btlResGetMotion(job->inst.res->data, (void*)&job->capture.shape, 1, job->inst.block);
++            NJGETMOTION(job->inst.res->data, job->capture.shape, 1, job->inst.block);
+             job->capture.src = &job->inst;
+             job->capture.frame = job->anim;
+@@ -716,12 +716,12 @@
+         if ((btlActing != NULL && (btlActing->work->flags & 0x40)) || (btlEffFlags & 0x20000000)) {
+             /* btlDrawLine3D reads each as one ARGB u32, hence the byte order */
+-            colA[0] = 0xFF;
+-            colA[1] = 0xFF;
+-            colA[2] = 0;
+-            colA[3] = 0;
+-            colB[0] = 0xFF;
+-            colB[1] = 0xFF;
+-            colB[2] = 0;
+-            colB[3] = 0;
++            colA[ARGB_B(0)] = 0xFF;
++            colA[ARGB_B(1)] = 0xFF;
++            colA[ARGB_B(2)] = 0;
++            colA[ARGB_B(3)] = 0;
++            colB[ARGB_B(0)] = 0xFF;
++            colB[ARGB_B(1)] = 0xFF;
++            colB[ARGB_B(2)] = 0;
++            colB[ARGB_B(3)] = 0;
+             btlDrawLine3D(&org, &tri[0], (u32*)colA, (u32*)colB);
+             btlDrawLine3D(&org, &tri[1], (u32*)colA, (u32*)colB);
+@@ -787,7 +787,7 @@
+     switch (task->hdr.state) {
+     case 0:
+-        memAllocClear(&w->pts, w->param->count * sizeof(Vec3f), 0);
++        NJALLOCCLR(w->pts, w->param->count * sizeof(Vec3f), 0);
+         if (w->param->waveAmp) {
+-            memAllocClear(&w->phase, w->param->count * sizeof(f32), 0);
++            NJALLOCCLR(w->phase, w->param->count * sizeof(f32), 0);
+         }
+         btlUseMldFileId(w->param->head.trig.key);
+@@ -802,5 +802,5 @@
+             }
+             w->alpha = w->param->alpha;
+-            w->outStep = w->alpha / w->param->fadeOut;
++            w->outStep = PPCDIV(w->alpha, w->param->fadeOut);
+             if (w->param->fadeIn != 0) {
+                 w->inStep = w->alpha / w->param->fadeIn;
